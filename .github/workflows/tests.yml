@@ -9,9 +9,14 @@ jobs:
   test:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false  # show the result of every combination, not only the first failure
       matrix:
         python-version: ["3.11", "3.12"]
         allianceauth: ["5.2.0", "5.4.0", "5.6.0", "5.7.1"]
+        exclude:
+          # Alliance Auth 5.7 requires Python 3.12 or newer
+          - python-version: "3.11"
+            allianceauth: "5.7.1"
     services:
       redis:
         image: redis:7
