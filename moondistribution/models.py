@@ -20,7 +20,7 @@ class General(models.Model):
         managed = False
         default_permissions = ()
         permissions = (
-            ("basic_access", "Can access Moon Distribution (view rounds, apply as CEO)"),
+            ("basic_access", "Can access Moon Distribution (view rounds, apply as CEO/Director)"),
             ("mining_officer", "Can manage rounds, moons and settings"),
         )
 
@@ -326,6 +326,7 @@ class ImportedStat(models.Model):
     activity = models.FloatField(default=0)   # average share of Discord/Mumble linkage in percent
 
     class Meta:
+        default_permissions = ()
         unique_together = ("round", "corporation")
 
 
