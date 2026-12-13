@@ -13,6 +13,7 @@ urlpatterns = [
     path("guide/", views.guide, name="guide"),
     # Round details, results and applications
     path("round/<int:round_id>/", views.round_detail, name="round_detail"),
+    path("round/<int:round_id>/progress/", views.round_progress, name="round_progress"),
     # Apply / change wishlist for a corp
     path("round/<int:round_id>/apply/<int:corporation_id>/", views.apply, name="apply"),
     # Withdraw an application

@@ -19,15 +19,18 @@ from .models import (
 
 logger = get_extension_logger(__name__)
 
-CRITERIA = ("pvp", "members", "fleet", "activity", "intel")
+CRITERIA = ("pvp", "members", "fleet", "activity", "intel", "platforms")
 # criteria that are never divided by the members in per-member mode
 _NOT_PER_MEMBER = ("members", "activity")
+# criteria that need Auth data: not rated for corps without Auth access
+_NO_AUTH_CRITERIA = _NOT_PER_MEMBER + ("platforms",)
 
 
 def normalize_scores(raw: dict, weights: dict, per_member: bool = False, skip: dict | None = None) -> dict:
     """Turn raw activity values into sub-scores (0–100) and a weighted total.
 
-    raw:     {corp_id: {"pvp": x, "members": active, "fleet": x, "activity": rate in %, "intel": points}}
+    raw:     {corp_id: {"pvp": x, "members": active, "fleet": x, "activity": rate in %, "intel": points,
+              "platforms": linked Discord/Mumble users}}
     weights: {"pvp": w, ...} – a weight of 0 removes the criterion.
     skip:    {corp_id: {"members", "activity"}} – criteria that are not rated for this corp
              (no Auth data); its total is the weighted average of its remaining criteria.
@@ -96,17 +99,27 @@ def compensation_bonus(corp_ids: list, previous: dict | None, bonus_no_moon: int
     return result
 
 
+# Rarity preference for the allocation: lower = better. Unknown rarity is served last.
+RARITY_PREFERENCE = {"R32": 0, "R16": 1, "R8": 2, "R4": 3}
+
+
+def _rarity_pref(rarity: str) -> int:
+    """Sort key of a rarity in the allocation (R32 first)."""
+    return RARITY_PREFERENCE.get(rarity, len(RARITY_PREFERENCE))
+
+
 def allocate_moons(ranking: list, wishes: dict, max_per_corp: int,
                    moon_rarity: dict | None = None, rarity_limits: dict | None = None,
                    moon_quality: dict | None = None) -> list:
     """Draft-style allocation.
 
-    In every pass each corp (in ranking order) receives its highest-priority wish
-    that is still free, until all corps hit max_per_corp or no wish can be served.
+    In every pass each corp (in ranking order) receives its best wish that is still free
+    (rarity first, then priority), until all corps hit max_per_corp or no wish can be served.
     rarity_limits ({"R32": 1, ...}) cap how many moons of a rarity one corp can get;
     a wish over the limit is skipped and the corp takes its next free wish instead.
-    Wishes with the same priority (normally all of them) are served best moon first –
-    moon_quality ({moon_id: rarity_sort}) decides: rarity class, then share of the valuable ore.
+    Rarity comes first: a corp takes its best still-free moon by rarity (R32, then R16, R8, R4),
+    whatever its wish priority. Within one rarity the better moon (share of the valuable ore,
+    moon_quality = rarity_sort) comes first; the wish priority only decides if the quality is equal.
 
     wishes: {corp_id: [(priority, moon_id), ...]}
     returns [{"pick": n, "corp": id, "moon": id, "priority": p}, ...]
@@ -122,7 +135,10 @@ def allocate_moons(ranking: list, wishes: dict, max_per_corp: int,
         for cid in ranking:
             if counts[cid] >= max_per_corp:
                 continue
-            ordered = sorted(wishes.get(cid, []), key=lambda w: (w[0], -moon_quality.get(w[1], 0), w[1]))
+            ordered = sorted(
+                wishes.get(cid, []),
+                key=lambda w: (_rarity_pref(moon_rarity.get(w[1], "")), -moon_quality.get(w[1], 0), w[0], w[1]),
+            )
             for priority, moon_id in ordered:
                 if moon_id in taken:
                     continue
@@ -168,6 +184,18 @@ def previous_round_results(round_obj: Round) -> dict | None:
     return result
 
 
+def _progress(round_obj: Round, percent: float, label: str) -> None:
+    """Store the stage of the running distribution (round page progress bar).
+
+    Also sets the values on the in-memory object, so a later round_obj.save() does not write old values back.
+    """
+    round_obj.progress_percent = min(100, int(percent))
+    round_obj.progress_label = label[:120]
+    Round.objects.filter(pk=round_obj.pk).update(
+        progress_percent=round_obj.progress_percent, progress_label=round_obj.progress_label,
+    )
+
+
 def run_distribution(round_obj: Round) -> None:
     """Collect activity for all applicants, score them, allocate the moons and store everything.
 
@@ -185,12 +213,21 @@ def run_distribution(round_obj: Round) -> None:
     excluded = [a for a in all_applications if a.corporation.corporation_id in blocked]
     corp_ids = [a.corporation.corporation_id for a in applications]
     start, end = round_obj.evaluation_start, round_obj.evaluation_end
+    _progress(round_obj, 1, "Starting")
 
     # 1) collect raw activity (zKill first – slowest, done outside the transaction)
     members = providers.collect_members(corp_ids, settings.active_days)
+    _progress(round_obj, 6, "Members counted")
     fleets = providers.collect_fleets(corp_ids, start, end)
+    _progress(round_obj, 12, "FAT counted")
     intel = providers.collect_intel(corp_ids, round_obj) if settings.weight_intel else {}
-    pvp, pvp_errors = providers.collect_pvp(corp_ids, start, end) if settings.weight_pvp else ({}, set())
+    platforms = providers.collect_platforms(corp_ids) if settings.weight_platforms else {}
+    pvp, pvp_errors = (
+        providers.collect_pvp(
+            corp_ids, start, end,
+            progress=lambda i, n: _progress(round_obj, 15 + 65 * i / n, f"zKillboard: {i} of {n} corps"),
+        ) if settings.weight_pvp else ({}, set())
+    )
 
     raw = {
         cid: {
@@ -199,19 +236,43 @@ def run_distribution(round_obj: Round) -> None:
             "fleet": fleets.get(cid, 0),
             "activity": members[cid]["rate"],
             "intel": intel.get(cid, 0),
+            "platforms": platforms.get(cid, 0),
         }
         for cid in corp_ids
     }
 
+    # 1b) imported statistics (CSV) replace the live values of the corps they contain
+    # only test rounds (name starts with 'TEST') may use imported statistics; live rounds ignore them
+    imported = {}
+    if round_obj.name.upper().startswith("TEST"):
+        imported = {
+            s.corporation.corporation_id: s for s in round_obj.imported_stats.select_related("corporation")
+        }
+    elif round_obj.imported_stats.exists():
+        logger.warning("Round %s has imported statistics but is not a test round – ignored", round_obj.pk)
+
+    for cid, s_ in imported.items():
+        if cid in raw:
+            raw[cid] = {
+                "pvp": s_.pvp,
+                "members": s_.members,
+                "fleet": s_.fleet,
+                "activity": s_.activity,
+                "intel": raw[cid]["intel"],
+                "platforms": raw[cid]["platforms"],
+            }
+
+    _progress(round_obj, 82, "Scoring")
     # 2) score + bonuses
     # Corps without Auth access (no registered player, application entered by an officer, e.g. via the
     # Excel template) have no Auth data – members and activity rate are not rated for them instead of 0
     no_auth = {
         a.corporation.corporation_id for a in applications
         if a.entered_by_officer and not members[a.corporation.corporation_id]["total"]
+        and a.corporation.corporation_id not in imported
     }
     scores = normalize_scores(
-        raw, settings.weights, settings.per_member, skip={cid: _NOT_PER_MEMBER for cid in no_auth},
+        raw, settings.weights, settings.per_member, skip={cid: _NO_AUTH_CRITERIA for cid in no_auth},
     )
     auto_bonus = compensation_bonus(
         corp_ids, previous_round_results(round_obj), settings.bonus_no_moon, settings.bonus_no_r32,
@@ -226,6 +287,7 @@ def run_distribution(round_obj: Round) -> None:
         scores[cid]["note"] = manual[cid].reason if cid in manual else ""
         scores[cid]["total"] = round(max(0.0, base + auto_bonus[cid] + manual_points), 2)
 
+    _progress(round_obj, 88, "Allocating moons")
     # 3) rank + allocate
     ranking = rank_corporations(scores, corp_ids)  # applications are ordered by submitted_at
     pool_qs = round_obj.moons.all()
@@ -245,6 +307,7 @@ def run_distribution(round_obj: Round) -> None:
         ranking, wishes, settings.max_moons_per_corp, moon_rarity, settings.rarity_limits, moon_quality,
     )
 
+    _progress(round_obj, 94, "Saving result")
     # 4) store result atomically
     corp_by_id = {a.corporation.corporation_id: a.corporation for a in applications}
     with transaction.atomic():
@@ -262,11 +325,13 @@ def run_distribution(round_obj: Round) -> None:
                 activity_rate=members[cid]["rate"],
                 fleet_participations=raw[cid]["fleet"],
                 intel_points=raw[cid]["intel"],
+                platforms_linked=raw[cid]["platforms"],
                 score_pvp=scores[cid]["score_pvp"],
                 score_members=scores[cid]["score_members"],
                 score_fleet=scores[cid]["score_fleet"],
                 score_activity=scores[cid]["score_activity"],
                 score_intel=scores[cid]["score_intel"],
+                score_platforms=scores[cid]["score_platforms"],
                 base_score=scores[cid]["base"],
                 bonus_auto=scores[cid]["auto"],
                 bonus_manual=scores[cid]["manual"],
@@ -289,6 +354,8 @@ def run_distribution(round_obj: Round) -> None:
             for p in picks
         ])
         round_obj.status = Round.Status.DONE
+        round_obj.progress_percent = 100
+        round_obj.progress_label = "Distributed"
         round_obj.distributed_at = timezone.now()
         round_obj.last_error = (
             f"zKillboard not reachable for {len(pvp_errors)} corp(s) – PvP counted as 0." if pvp_errors else ""

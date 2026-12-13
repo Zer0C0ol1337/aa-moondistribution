@@ -6,12 +6,13 @@
 <p>アライアンスは数か月ごとにムーンを再分配します。各コーポは希望するムーンに申請し、Auth が活動量に基づいて各コーポを評価し、ムーンを<strong>自動的かつ透明に</strong>割り当てます。 {% if s.exclude_r64 %}<span class="md-chip md-r64">R64</span> ムーンはアライアンスが保持し、分配されません。{% endif %}</p>
 <h5 class="mt-3">2. 流れ</h5>
 <ol><li>マイニングオフィサーがラウンドを準備して開始します。</li><li>開始から<strong>{{ s.application_days }}日間</strong>申請を受け付けます。締め切りまではいつでも申請を変更できます。</li><li>期間が終わると、ラウンドは自動的に評価され、<strong>一度だけ</strong>分配されます。</li><li>申請した全員に結果が Auth の通知で届きます。ランキング全体はラウンドのページで確認できます。</li></ol>
+        <p>ラウンドページの進捗バーで、分配がどこまで進んだかを確認できます。申請期間中は申請期間のうち経過した割合を表示し、締め切り後は分配が完了する（100 %）まで段階的に満たされていきます。</p>
 <h5 class="mt-3">3. 申請できるのは？</h5>
 <p>アライアンス所属コーポの<strong>CEO</strong> – 1コーポにつき1件の申請です。{% if s.allow_directors %} <strong>ディレクター</strong>も申請できます。ディレクターは Corptools で判定されるため、キャラクターに有効な Corptools 監査が必要です。{% endif %}</p>
          {% if s.probation_months %}<p>コーポは同盟に少なくとも<strong>{{ s.probation_months }}か月</strong>在籍している必要があります（最後の加入日から数えます）。試用期間中のコーポは申請できません。マイニングオフィサーは例外を認めることができます。</p>{% endif %}
          <p>Auth にログインできない場合（中国のファイアウォールなど）は、マイニングオフィサーにラウンドの<strong>Excel テンプレート</strong>を依頼してください。コーポのティッカーを入力し、希望するムーンに x を付けてファイルを返送すると、オフィサーがインポートします。Auth にプレイヤーがいないコーポは PvP とフリートのみで評価されます。</p>
 <h5 class="mt-3">4. 申請方法</h5>
-<ol><li><em>Moon Distribution → ラウンド</em>を開き、自分のコーポの横にある<em>申請</em>をクリックします。</li><li>コーポが希望するムーンをすべてチェックします（最大<strong>{{ s.max_wishes }}</strong>件）。ムーンはリージョンごとのタブに分かれており、選択はすべてのタブで共通です。</li><li>列の見出しをクリックすると並べ替えできます（例：レア度や高価値鉱石の割合）。Shift+クリックで2段階目の並べ替えを追加できます。</li><li>保存します。チェックしたムーンはすべて同等に扱われ、優先順位はありません。</li></ol>
+<ol><li><em>Moon Distribution → ラウンド</em>を開き、自分のコーポの横にある<em>申請</em>をクリックします。</li><li>コーポが希望するムーンをすべてチェックします（最大{% if s.max_wishes >= 32767 %}<strong>∞</strong>{% else %}<strong>{{ s.max_wishes }}</strong>{% endif %}件）。ムーンはリージョンごとのタブに分かれており、選択はすべてのタブで共通です。</li><li>列の見出しをクリックすると並べ替えできます（例：レア度や高価値鉱石の割合）。Shift+クリックで2段階目の並べ替えを追加できます。</li><li>保存します。チェックしたムーンはすべて同等に扱われ、優先順位はありません。</li></ol>
          <p>色： <span class="md-chip md-r32">R32</span> <span class="md-chip md-r16">R16</span> <span class="md-chip md-r8">R8</span> <span class="md-chip md-r4">R4</span>. ムーンの横のラベルは鉱石とその割合を示します。<em>最高 %</em> はそのムーンのクラスで最も価値の高い鉱石の割合です。</p>
 <h5 class="mt-3">5. コーポの評価方法</h5>
 <p>ラウンドに表示された期間（通常は直近約6か月）の活動を計測します。各基準は申請コーポの中で最も高いコーポを100として0〜100に換算され、その加重平均がスコアになります。</p>
@@ -22,6 +23,7 @@
          {% if s.weight_fleet %}<tr><td>フリート</td><td>フリート参加（FATリンク）</td><td class="text-end">{{ s.weight_fleet }}</td></tr>{% endif %}
          {% if s.weight_members %}<tr><td>アクティブメンバー</td><td>メインキャラクターがコーポに所属し、直近{{ s.active_days }}日以内にログインしたプレイヤー</td><td class="text-end">{{ s.weight_members }}</td></tr>{% endif %}
          {% if s.weight_activity %}<tr><td>アクティブ率</td><td>コーポの全キャラクター（EVE上のメンバー数）のうち、直近{{ s.active_days }}日以内にログインした割合 – Authに登録されていないキャラクターは非アクティブとして扱われます</td><td class="text-end">{{ s.weight_activity }}</td></tr>{% endif %}
+         {% if s.weight_platforms %}<tr><td>Discord / Mumble 連携</td><td>メインキャラクターが自コーポにいて、Auth で Discord または Mumble を連携しているプレイヤー</td><td class="text-end">{{ s.weight_platforms }}</td></tr>{% endif %}
          {% if s.weight_intel %}<tr><td>インテル／報告</td><td>ワームホール報告・インテルなど、Mining Officer がラウンドごとに入力する活動へのポイント</td><td class="text-end">{{ s.weight_intel }}</td></tr>{% endif %}
          </tbody></table>
          {% if fleet_factors or s.default_fleet_factor != 1 %}<p>フリートタイプ別の FAT 1 件の価値：</p><ul>{% for f in fleet_factors %}<li>{{ f.name }}: ×{{ f.factor|floatformat:"-2" }}</li>{% endfor %}<li>その他すべてのフリートタイプ: ×{{ s.default_fleet_factor|floatformat:"-2" }}</li></ul>{% endif %}
@@ -34,12 +36,13 @@
          {% if s.bonus_no_r32 %}<li><strong>+{{ s.bonus_no_r32 }}</strong> 前回のラウンドでムーンを得たものの、次のクラスを1つも得られなかった場合： <span class="md-chip md-r32">R32</span>.</li>{% endif %}
          <li>マイニングオフィサーはコーポに追加ポイントを与える（または減点する）ことができます。理由は必ずラウンドのページで全員に公開されます。</li></ul>
 <h5 class="mt-3">7. ムーンの割り当て方法</h5>
-<ol><li>申請したすべてのコーポを合計スコア順に並べます（同点の場合は先に申請したコーポが上位）。</li><li>順番に各コーポが<strong>1つ</strong>のムーンを受け取ります。チェックしたムーンのうち、まだ空いている最良のもの（まずレア度、次に高価値鉱石の割合）です。</li><li>その後、再び最上位のコーポから次の周回が始まり、各コーポが<strong>{{ s.max_moons_per_corp }}</strong>個のムーンを得るか、希望ムーンがすべて埋まるまで続きます。</li></ol>
+<ol><li>申請したすべてのコーポを合計スコア順に並べます（同点の場合は先に申請したコーポが上位）。</li><li>順番に各コーポが<strong>1つ</strong>のムーンを受け取ります。チェックしたムーンのうち、まだ空いている最良のもの（まずレア度、次に高価値鉱石の割合）です。</li><li>その後、再び最上位のコーポから次の周回が始まり、各コーポが{% if s.max_moons_per_corp >= 32767 %}<strong>∞</strong>{% else %}<strong>{{ s.max_moons_per_corp }}</strong>{% endif %}個のムーンを得るか、希望ムーンがすべて埋まるまで続きます。</li></ol>
          <p>1コーポ・1ラウンドあたりの上限：
          {% if s.max_r32_per_corp is not None %}max. <strong>{{ s.max_r32_per_corp }}</strong> × <span class="md-chip md-r32">R32</span>{% endif %}
          {% if s.max_r16_per_corp is not None %}, max. <strong>{{ s.max_r16_per_corp }}</strong> × <span class="md-chip md-r16">R16</span>{% endif %}
          – 上限に達した場合は、代わりに別クラスの次の空いているムーンが割り当てられます。</p>
          <p>同盟の SIG 用に予約されたムーン（マイニングオフィサーが承認）はラウンドページに表示され、分配されません。わかっている場合は、月額レンタル料がムーンの横に表示されます。</p>
+         <p>同盟 SIG のムーンは、その SIG グループのリーダーだけが申請できます。グループの他のメンバーは申請できません。</p>
 <h5 class="mt-3">8. ヒント</h5>
 <ul><li>十分な数のムーンをチェックしてください。自分の番の前に希望ムーンがすべて埋まると、コーポは何も得られません。</li><li>全メンバーがキャラクターを Auth に登録しているか確認してください。登録済みのプレイヤーだけがアクティブメンバーとして数えられます。</li><li>FATリンク付きのフリートに参加して戦いましょう。それが最も重要です。</li></ul>
 {% endblock guide_body %}
