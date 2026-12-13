@@ -34,7 +34,7 @@ jobs:
 
       - name: Install Alliance Auth, Corptools and the plugin
         run: |
-          pip install "allianceauth==${{ matrix.allianceauth }}" "allianceauth-corptools>=3.4" "django-sri<1"
+          pip install "allianceauth==${{ matrix.allianceauth }}" "allianceauth-corptools>=3.4" "django-sri<1" httpx
           pip install -e .
 
       - name: Create a test project (SQLite)
