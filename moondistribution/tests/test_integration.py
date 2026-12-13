@@ -1133,9 +1133,9 @@ class FleetFactorAndIntelTest(IntegrationBase):
         settings = DistributionSettings.get_solo()
         data = {
             "alliance_id": ALLIANCE_ID, "probation_months": 3, "weight_pvp": 40, "weight_fleet": 35,
-            "weight_members": 10, "weight_activity": 15, "weight_intel": 20, "default_fleet_factor": "0.8",
+            "weight_members": 10, "weight_activity": 15, "weight_intel": 20, "weight_platforms": 0, "default_fleet_factor": "0.8",
             "application_days": 7, "max_moons_per_corp": 3, "max_wishes": 10, "active_days": 30,
-            "allow_directors": "on", "exclude_r64": "on", "max_r32_per_corp": 1, "bonus_no_moon": 15,
+            "allow_directors": "on", "exclude_r64": "on", "max_r32_per_corp": 1, "max_r16_per_corp": 2, "bonus_no_moon": 15,
             "bonus_no_r32": 8,
         }
         resp = self.client.post(reverse("moondistribution:settings"), data)
