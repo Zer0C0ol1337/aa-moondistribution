@@ -20,7 +20,7 @@ class General(models.Model):
         managed = False
         default_permissions = ()
         permissions = (
-            ("basic_access", "Can access Moon Distribution (view rounds, apply as CEO/Director)"),
+            ("basic_access", "Can access Moon Distribution (view rounds, apply as CEO)"),
             ("mining_officer", "Can manage rounds, moons and settings"),
         )
 
@@ -43,6 +43,14 @@ class DistributionSettings(SingletonModel):
         help_text=_(
             "Activity rate: share of the corp's characters (EVE member count) "
             "that logged in within the active days."
+        ),
+    )
+
+    weight_platforms = models.PositiveSmallIntegerField(
+        default=0, validators=[MaxValueValidator(100)],
+        help_text=_(
+            "Discord / Mumble linked: players whose Alliance Auth account has a linked Discord or Mumble "
+            "account. Only the registration counts, not the activity."
         ),
     )
 
@@ -113,7 +121,7 @@ class DistributionSettings(SingletonModel):
         ),
     )
     allow_directors = models.BooleanField(
-        default=True,
+        default=False,
         help_text=_("Besides the CEO, also directors (Corptools role data) may apply for their corp."),
     )
 
@@ -144,6 +152,7 @@ class DistributionSettings(SingletonModel):
             "fleet": self.weight_fleet,
             "activity": self.weight_activity,
             "intel": self.weight_intel,
+            "platforms": self.weight_platforms,
         }
 
 
@@ -271,6 +280,10 @@ class Round(models.Model):
     evaluation_end = models.DateField(help_text=_("End of the activity period that is checked."))
     status = models.CharField(max_length=10, choices=Status.choices, default=Status.DRAFT)
     moons = models.ManyToManyField(Moon, related_name="rounds", blank=True)
+    progress_percent = models.PositiveSmallIntegerField(
+        default=0, help_text=_("Progress of the running distribution in percent."),
+    )
+    progress_label = models.CharField(max_length=120, blank=True, default="")
 
     created_by = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True, related_name="+")
     created_at = models.DateTimeField(auto_now_add=True)
@@ -300,6 +313,20 @@ class Round(models.Model):
         end = application_end.date() if hasattr(application_end, "date") else application_end
         start = end - timedelta(days=182)
         return start, end
+
+
+class ImportedStat(models.Model):
+    """Statistics imported from a CSV for one round. If a corp has an entry, these values replace its live values."""
+
+    round = models.ForeignKey(Round, on_delete=models.CASCADE, related_name="imported_stats")
+    corporation = models.ForeignKey(EveCorporationInfo, on_delete=models.CASCADE, related_name="+")
+    pvp = models.FloatField(default=0)        # kills in the period
+    members = models.FloatField(default=0)    # average number of pilots
+    fleet = models.FloatField(default=0)      # FAT in the period (factor 1.0)
+    activity = models.FloatField(default=0)   # average share of Discord/Mumble linkage in percent
+
+    class Meta:
+        unique_together = ("round", "corporation")
 
 
 class Application(models.Model):
@@ -452,6 +479,9 @@ class CorporationScore(models.Model):
         default=0, help_text=_("Fleet participations, each FAT weighted with the factor of its fleet type."),
     )
     intel_points = models.FloatField(default=0, help_text=_("Intel / wormhole report points entered for the round."))
+    platforms_linked = models.PositiveIntegerField(
+        default=0, help_text=_("Players with a linked Discord or Mumble account."),
+    )
 
     # Normalised sub-scores 0–100
     score_pvp = models.FloatField(default=0)
@@ -459,6 +489,7 @@ class CorporationScore(models.Model):
     score_fleet = models.FloatField(default=0)
     score_activity = models.FloatField(default=0)
     score_intel = models.FloatField(default=0)
+    score_platforms = models.FloatField(default=0)
 
     base_score = models.FloatField(default=0, help_text=_("Weighted activity score before bonuses."))
     bonus_auto = models.FloatField(default=0, help_text=_("Compensation for a bad result in the previous round."))
@@ -528,6 +559,7 @@ class CorporationProbation(models.Model):
 class Sig(models.Model):
     """A SIG of the alliance (e.g. G-4) – an AA group whose group leaders may claim moons before a round."""
 
+    # deleting the AA group deletes the SIG and its claims (intended)
     group = models.OneToOneField(Group, on_delete=models.CASCADE, related_name="+")
     name = models.CharField(max_length=100, help_text=_("Display name, e.g. 'SIG G-4'."))
     is_active = models.BooleanField(default=True)

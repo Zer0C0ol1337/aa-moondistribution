@@ -1,6 +1,6 @@
 # aa-moondistribution
 
-**Version 0.1.14** – see [CHANGELOG](CHANGELOG.md)
+**Version 0.2.0** – see [CHANGELOG](CHANGELOG.md)
 
 Alliance Auth plugin for the periodic **moon distribution** of an alliance (e.g. every 6 months).
 
@@ -19,7 +19,7 @@ UI languages: English, German. The "How it works" guide for the corps is availab
 - **Probation**: corps can only apply after N months in the alliance (setting, default 3, 0 = off), counted from their last join according to the EVE alliance history; officers can make an exception per corp (page *Corps*)
 - **SIG reservations**: SIGs (AA groups, e.g. G-4) claim moons for a round, a Mining Officer approves them; approved moons are not distributed (tab *SIGs*)
 - **Monthly rental** per moon from the owner sheet (`… | Corp | Tax Rate 20 %`), shown next to the moons
-- **Applications** by the corp CEO or directors (Corptools role data) – tick the wanted moons (no ranking, all count the same), changeable until the deadline
+- **Applications** by the corp CEO (directors too, if the setting *Directors may apply too* is on) – tick the wanted moons (no ranking, all count the same), changeable until the deadline
 - **Excel template for corps without Auth access** (e.g. behind the Chinese firewall): officers export the round's moons with all details (English/Chinese), the CEO marks the wanted moons and sends the file back, the officer imports it (several files at once); such corps are rated by PvP and fleets only
 - **"How it works" guide** for the corps in all Alliance Auth languages, always showing the current settings
 - **Scoring** per corp, every criterion scaled 0–100 against the best applicant, weighted average:
@@ -28,6 +28,7 @@ UI languages: English, German. The "How it works" guide for the corps is availab
   - **Active members** – AA users whose main is in the corp and who logged in recently (default weight 10)
   - **Activity rate** – share of all characters in the corp (EVE member count) that logged in recently; unregistered characters count as inactive (default weight 15)
   - **Intel / reports** – points for wormhole reports, intel and similar work that the officers enter per corp and round; the report types and their points are set in the settings (default weight 0 = off)
+  - **Discord / Mumble linked** – players whose Alliance Auth account has a linked Discord or Mumble account (registration only, not activity); default weight 0 = off
   - all weights, the value of one FAT per fleet type and the points per report type are adjustable in the settings
   - optional: values per active member, so small active corps can compete with big ones
 - **Fairness**
@@ -101,14 +102,14 @@ CELERYBEAT_SCHEDULE["moondistribution_process_rounds"] = {
 
 | Permission | Who | What |
 |---|---|---|
-| `moondistribution.basic_access` | CEO / director group only (**not** the member state) | Menu entry, rounds and results; CEOs/directors can apply for their corp |
+| `moondistribution.basic_access` | CEO group only (**not** the member state) | Menu entry, rounds and results; CEOs can apply for their corp (directors too, if enabled) |
 | `moondistribution.mining_officer` | Mining Officers | Everything: rounds, moons, settings, bonuses, apply for any corp (no `basic_access` needed in addition) |
 
 Superusers have all permissions and act as officers.
 
-SIG leaders need no extra permission: the group leaders of an AA group that an officer added as SIG get the *SIGs* tab automatically. They still need `basic_access`, so they must be in the CEO/director group or get the permission some other way; members are not given it.
+SIG leaders need no extra permission: the group leaders of an AA group that an officer added as SIG get the *SIGs* tab automatically. They still need `basic_access`, so they must be in the CEO group or get the permission some other way; members are not given it.
 
-Members do not get access to Moon Distribution. Give `basic_access` only to the group of corporation CEOs and directors (for example an AA group that holds the CEO and director characters), never to the member state. Mining Officers and Leadership get `mining_officer`.
+Members do not get access to Moon Distribution. Give `basic_access` only to the group of corporation CEOs and Co-CEOs (for example an AA group that holds the CEO and Co-CEO characters), never to the member state. Mining Officers and Leadership get `mining_officer`. Directors get no access unless you turn on *Directors may apply too* in the settings; it is off by default.
 
 ## First steps
 
@@ -162,7 +163,8 @@ Installing Corptools 3.5.x on Alliance Auth 5.5 or newer needed these pins, foun
 
 - Superusers pass every permission check (Django's `has_perm` behaviour), so they can see and change everything.
 - Mining Officers decide moon assignments and bonuses. The permission `mining_officer` is therefore a trust role; give it only to people you trust with alliance rewards.
-- Corporation CEOs and directors can only apply for their own corporation; the app enforces this in code.
+- Corporation CEOs (and directors, if enabled) can only apply for their own corporation; the app enforces this in code.
+- Permissions are checked on every request against the current Alliance Auth groups. After reorganising groups or states, check who is still in the group that holds `basic_access` and `mining_officer`; removed members lose access immediately.
 
 ### External dependency: zKillboard
 
@@ -178,7 +180,7 @@ The app stores character names, corporation names and tickers, applications with
 - **ESI:** only the public endpoint `GET /corporations/{corporation_id}/alliancehistory/` (no token, no scopes) for the probation – for all alliance corps when a round is opened or an officer clicks *Update join dates from ESI*, and for the applicants right before the distribution. The automatic calls are skipped when the probation is 0. If ESI is down the stored date is kept; a corp without any known date is never blocked.
 - zKillboard stats are monthly, so the PvP window is counted in full months. If zKillboard is down, PvP counts as 0 for the affected corps and the round shows a warning – use *Re-run distribution* later.
 - **Active members** and the **activity rate** use the Corptools login data (`last_known_login`); if there is none at all, every registered member counts as active and the activity rate is 0 for everybody. The EVE member count comes from Alliance Auth's corp data (updated daily).
-- **Directors** are taken from the Corptools role data of active Corptools characters; role changes show up after the next Corptools update.
+- **Directors** (only relevant if *Directors may apply too* is on) are taken from the Corptools role data of active Corptools characters; role changes show up after the next Corptools update.
 - The Corptools refinery import only sees corps that added a **corp token** in Corptools – otherwise use the sheet import.
 - A failed distribution is not retried automatically; the round shows the error and an officer starts it again with *Re-run distribution*. *Close now & distribute* ends the application phase early.
 - **Excel template:** the export contains the round's moon pool and current owners – it is meant for the CEOs of the corps. Imported applications are saved as entered by the importing officer. Uploads are limited to 5 MB per file and only accepted from officers.
@@ -195,3 +197,14 @@ The guide templates (`templates/moondistribution/guide/<lang>.html`) are generat
 ## License
 
 GPL-3.0
+
+## Progress bar and test imports (officers)
+
+- **Progress bar:** the round page shows the stage of the distribution (start, member and FAT counting, zKillboard, scoring, allocation, saving) and updates by itself every 2 seconds. It pauses while the browser tab is in the background. During the application phase it shows how much of the application window has passed. After distribution it shows 100 %.
+- **Unlimited values:** the settings fields for the maximum number of wishes per corp and the maximum number of moons per corp store `32767` for "unlimited". The guide shows this as ∞.
+- **Test imports (`import_stats_csv`):** runs only in the container shell, for test data. The round name must start with `TEST`; for any other round the command refuses and the distribution ignores imported statistics.
+
+```bash
+python manage.py import_stats_csv <file.csv> --prefix "TEST R"
+python manage.py import_stats_csv --prefix "TEST R" --clear
+```

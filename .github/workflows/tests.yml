@@ -11,7 +11,7 @@ jobs:
     strategy:
       matrix:
         python-version: ["3.11", "3.12"]
-        allianceauth: ["5.2.0", "5.4.0"]
+        allianceauth: ["5.2.0", "5.4.0", "5.6.0", "5.7.1"]
     services:
       redis:
         image: redis:7

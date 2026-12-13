@@ -7,7 +7,7 @@ from django.contrib import messages
 from django.contrib.auth.models import Group, User
 from django.db import transaction
 from django.db.models import Count, Prefetch, Q
-from django.http import HttpResponse
+from django.http import HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.utils.http import url_has_allowed_host_and_scheme
@@ -135,6 +135,31 @@ def index(request):
         alliance_corps=alliance_corporations() if request.user.has_perm("moondistribution.mining_officer") else [],
         no_alliance=settings.alliance_id is None,
     ))
+
+
+@check_access()
+def round_progress(request, round_id: int):
+    """JSON for the progress bar of a round: status, percent, label and the last error."""
+    round_obj = get_object_or_404(_visible_rounds(request), pk=round_id)
+    percent, label = round_obj.progress_percent, round_obj.progress_label
+    if round_obj.status == Round.Status.DONE:
+        percent, label = 100, "Distributed"
+    elif round_obj.status == Round.Status.OPEN and round_obj.application_start and round_obj.application_end:
+        # while applications are open: share of the application window that has passed
+        span = (round_obj.application_end - round_obj.application_start).total_seconds()
+        passed = (timezone.now() - round_obj.application_start).total_seconds()
+        percent = int(min(100, max(0, 100 * passed / span))) if span > 0 else 0
+        label = "Applications open"
+    elif round_obj.status == Round.Status.DRAFT:
+        percent, label = 0, "Draft – not opened yet"
+    elif round_obj.status == Round.Status.CLOSED and not label:
+        label = "Waiting for the distribution to start"
+    return JsonResponse({
+        "status": round_obj.status,
+        "percent": percent,
+        "label": label,
+        "error": round_obj.last_error,
+    })
 
 
 @check_access()
@@ -417,7 +442,10 @@ def round_close_now(request, round_id: int):
 def round_redistribute(request, round_id: int):
     """Re-run evaluation and distribution (e.g. after zKillboard was down)."""
     round_obj = get_object_or_404(Round, pk=round_id, status__in=[Round.Status.CLOSED, Round.Status.DONE])
-    Round.objects.filter(pk=round_obj.pk).update(status=Round.Status.CLOSED, last_error="")
+    # reset the progress too, otherwise the old 100 % of the last run would show until the new run reports
+    Round.objects.filter(pk=round_obj.pk).update(
+        status=Round.Status.CLOSED, last_error="", progress_percent=0, progress_label="Restarting…",
+    )
     if _queue(request, distribute_round, round_obj.pk):
         messages.success(request, _("Distribution restarted – reload in a moment."))
     return redirect("moondistribution:round_detail", round_id=round_obj.pk)

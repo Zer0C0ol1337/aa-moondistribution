@@ -647,11 +647,31 @@ EXTRA = {
 }
 
 
+# Criterion "Discord / Mumble linked" (weight_platforms): name and source per language
+PLATFORMS = {
+    "en": ("Discord / Mumble linked", "Players whose main is in your corp and who linked Discord or Mumble in the Auth"),
+    "de": ("Discord / Mumble verknüpft", "Spieler, deren Hauptcharakter in eurer Corp ist und die Discord oder Mumble in der Auth verknüpft haben"),
+    "fr": ("Discord / Mumble liés", "Joueurs dont le personnage principal est dans votre corp et qui ont lié Discord ou Mumble dans l'Auth"),
+    "es": ("Discord / Mumble vinculados", "Jugadores cuyo personaje principal está en vuestra corp y que han vinculado Discord o Mumble en el Auth"),
+    "it": ("Discord / Mumble collegati", "Giocatori il cui personaggio principale è nella vostra corp e che hanno collegato Discord o Mumble nell'Auth"),
+    "nl": ("Discord / Mumble gekoppeld", "Spelers wiens hoofdpersonage in je corp zit en die Discord of Mumble in de Auth hebben gekoppeld"),
+    "pl": ("Discord / Mumble połączone", "Gracze, których główna postać jest w waszej corp i którzy połączyli Discord lub Mumble w Auth"),
+    "ru": ("Discord / Mumble привязаны", "Игроки, чей основной персонаж в вашей корпорации и которые привязали Discord или Mumble в Auth"),
+    "uk": ("Discord / Mumble прив'язано", "Гравці, чий основний персонаж у вашій корпорації і які прив'язали Discord або Mumble в Auth"),
+    "ja": ("Discord / Mumble 連携", "メインキャラクターが自コーポにいて、Auth で Discord または Mumble を連携しているプレイヤー"),
+    "ko": ("Discord / Mumble 연결", "메인 캐릭터가 소속 코퍼레이션에 있고 Auth에서 Discord 또는 Mumble을 연결한 플레이어"),
+    "zh_hans": ("Discord / Mumble 已绑定", "主角色在本军团且在 Auth 中绑定了 Discord 或 Mumble 的玩家"),
+}
+
+
 def add_extras(lang: str) -> None:
     """Add the intel row to the criteria table and the fleet value / report point lists below it (section 5)."""
     n_intel, src_intel, fleet_values, other_fleets, report_values = EXTRA[lang]
     heading, html = T[lang]["sections"][4]
-    row = ("{% if s.weight_intel %}<tr><td>" + n_intel + "</td><td>" + src_intel
+    n_plat, src_plat = PLATFORMS[lang]
+    row = ("{% if s.weight_platforms %}<tr><td>" + n_plat + "</td><td>" + src_plat
+           + '</td><td class="text-end">{{ s.weight_platforms }}</td></tr>{% endif %}\n         '
+           + "{% if s.weight_intel %}<tr><td>" + n_intel + "</td><td>" + src_intel
            + '</td><td class="text-end">{{ s.weight_intel }}</td></tr>{% endif %}\n         ')
     lists = (
         "\n         {% if fleet_factors or s.default_fleet_factor != 1 %}<p>" + fleet_values + "</p><ul>"
@@ -665,8 +685,50 @@ def add_extras(lang: str) -> None:
     T[lang]["sections"][4] = (heading, html)
 
 
+# Two sentences that members ask about: the progress bar on the round page, and who claims SIG moons.
+# (progress, sig_leader) per language
+GUIDE_NOTES = {
+    "en": ("On the round page a progress bar shows where the distribution stands. While applications are open it shows how much of the application time has passed; after closing, it fills step by step until the distribution is done (100 %).",
+           "The moons of an alliance SIG are claimed by the leader of that SIG group only; other members of the group cannot claim them."),
+    "de": ("Auf der Rundenseite zeigt ein Fortschrittsbalken, wo die Verteilung gerade steht. Solange die Bewerbung läuft, zeigt er, wie viel der Bewerbungszeit vergangen ist; nach dem Schließen füllt er sich Schritt für Schritt bis zum Ende der Verteilung (100 %).",
+           "Die Monde einer Allianz-SIG beantragt nur der Leader dieser SIG-Gruppe; andere Mitglieder der Gruppe können sie nicht beantragen."),
+    "es": ("En la página de la ronda, una barra de progreso muestra en qué punto está el reparto. Mientras las solicitudes están abiertas, muestra cuánto del plazo ya ha pasado; al cerrar, se llena paso a paso hasta terminar el reparto (100 %).",
+           "Las lunas de un SIG de la alianza solo las reclama el líder de ese grupo SIG; los demás miembros del grupo no pueden reclamarlas."),
+    "fr": ("Sur la page de la manche, une barre de progression indique où en est la répartition. Pendant que les candidatures sont ouvertes, elle montre la part de la période écoulée ; après la clôture, elle se remplit étape par étape jusqu'à la fin de la répartition (100 %).",
+           "Les lunes d'un SIG de l'alliance ne sont réclamées que par le leader de ce groupe SIG ; les autres membres du groupe ne peuvent pas les réclamer."),
+    "it": ("Nella pagina del round una barra di avanzamento mostra a che punto è la distribuzione. Mentre le candidature sono aperte mostra quanto del tempo di candidatura è trascorso; dopo la chiusura si riempie passo dopo passo fino alla fine della distribuzione (100 %).",
+           "Le lune di un SIG dell'alleanza le richiede solo il leader di quel gruppo SIG; gli altri membri del gruppo non possono richiederle."),
+    "nl": ("Op de rondepagina laat een voortgangsbalk zien waar de verdeling staat. Zolang de aanvragen openstaan, toont hij hoeveel van de aanvraagtijd voorbij is; na het sluiten vult hij zich stap voor stap tot de verdeling klaar is (100 %).",
+           "De manen van een SIG van de alliantie worden alleen door de leider van die SIG-groep geclaimd; andere leden van de groep kunnen ze niet claimen."),
+    "pl": ("Na stronie rundy pasek postępu pokazuje, na jakim etapie jest rozdzielanie. Gdy zgłoszenia są otwarte, pokazuje, jaka część czasu na zgłoszenia już minęła; po zamknięciu wypełnia się krok po kroku, aż rozdzielanie się zakończy (100 %).",
+           "Księżyce SIG sojuszu może zgłaszać tylko lider tej grupy SIG; pozostali członkowie grupy nie mogą ich zgłaszać."),
+    "ru": ("На странице раунда полоса прогресса показывает, где сейчас распределение. Пока заявки открыты, она показывает, сколько времени на заявки уже прошло; после закрытия она заполняется шаг за шагом до конца распределения (100 %).",
+           "Луны SIG альянса заявляет только лидер этой группы SIG; другие участники группы не могут их заявлять."),
+    "uk": ("На сторінці раунду смуга прогресу показує, де зараз розподіл. Поки заявки відкриті, вона показує, скільки часу на заявки вже минуло; після закриття вона заповнюється крок за кроком до завершення розподілу (100 %).",
+           "Місяці SIG альянсу заявляє лише лідер цієї групи SIG; інші учасники групи не можуть їх заявляти."),
+    "ja": ("ラウンドページの進捗バーで、分配がどこまで進んだかを確認できます。申請期間中は申請期間のうち経過した割合を表示し、締め切り後は分配が完了する（100 %）まで段階的に満たされていきます。",
+           "同盟 SIG のムーンは、その SIG グループのリーダーだけが申請できます。グループの他のメンバーは申請できません。"),
+    "ko": ("라운드 페이지의 진행 막대에서 분배가 어디까지 왔는지 볼 수 있습니다. 신청 기간 중에는 신청 기간이 얼마나 지났는지 보여 주고, 마감 후에는 분배가 끝날 때까지(100 %) 단계별로 채워집니다.",
+           "얼라이언스 SIG의 위성은 해당 SIG 그룹의 리더만 신청할 수 있습니다. 그룹의 다른 구성원은 신청할 수 없습니다."),
+    "zh_hans": ("在本轮页面上，进度条显示分配进行到哪一步。申请期间，它显示申请时间已过去的比例；关闭后会逐步填满，直到分配完成（100 %）。",
+                "联盟 SIG 的卫星只能由该 SIG 组的组长申请，组内其他成员不能为其申请。"),
+}
+
+
+def add_guide_notes(lang: str) -> None:
+    """Add the progress-bar sentence after the timeline (section 2) and the SIG sentence after the moon assignment (section 7)."""
+    progress, sig_leader = GUIDE_NOTES[lang]
+    heading, html = T[lang]["sections"][1]
+    assert html.count("</ol>") == 1, lang
+    html = html.replace("</ol>", "</ol>\n        <p>" + progress + "</p>")
+    T[lang]["sections"][1] = (heading, html)
+    heading, html = T[lang]["sections"][6]
+    T[lang]["sections"][6] = (heading, html.rstrip() + "\n         <p>" + sig_leader + "</p>")
+
+
 for _lang in T:
     add_extras(_lang)
+    add_guide_notes(_lang)
 
 
 TEMPLATE = """{{% extends "moondistribution/guide/_layout.html" %}}
@@ -681,6 +743,12 @@ TEMPLATE = """{{% extends "moondistribution/guide/_layout.html" %}}
 os.makedirs(OUT, exist_ok=True)
 for lang, data in T.items():
     body = "\n".join(f'<h5 class="mt-3">{h}</h5>\n{txt}' for h, txt in data["sections"])
+    # 32767 means "unbegrenzt": show ∞ instead of the number (wishes and moons per corp)
+    for snippet in ("{{ s.max_wishes }}", "{{ s.max_moons_per_corp }}"):
+        body = body.replace(
+            f"<strong>{snippet}</strong>",
+            f"{{% if {snippet[3:-3]} >= 32767 %}}<strong>∞</strong>{{% else %}}<strong>{snippet}</strong>{{% endif %}}",
+        )
     with open(os.path.join(OUT, f"{lang}.html"), "w", encoding="utf-8") as f:
         f.write(TEMPLATE.format(lang=lang, title=data["title"], body=body, footer=data["footer"]))
 print(sorted(T))

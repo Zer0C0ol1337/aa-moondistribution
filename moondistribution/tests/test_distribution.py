@@ -378,3 +378,46 @@ class TestProbationHelpers(SimpleTestCase):
         self.assertEqual(add_months(datetime(2026, 11, 30), 3), datetime(2027, 2, 28))
         self.assertEqual(add_months(datetime(2026, 9, 15), 3), datetime(2026, 12, 15))
 
+
+
+class TestPlatformsCriterion(SimpleTestCase):
+    """The Discord / Mumble criterion works like the others; without a weight it is ignored."""
+
+    def test_linked_players_are_scaled_against_the_best_corp(self):
+        """Linked players per corp, best = 100 and the others relative to it."""
+        raw = {1: {"pvp": 0, "members": 10, "platforms": 8}, 2: {"pvp": 0, "members": 10, "platforms": 4}}
+        res = normalize_scores(raw, {"platforms": 100})
+        self.assertEqual((res[1]["score_platforms"], res[2]["score_platforms"]), (100.0, 50.0))
+
+    def test_zero_weight_ignores_the_criterion(self):
+        """With weight 0 the linked players do not change the total."""
+        raw = {1: {"pvp": 10, "platforms": 8}, 2: {"pvp": 10, "platforms": 0}}
+        res = normalize_scores(raw, {"pvp": 100, "platforms": 0})
+        self.assertEqual(res[1]["total"], res[2]["total"])
+
+
+class TestAllocationByRarity(SimpleTestCase):
+    """Rarity comes before the wish priority: R32 on priority 4 beats R8 on priority 1."""
+
+    def test_r32_beats_r8_with_better_priority(self):
+        """A corp takes its best free rarity, the priority only decides within the same rarity."""
+        wishes = {1: [(1, 10), (4, 20)]}                  # moon 10 = R8 (prio 1), moon 20 = R32 (prio 4)
+        rarities = {10: "R8", 20: "R32"}
+        picks = allocate_moons([1], wishes, 1, rarities)
+        self.assertEqual([p["moon"] for p in picks], [20])
+
+    def test_better_moon_within_the_same_rarity_first(self):
+        """Two R32 wishes: the one with the higher share of the valuable ore is taken, even on a later priority."""
+        wishes = {1: [(1, 11), (4, 12)]}
+        rarities = {11: "R32", 12: "R32"}
+        quality = {11: 32050.0, 12: 32059.9}   # rarity_sort: rarity class, then share
+        picks = allocate_moons([1], wishes, 1, rarities, moon_quality=quality)
+        self.assertEqual([p["moon"] for p in picks], [12])
+
+    def test_priority_decides_when_quality_is_equal(self):
+        """Same rarity and same share: the better wish priority wins."""
+        wishes = {1: [(2, 11), (1, 12)]}
+        rarities = {11: "R32", 12: "R32"}
+        quality = {11: 32050.0, 12: 32050.0}
+        picks = allocate_moons([1], wishes, 1, rarities, moon_quality=quality)
+        self.assertEqual([p["moon"] for p in picks], [12])

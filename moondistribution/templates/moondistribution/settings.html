@@ -55,6 +55,13 @@
                                 <label class="form-label" for="{{ form.weight_intel.id_for_label }}">{% translate "Intel / reports" %}</label>
                                 {{ form.weight_intel }}{{ form.weight_intel.errors }}
                             </div>
+                            <div class="col-6 col-md-2">
+                                <label class="form-label" for="{{ form.weight_platforms.id_for_label }}">{% translate "Discord / Mumble linked" %}</label>
+                                {{ form.weight_platforms }}{{ form.weight_platforms.errors }}
+                            </div>
+                            <div class="col-12 form-text mt-1">
+                                {% translate "Discord / Mumble linked = players with a linked Discord or Mumble account in Alliance Auth (registration only, not activity)." %}
+                            </div>
                             <div class="col-12 form-text mt-1">
                                 {% translate "Active members = number of players (AA users with their main in the corp) who logged in recently – favours big corps. Activity rate = share of all characters in the corp (EVE member count) that logged in recently – favours corps where most members are really active, regardless of size. Intel / reports = points for wormhole reports, intel etc. that the Mining Officers enter on the round page (value per report type below)." %}
                             </div>

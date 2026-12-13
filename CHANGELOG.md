@@ -1,10 +1,39 @@
 # Changelog
 
+## [0.2.0] - 2026-12-13
+
+### Fixed
+
+- Probation check: ESI answers "304 Not Modified" when the alliance history did not change. That was treated as an error, so the join date of the corp was lost. Now the stored join date stays and only the check time is refreshed.
+- Progress bar and sortable tables on the round pages: the progress script runs after the page is loaded, and the sort script is wrapped in its `<script>` tag.
+- Allocation: a corp now takes its best still-free moon by rarity (R32, R16, R8, R4) before the wish priority. Before, the first wish decided, so a corp with an R8 on priority 1 got the R8 even if an R32 was on its list. The README already described this rule. Priority only decides within the same rarity.
+
+### Added
+
+- Progress bar on the round page: shows the stage of the distribution (start, member and FAT counting, zKillboard, scoring, allocation, saving) and updates by itself every 2 seconds. During the application phase it shows how much of the window has passed. Migration `0015`, JSON endpoint `round/<id>/progress/`.
+- Management command `import_stats_csv`: imports a monthly statistics CSV (kills, pilots, FAT, Discord/Mumble) as the scores of a round, for testing with real numbers. Corps that are missing in the file get zero; corps that left the alliance are skipped. Migration `0014` (table `ImportedStat`).
+- New scoring criterion *Discord / Mumble linked*: players with a linked Discord or Mumble account in Alliance Auth. Own weight in the settings, default 0 (off). Migration `0013`.
+
+### Changed
+
+- Access: only the CEO group (and Co-CEOs) get `basic_access`; Mining Officers and Leadership get `mining_officer`. Directors are no longer allowed to apply by default: the setting *Directors may apply too* now defaults to off (migration `0012`). On an existing install the stored value stays as it is, so check it in the settings page.
+- The permission text no longer says "CEO/Director".
+- Re-run distribution resets the progress bar to 0 %.
+- The guide (How it works) takes the current settings: the Discord/Mumble line is shown when that criterion has a weight, and an unlimited value (32767) is shown as ∞.
+
 ## [0.1.17] - 2026-11-12
 
 ### Changed
 
 - Permissions: members get no access to Moon Distribution. `moondistribution.basic_access` is meant for the CEO and director group only (not the member state); Mining Officers and Leadership get `mining_officer`. README updated accordingly, including the SIG leader note.
+
+## [0.1.16] - 2026-11-12
+
+### Changed
+
+- Corptools is an optional extra (`pip install "aa-moondistribution[corptools]"`), no longer a hard dependency
+- README: setup notes for the Corptools dependency chain, trust and permission notes, zKillboard outage behaviour, data protection
+- Retention: the last finished round is kept until the next distribution is finished; then all older finished rounds are deleted (with their applications, allocations and scores)
 
 ## [0.1.15] - 2026-11-12
 
@@ -20,9 +49,6 @@
 ### Changed
 
 - `CorporationScore.fleet_participations` is now a decimal number (weighted FATs)
-- Corptools is an optional extra (`pip install "aa-moondistribution[corptools]"`), no longer a hard dependency
-- README: setup notes for the Corptools dependency chain, trust and permission notes, zKillboard outage behaviour, data protection
-- Retention: the last finished round is kept until the next distribution is finished; then all older finished rounds are deleted (with their applications, allocations and scores)
 
 ## [0.1.14] - 2026-10-30
 

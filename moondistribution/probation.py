@@ -79,8 +79,17 @@ def fetch_join_date(corporation_id: int, alliance_id: int):
     return join_date_from_history(history, alliance_id)
 
 
+def _is_not_modified(exc) -> bool:
+    """True if the exception is the ESI '304 Not Modified' answer (the client cache is still valid)."""
+    try:
+        from esi.exceptions import HTTPNotModified
+    except ImportError:  # esi not installed in this environment (e.g. unit tests)
+        return False
+    return isinstance(exc, HTTPNotModified)
+
+
 def update_join_dates(corporations) -> dict:
-    """Refresh the stored join date of the given corps from ESI. ESI errors keep the old value."""
+    """Refresh the stored join date of the given corps from ESI. ESI errors keep the old value; 304 keeps it too."""
     settings = DistributionSettings.get_solo()
     stats = {"updated": 0, "failed": 0}
     if not settings.alliance_id:
@@ -88,8 +97,18 @@ def update_join_dates(corporations) -> dict:
     for corp in corporations:
         try:
             joined = fetch_join_date(corp.corporation_id, settings.alliance_id)
-        except Exception:  # ESI down / timeout – never block anybody because of that
-            logger.warning("Alliance history of corp %s not available from ESI", corp.corporation_id, exc_info=True)
+        except Exception as exc:
+            # 304 Not Modified: ESI says the history did not change since our last call.
+            # The stored join date is still correct, so only the check time is refreshed.
+            if _is_not_modified(exc):
+                stored = CorporationProbation.objects.filter(corporation=corp).first()
+                if stored is not None:
+                    stored.checked_at = timezone.now()
+                    stored.save(update_fields=["checked_at"])
+                    stats["unchanged"] = stats.get("unchanged", 0) + 1
+                    continue
+            # ESI down / timeout – never block anybody because of that
+            logger.warning("Alliance history of one corp not available from ESI", exc_info=True)
             stats["failed"] += 1
             continue
         CorporationProbation.objects.update_or_create(

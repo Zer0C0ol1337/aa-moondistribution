@@ -44,7 +44,7 @@
                         {% endfor %}
                     </ul>
                 {% else %}
-                    <p class="mb-0 text-muted">{% translate "Only the CEO or a director of a corp can apply." %}</p>
+                    <p class="mb-0 text-muted">{% translate "Only the CEO of a corp can apply (directors only if the alliance allows it)." %}</p>
                 {% endif %}
                 {% if is_officer and info.round.is_open %}
                     <div class="mt-3">{% include "moondistribution/_officer_apply.html" with round_obj=info.round %}</div>

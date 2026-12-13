@@ -50,6 +50,26 @@
     {% if round.last_error and is_officer %}
         <div class="alert alert-warning small">{{ round.last_error }}</div>
     {% endif %}
+    {% if round.status == "open" or round.status == "closed" or round.status == "done" %}
+    {# Once the round is distributed the bar stays visible at 100 % (no polling needed) #}
+    <div class="card mb-3">
+        <div class="card-body py-2">
+            <div class="d-flex justify-content-between small mb-1">
+                {% if round.status == "done" %}
+                <span id="md-progress-label">{% translate "Distributed" %}</span>
+                <span id="md-progress-pct">100 %</span>
+                {% else %}
+                <span id="md-progress-label">{{ round.progress_label }}</span>
+                <span id="md-progress-pct">{{ round.progress_percent }} %</span>
+                {% endif %}
+            </div>
+            <div class="progress" style="height: 1.1rem;">
+                <div id="md-progress-bar" class="progress-bar progress-bar-striped progress-bar-animated"
+                     role="progressbar" style="width: {% if round.status == 'done' %}100{% else %}{{ round.progress_percent }}{% endif %}%;"></div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
     {% if round.status == "closed" %}
         {% if round.last_error %}
             <div class="alert alert-danger">{% translate "The distribution failed. An officer can start it again with “Re-run distribution”." %}</div>
@@ -133,6 +153,7 @@
                         <th class="text-end" title="{% translate 'Active characters / EVE member count' %}">{% translate "Activity rate" %}</th>
                         <th class="text-end" title="{% translate 'FATs weighted by fleet type' %}">{% translate "Fleets" %}</th>
                         {% if snapshot.weights.intel %}<th class="text-end">{% translate "Intel / reports" %}</th>{% endif %}
+                        {% if snapshot.weights.platforms %}<th class="text-end">{% translate "Discord / Mumble" %}</th>{% endif %}
                         <th class="text-end">{% translate "Activity" %}</th>
                         <th class="text-end">{% translate "Bonus" %}</th>
                         <th class="text-end">{% translate "Score" %}</th>
@@ -154,6 +175,7 @@
                             </td>
                             <td class="text-end">{{ s.fleet_participations|floatformat:"-1" }} <span class="text-muted small">({{ s.score_fleet|floatformat:0 }})</span></td>
                             {% if snapshot.weights.intel %}<td class="text-end">{{ s.intel_points|floatformat:"-1" }} <span class="text-muted small">({{ s.score_intel|floatformat:0 }})</span></td>{% endif %}
+                            {% if snapshot.weights.platforms %}<td class="text-end">{% if s.no_auth_data %}<span class="text-muted">–</span>{% else %}{{ s.platforms_linked }} <span class="text-muted small">({{ s.score_platforms|floatformat:0 }})</span>{% endif %}</td>{% endif %}
                             <td class="text-end">{{ s.base_score|floatformat:1 }}</td>
                             <td class="text-end small">
                                 {% if s.bonus_auto %}<span class="badge text-bg-info" title="{% translate 'Compensation for the previous round' %}">+{{ s.bonus_auto|floatformat:0 }}</span>{% endif %}
@@ -367,3 +389,49 @@
         {% endfor %}
     {% endif %}
 {% endblock moondist_content %}
+
+
+{% block extra_script %}
+    {{ block.super }}
+    {% if round.status == "open" or round.status == "closed" %}
+    <script>
+    // Runs after the whole page is parsed, so the progress elements exist.
+    document.addEventListener("DOMContentLoaded", function () {
+        var url = "{% url 'moondistribution:round_progress' round.pk %}";
+        var startStatus = "{{ round.status }}";
+        var bar = document.getElementById("md-progress-bar");
+        var label = document.getElementById("md-progress-label");
+        var pct = document.getElementById("md-progress-pct");
+        if (!bar || !label || !pct) {
+            console.warn("moondistribution: progress elements not found");
+            return;
+        }
+        // Shows the server state in the progress card (width, percent text, label, error colour)
+        function show(d) {
+            var p = Math.max(0, Math.min(100, Number(d.percent) || 0));
+            bar.style.width = p + "%";
+            pct.textContent = p + " %";
+            label.textContent = d.error ? "Error: " + d.error : (d.label || "");
+            bar.classList.toggle("bg-danger", !!d.error);
+        }
+        // Asks the server every 2 seconds; errors go to the browser console instead of being hidden
+        function tick() {
+            if (document.hidden) { return; }  // no polling while the tab is in the background
+            fetch(url, { credentials: "same-origin", headers: { "Accept": "application/json" } })
+                .then(function (r) {
+                    if (!r.ok) { throw new Error("HTTP " + r.status); }
+                    return r.json();
+                })
+                .then(function (d) {
+                    show(d);
+                    // status changed (e.g. closed -> distributed): reload once to show the new state
+                    if (d.status !== startStatus) { window.location.reload(); }
+                })
+                .catch(function (err) { console.error("moondistribution progress:", err); });
+        }
+        tick();
+        setInterval(tick, 2000);
+    });
+    </script>
+    {% endif %}
+{% endblock extra_script %}

@@ -83,7 +83,7 @@ class SettingsForm(forms.ModelForm):
     class Meta:
         model = DistributionSettings
         fields = ["alliance_id", "probation_months", "weight_pvp", "weight_fleet", "weight_members", "weight_activity",
-                  "weight_intel", "default_fleet_factor", "per_member", "application_days", "max_moons_per_corp", "max_wishes", "active_days",
+                  "weight_intel", "weight_platforms", "default_fleet_factor", "per_member", "application_days", "max_moons_per_corp", "max_wishes", "active_days",
                   "allow_directors", "exclude_r64", "max_r32_per_corp", "max_r16_per_corp",
                   "bonus_no_moon", "bonus_no_r32"]
 
@@ -98,7 +98,7 @@ class SettingsForm(forms.ModelForm):
         """At least one criterion must have a weight > 0."""
         data = super().clean()
         weights = [data.get(f) for f in (
-            "weight_pvp", "weight_members", "weight_fleet", "weight_activity", "weight_intel",
+            "weight_pvp", "weight_members", "weight_fleet", "weight_activity", "weight_intel", "weight_platforms",
         )]
         if all(w is not None for w in weights) and sum(weights) == 0:
             raise forms.ValidationError(_("At least one weight must be greater than 0."))

@@ -11,7 +11,7 @@ import requests
 
 from django.apps import apps
 from django.contrib.auth.models import User
-from django.db.models import Count
+from django.db.models import Count, Q
 from django.utils import timezone
 
 from allianceauth.services.hooks import get_extension_logger
@@ -217,6 +217,31 @@ def collect_fleets(corp_ids: list, start: date, end: date, table: dict | None = 
     return {cid: round(v, 2) for cid, v in result.items()}
 
 
+def collect_platforms(corp_ids: list) -> dict:
+    """Players per corp who linked a Discord or Mumble account in Alliance Auth.
+
+    Only the registration counts, not the last use. Like the members, every AA user is counted
+    for the corp of his main character. Services that are not installed are skipped.
+    """
+    result = {cid: 0 for cid in corp_ids}
+    linked = Q()
+    if apps.is_installed("allianceauth.services.modules.discord"):
+        linked |= Q(discord__isnull=False)
+    if apps.is_installed("allianceauth.services.modules.mumble"):
+        linked |= Q(mumble__isnull=False)
+    if not linked or not corp_ids:
+        return result
+    rows = (
+        User.objects.filter(profile__main_character__corporation_id__in=corp_ids)
+        .filter(linked)
+        .values("profile__main_character__corporation_id")
+        .annotate(n=Count("id", distinct=True))
+    )
+    for row in rows:
+        result[row["profile__main_character__corporation_id"]] = row["n"]
+    return result
+
+
 def collect_intel(corp_ids: list, round_obj) -> dict:
     """Intel / wormhole report points per corp: entries of the round (count x points of the type)."""
     result = {cid: 0.0 for cid in corp_ids}
@@ -253,7 +278,7 @@ def fetch_zkill_kills(corporation_id: int, start: date, end: date) -> int:
     return kills
 
 
-def collect_pvp(corp_ids: list, start: date, end: date) -> tuple:
+def collect_pvp(corp_ids: list, start: date, end: date, progress=None) -> tuple:
     """Kills per corp from zKillboard. Returns ({corp_id: kills}, {corp_ids with errors})."""
     result, errors = {}, set()
     for i, cid in enumerate(corp_ids):
@@ -265,6 +290,8 @@ def collect_pvp(corp_ids: list, start: date, end: date) -> tuple:
             logger.warning("zKillboard request for corp %s failed: %s", cid, exc)
             result[cid] = 0
             errors.add(cid)
+        if progress:
+            progress(i + 1, len(corp_ids))
     return result, errors
 
 

@@ -13,6 +13,7 @@
          <li>Danach wird die Runde automatisch ausgewertet und <strong>genau einmal</strong> verteilt.</li>
          <li>Alle Bewerber bekommen eine Auth-Benachrichtigung mit dem Ergebnis. Die komplette Rangliste steht auf der Rundenseite.</li>
          </ol>
+        <p>Auf der Rundenseite zeigt ein Fortschrittsbalken, wo die Verteilung gerade steht. Solange die Bewerbung läuft, zeigt er, wie viel der Bewerbungszeit vergangen ist; nach dem Schließen füllt er sich Schritt für Schritt bis zum Ende der Verteilung (100 %).</p>
 <h5 class="mt-3">3. Wer darf sich bewerben?</h5>
 <p>Der <strong>CEO</strong>{% if s.allow_directors %} oder ein <strong>Direktor</strong>{% endif %} einer Allianz-Corp – eine Bewerbung pro Corp.
          {% if s.allow_directors %}Direktoren werden über Corptools erkannt, der Charakter braucht also einen aktiven Corptools-Audit.{% endif %}</p>
@@ -21,7 +22,7 @@
 <h5 class="mt-3">4. So bewerbt ihr euch</h5>
 <ol>
          <li>Öffnet <em>Moon Distribution → Runden</em> und klickt bei eurer Corp auf <em>Bewerben</em>.</li>
-         <li>Hakt alle Monde an, die eure Corp möchte – bis zu <strong>{{ s.max_wishes }}</strong>. Die Monde sind in Tabs nach Region sortiert, eure Auswahl gilt über alle Tabs.</li>
+         <li>Hakt alle Monde an, die eure Corp möchte – bis zu {% if s.max_wishes >= 32767 %}<strong>∞</strong>{% else %}<strong>{{ s.max_wishes }}</strong>{% endif %}. Die Monde sind in Tabs nach Region sortiert, eure Auswahl gilt über alle Tabs.</li>
          <li>Ein Klick auf eine Spaltenüberschrift sortiert (z. B. nach Rarity oder nach dem Anteil des wertvollen Erzes), Shift+Klick fügt eine zweite Sortierstufe hinzu.</li>
          <li>Speichern. Alle angehakten Monde zählen gleich – es gibt keine Rangfolge.</li>
          </ol>
@@ -37,6 +38,7 @@
          {% if s.weight_fleet %}<tr><td>Fleets</td><td>Fleet-Teilnahmen (FAT-Links)</td><td class="text-end">{{ s.weight_fleet }}</td></tr>{% endif %}
          {% if s.weight_members %}<tr><td>Aktive Mitglieder</td><td>Spieler, deren Main in eurer Corp ist und die sich in den letzten {{ s.active_days }} Tagen eingeloggt haben</td><td class="text-end">{{ s.weight_members }}</td></tr>{% endif %}
          {% if s.weight_activity %}<tr><td>Aktivquote</td><td>Anteil aller Charaktere in eurer Corp (Mitgliederzahl laut EVE), die sich in den letzten {{ s.active_days }} Tagen eingeloggt haben – Charaktere, die nicht in der Auth registriert sind, zählen als inaktiv</td><td class="text-end">{{ s.weight_activity }}</td></tr>{% endif %}
+         {% if s.weight_platforms %}<tr><td>Discord / Mumble verknüpft</td><td>Spieler, deren Hauptcharakter in eurer Corp ist und die Discord oder Mumble in der Auth verknüpft haben</td><td class="text-end">{{ s.weight_platforms }}</td></tr>{% endif %}
          {% if s.weight_intel %}<tr><td>Intel / Meldungen</td><td>Punkte für Wormhole-Meldungen, Intel und Ähnliches, die die Mining Officer für die Runde eintragen</td><td class="text-end">{{ s.weight_intel }}</td></tr>{% endif %}
          </tbody></table>
          {% if fleet_factors or s.default_fleet_factor != 1 %}<p>Wert einer FAT je Fleet-Typ:</p><ul>{% for f in fleet_factors %}<li>{{ f.name }}: ×{{ f.factor|floatformat:"-2" }}</li>{% endfor %}<li>alle anderen Fleet-Typen: ×{{ s.default_fleet_factor|floatformat:"-2" }}</li></ul>{% endif %}
@@ -53,13 +55,14 @@
 <ol>
          <li>Alle bewerbenden Corps werden nach ihren Gesamtpunkten sortiert (bei Gleichstand gewinnt die frühere Bewerbung).</li>
          <li>Der Reihe nach bekommt jede Corp <strong>einen</strong> Mond: den besten ihrer angehakten Monde, der noch frei ist (zuerst Rarity, dann Anteil des wertvollen Erzes).</li>
-         <li>Dann beginnt der nächste Durchgang wieder bei der besten Corp – bis jede Corp <strong>{{ s.max_moons_per_corp }}</strong> Monde hat oder keiner ihrer Monde mehr frei ist.</li>
+         <li>Dann beginnt der nächste Durchgang wieder bei der besten Corp – bis jede Corp {% if s.max_moons_per_corp >= 32767 %}<strong>∞</strong>{% else %}<strong>{{ s.max_moons_per_corp }}</strong>{% endif %} Monde hat oder keiner ihrer Monde mehr frei ist.</li>
          </ol>
          <p>Limits pro Corp und Runde:
          {% if s.max_r32_per_corp is not None %}max. <strong>{{ s.max_r32_per_corp }}</strong> × <span class="md-chip md-r32">R32</span>{% endif %}
          {% if s.max_r16_per_corp is not None %}, max. <strong>{{ s.max_r16_per_corp }}</strong> × <span class="md-chip md-r16">R16</span>{% endif %}
          – ist ein Limit erreicht, bekommt eure Corp stattdessen den nächsten freien Mond einer anderen Klasse.</p>
          <p>Monde, die für Allianz-SIGs reserviert sind (von den Mining Officern bestätigt), sind auf der Rundenseite markiert und werden nicht verteilt. Wo bekannt, steht die monatliche Rental beim Mond.</p>
+         <p>Die Monde einer Allianz-SIG beantragt nur der Leader dieser SIG-Gruppe; andere Mitglieder der Gruppe können sie nicht beantragen.</p>
 <h5 class="mt-3">8. Tipps</h5>
 <ul>
          <li>Hakt genug Monde an – sind alle eure Monde vergeben, bevor ihr dran seid, geht eure Corp leer aus.</li>
