@@ -611,6 +611,20 @@ def moon_edit(request, moon_id: int | None = None):
 
 @officer_required
 @require_POST
+def moon_delete(request, moon_id: int):
+    """Delete a moon. Its allocations, applications' wishes and SIG claims go with it (CASCADE)."""
+    moon = get_object_or_404(Moon, pk=moon_id)
+    name = moon.name
+    allocations = Allocation.objects.filter(moon=moon).count()
+    moon.delete()
+    messages.success(request, _("Moon %(name)s deleted (%(count)s allocations removed).") % {
+        "name": name, "count": allocations,
+    })
+    return redirect("moondistribution:moons")
+
+
+@officer_required
+@require_POST
 def moon_sync(request):
     """Start the Corptools import now (instead of waiting for the daily task) – result as notification."""
     if _queue(request, sync_moons, request.user.pk):

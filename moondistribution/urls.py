@@ -34,6 +34,7 @@ urlpatterns = [
     path("moons/", views.moons, name="moons"),
     path("moons/new/", views.moon_edit, name="moon_add"),
     path("moons/<int:moon_id>/edit/", views.moon_edit, name="moon_edit"),
+    path("moons/<int:moon_id>/delete/", views.moon_delete, name="moon_delete"),
     path("moons/sync/", views.moon_sync, name="moon_sync"),
     # Officer: bulk edit and rarity import (moon scans / aa-moonmining)
     path("moons/bulk/", views.moon_bulk, name="moon_bulk"),

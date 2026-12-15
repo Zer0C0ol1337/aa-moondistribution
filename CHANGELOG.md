@@ -8,6 +8,10 @@
 - Duplicate moons: two refineries that resolve to the same moon name create one moon, not two.
 - Existing imports with non-moon names are set to inactive (not deleted), so allocations and history stay intact.
 
+### Added
+
+- Moons can be deleted from the moon list (officers only, with confirmation). Their allocations are removed with them.
+
 ## [0.2.0] - 2026-12-13
 
 ### Fixed
