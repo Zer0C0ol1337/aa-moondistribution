@@ -77,9 +77,11 @@
 
 {% block extra_script %}
     {{ block.super }}
+    <script>
     // Send the moon selection as one comma-separated field (thousands of checkboxes would exceed Django's field limit)
     document.getElementById("round-form").addEventListener("submit", function () {
         const ids = Array.from(document.querySelectorAll(".md-moon-pick:checked")).map(c => c.value);
         document.getElementById("moon-ids").value = ids.join(",");
     });
+    </script>
 {% endblock extra_script %}
