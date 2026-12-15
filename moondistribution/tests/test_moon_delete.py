@@ -39,3 +39,19 @@ class MoonDeleteTests(TestCase):
         response = self.client.get(self.url)
         self.assertEqual(response.status_code, 405)
         self.assertTrue(Moon.objects.filter(pk=self.moon.pk).exists())
+
+
+class MoonListRenderTests(MoonDeleteTests):
+    """The moon list renders the delete forms outside the bulk form (no nested <form>)."""
+
+    def test_list_contains_delete_form_and_bulk_checkbox(self):
+        self.client.force_login(self.officer)
+        response = self.client.get(reverse("moondistribution:moons"))
+        self.assertEqual(response.status_code, 200)
+        html = response.content.decode()
+        self.assertIn(f'id="moon-del-{self.moon.pk}"', html)
+        self.assertIn(f'form="moon-del-{self.moon.pk}"', html)
+        self.assertIn('name="moon_ids"', html)
+        # the bulk form must be closed before the delete forms start
+        self.assertLess(html.index('id="bulk-form"'), html.index(f'id="moon-del-{self.moon.pk}"'))
+        self.assertLess(html.index('</form>', html.index('id="bulk-form"')), html.index(f'id="moon-del-{self.moon.pk}"'))
