@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.1] - 2026-12-15
+
+### Fixed
+
+- Corptools moon import: the refinery's nearest celestial was taken as the moon name without checking it. Stargates ("Stargate (O4T-Z5)") and planets were imported as moons. Now only names of the form "PLANET - Moon N" are imported.
+- Duplicate moons: two refineries that resolve to the same moon name create one moon, not two.
+- Existing imports with non-moon names are set to inactive (not deleted), so allocations and history stay intact.
+
 ## [0.2.0] - 2026-12-13
 
 ### Fixed
