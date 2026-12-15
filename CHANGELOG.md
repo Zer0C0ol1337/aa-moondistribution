@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.2] - 2026-12-15
+
+### Fixed
+
+- Moon list, round form, application form and SIG claim: the JavaScript that sends the selection was written into the template without `<script>` tags, so the browser never ran it. Rounds were created without moons and the bulk actions reported "No moons selected".
+- Moon list: the delete button was placed inside the bulk form (nested forms), so it submitted the bulk form instead of deleting the moon.
+
 ## [0.2.1] - 2026-12-15
 
 ### Fixed
