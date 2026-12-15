@@ -145,7 +145,7 @@ R-ARKN I - Moon 1
                                 {% if moon.structure_id %}<i class="fas fa-satellite-dish me-1"></i>Corptools{% else %}<i class="fas fa-table me-1"></i>{% translate "Sheet" %}{% endif %}
                             </td>
                             <td data-value="{% if moon.is_active %}1{% else %}0{% endif %}">{% if moon.is_active %}<i class="fas fa-check text-success"></i>{% else %}<i class="fas fa-xmark"></i>{% endif %}</td>
-                            <td class="text-end"><a class="btn btn-sm btn-outline-secondary" href="{% url 'moondistribution:moon_edit' moon.pk %}"><i class="fas fa-pen"></i></a></td>
+                            <td class="text-end"><a class="btn btn-sm btn-outline-secondary" href="{% url 'moondistribution:moon_edit' moon.pk %}"><i class="fas fa-pen"></i></a> <form method="post" class="d-inline" action="{% url 'moondistribution:moon_delete' moon.pk %}" onsubmit="return confirm('{% translate "Delete this moon? Its allocations are removed too." %}');">{% csrf_token %}<button class="btn btn-sm btn-outline-danger" title="{% translate "Delete" %}"><i class="fas fa-trash"></i></button></form></td>
                         </tr>
                     {% empty %}
                         <tr><td colspan="11" class="text-muted">{% translate "No moons found." %}</td></tr>
