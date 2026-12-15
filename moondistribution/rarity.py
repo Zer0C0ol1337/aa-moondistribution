@@ -265,6 +265,34 @@ def fill_missing_regions() -> int:
 # Writing
 # ---------------------------------------------------------------------------
 
+_MOON_KEY_RE = re.compile(r"^\s*(.+?)\s+([IVXLCDM]+|\d+)\s*-\s*moon\s+(\d+)\s*$", re.IGNORECASE)
+
+
+def moon_key(name: str) -> str:
+    """Match key of a moon name: 'O2V-BK VI - Moon 15' and '02V-BK 6 - Moon 15' give the same key.
+
+    Corptools/ESI names use arabic planet numbers, pasted sheets use roman numerals (VI).
+    Falls back to the cleaned, lower-cased name if the pattern does not fit.
+    """
+    m = _MOON_KEY_RE.match(name or "")
+    if not m:
+        return " ".join((name or "").split()).lower()
+    system, planet, moon = m.group(1).strip().lower(), m.group(2), int(m.group(3))
+    planet_no = int(planet) if planet.isdigit() else _roman_to_int(planet.upper())
+    return f"{system}|{planet_no}|{moon}"
+
+
+def _roman_to_int(text: str) -> int:
+    """'VI' → 6. Unknown letters count as 0."""
+    values = {"I": 1, "V": 5, "X": 10, "L": 50, "C": 100, "D": 500, "M": 1000}
+    total, prev = 0, 0
+    for ch in reversed(text):
+        val = values.get(ch, 0)
+        total += -val if val < prev else val
+        prev = max(prev, val)
+    return total
+
+
 def apply_moon_data(entries: dict, overwrite: bool = False, create_missing: bool = False) -> dict:
     """Write rarity, composition and note to the moons (matched by case-insensitive name).
 
@@ -274,7 +302,7 @@ def apply_moon_data(entries: dict, overwrite: bool = False, create_missing: bool
     are not visible in Corptools.
     """
     stats = {"created": 0, "updated": 0, "unchanged": 0, "unknown": 0, "owners_not_in_aa": 0}
-    moons = {m.name.lower(): m for m in Moon.objects.all()}
+    moons = {moon_key(m.name): m for m in Moon.objects.all()}
 
     # Owner names from the paste → AA corps (case-insensitive name match)
     from allianceauth.eveonline.models import EveCorporationInfo
@@ -295,11 +323,11 @@ def apply_moon_data(entries: dict, overwrite: bool = False, create_missing: bool
         owner = entry.get("owner") or ""
         rental = entry.get("rental")
         owner_corp = corps.get(owner.lower()) if owner else None
-        moon = moons.get(clean.lower())
+        moon = moons.get(moon_key(clean))
 
         if moon is None:
-            if create_missing and clean.lower() not in new:
-                new[clean.lower()] = Moon(
+            if create_missing and moon_key(clean) not in new:
+                new[moon_key(clean)] = Moon(
                     name=clean, system_name=system_from_moon_name(clean),
                     rarity=rarity, composition=composition, notes=note,
                     owner_name=owner, owner_corporation=owner_corp, rental_isk=rental,
