@@ -51,7 +51,8 @@ class MoonListRenderTests(MoonDeleteTests):
         html = response.content.decode()
         self.assertIn(f'id="moon-del-{self.moon.pk}"', html)
         self.assertIn(f'form="moon-del-{self.moon.pk}"', html)
-        self.assertIn('name="moon_ids"', html)
+        # no field per moon: the selection travels as one CSV field (Django's field limit)
+        self.assertNotIn('name="moon_ids"', html)
         # the bulk form must be closed before the delete forms start
         self.assertLess(html.index('id="bulk-form"'), html.index(f'id="moon-del-{self.moon.pk}"'))
         self.assertLess(html.index('</form>', html.index('id="bulk-form"')), html.index(f'id="moon-del-{self.moon.pk}"'))
