@@ -27,6 +27,8 @@
         .md-r4 { background-color: #ffffff; }
         .md-none { background-color: #ffe066; }
         .md-chip.md-none, .md-chip.md- { background-color: #dee2e6; }
+        /* Shift+click sorts by several columns; without this the browser selects the header text */
+        th[data-sort] { user-select: none; -webkit-user-select: none; cursor: pointer; }
     </style>
 {% endblock extra_css %}
 
@@ -86,7 +88,5 @@
 {% endblock content %}
 
 {% block extra_script %}
-    <script>
     {% include "moondistribution/_sort_script.html" %}
-    </script>
 {% endblock extra_script %}

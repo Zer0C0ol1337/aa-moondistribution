@@ -394,7 +394,6 @@
 {% block extra_script %}
     {{ block.super }}
     {% if round.status == "open" or round.status == "closed" %}
-    <script>
     // Runs after the whole page is parsed, so the progress elements exist.
     document.addEventListener("DOMContentLoaded", function () {
         var url = "{% url 'moondistribution:round_progress' round.pk %}";
@@ -432,6 +431,5 @@
         tick();
         setInterval(tick, 2000);
     });
-    </script>
     {% endif %}
 {% endblock extra_script %}
