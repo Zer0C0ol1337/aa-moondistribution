@@ -69,6 +69,7 @@
 
 {% block extra_script %}
     {{ block.super }}
+    <script>
     // Live counter and single-field submit (thousands of moons would exceed Django's field limit)
     const mdCount = function () {
         document.getElementById("md-selected-count").textContent = document.querySelectorAll(".md-claim:checked").length;
@@ -79,4 +80,5 @@
         const ids = Array.from(document.querySelectorAll(".md-claim:checked")).map(function (c) { return c.value; });
         document.getElementById("moon-ids").value = ids.join(",");
     });
+    </script>
 {% endblock extra_script %}
