@@ -4,6 +4,7 @@ Every activity is attributed via the *main character* of the AA user. That way
 alt corps count for the corp of the player's main.
 """
 
+import re
 import time
 from datetime import date, timedelta
 
@@ -299,6 +300,16 @@ def collect_pvp(corp_ids: list, start: date, end: date, progress=None) -> tuple:
 # Moon import
 # ---------------------------------------------------------------------------
 
+# A moon as the ESI/Corptools name shows it, e.g. "DIBH-Q VI - Moon 3" or "02V-BK 6 - Moon 15".
+# Stargates ("Stargate (O4T-Z5)"), planets ("JO-32L VII") and other objects do not match.
+MOON_NAME_RE = re.compile(r"^.+ - Moon \d+$")
+
+
+def is_moon_name(name: str) -> bool:
+    """True if the celestial name is a moon (planet name plus ' - Moon N')."""
+    return bool(name) and MOON_NAME_RE.match(name.strip()) is not None
+
+
 def sync_moons_from_corptools() -> dict:
     """Create/update moons from the refineries (Athanor/Tatara) of all alliance corps in Corptools."""
     stats = {"created": 0, "updated": 0, "skipped": 0}
@@ -316,12 +327,20 @@ def sync_moons_from_corptools() -> dict:
     ).select_related("closest_celestial", "system_name", "corporation__corporation")
 
     now = timezone.now()
+    seen_names: set[str] = set()
     for structure in structures:
         celestial = structure.closest_celestial
         moon_name = celestial.celestial_name if celestial and celestial.celestial_name else ""
         if not moon_name:
             stats["skipped"] += 1  # celestial not resolved yet by Corptools
             continue
+        if not is_moon_name(moon_name):
+            stats["not_a_moon"] = stats.get("not_a_moon", 0) + 1  # stargate, planet or other object
+            continue
+        if moon_name in seen_names:
+            stats["duplicate"] = stats.get("duplicate", 0) + 1  # one refinery per moon
+            continue
+        seen_names.add(moon_name)
         _moon, created = Moon.objects.update_or_create(
             structure_id=structure.structure_id,
             defaults={
@@ -334,6 +353,18 @@ def sync_moons_from_corptools() -> dict:
             },
         )
         stats["created" if created else "updated"] += 1
+
+    # Imports from earlier versions may hold non-moon names (stargates, planets): deactivate, do not delete,
+    # so allocations and history stay intact.
+    stale = Moon.objects.filter(structure_id__isnull=False, is_active=True).exclude(
+        structure_id__in=[st.structure_id for st in structures],
+    )
+    stats["deactivated"] = 0
+    for moon in stale:
+        if not is_moon_name(moon.name):
+            moon.is_active = False
+            moon.save(update_fields=["is_active"])
+            stats["deactivated"] += 1
 
     # Fill missing rarities from aa-moonmining (never overwrites a rarity that is already set)
     from .rarity import apply_rarities, fill_missing_regions, rarities_from_moonmining
