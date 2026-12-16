@@ -196,6 +196,11 @@ def _progress(round_obj: Round, percent: float, label: str) -> None:
     )
 
 
+
+def pap_for_round(round_obj) -> dict:
+    """PAP of a round as {corporation_id: pap}. Empty if none were imported."""
+    return {p.corporation.corporation_id: p.pap for p in round_obj.pap_entries.select_related("corporation")}
+
 def run_distribution(round_obj: Round) -> None:
     """Collect activity for all applicants, score them, allocate the moons and store everything.
 
@@ -262,6 +267,12 @@ def run_distribution(round_obj: Round) -> None:
                 "platforms": raw[cid]["platforms"],
             }
 
+    # 1c) PAP (imported, see import_pap_csv) are added to the fleet value of the corps – test and live rounds alike
+    pap_map = pap_for_round(round_obj)
+    for cid in raw:
+        raw[cid]["pap"] = pap_map.get(cid, 0)
+        raw[cid]["fleet"] = raw[cid]["fleet"] + raw[cid]["pap"]
+
     _progress(round_obj, 82, "Scoring")
     # 2) score + bonuses
     # Corps without Auth access (no registered player, application entered by an officer, e.g. via the
@@ -324,6 +335,7 @@ def run_distribution(round_obj: Round) -> None:
                 chars_active=members[cid]["chars_active"],
                 activity_rate=members[cid]["rate"],
                 fleet_participations=raw[cid]["fleet"],
+                pap_participations=raw[cid]["pap"],
                 intel_points=raw[cid]["intel"],
                 platforms_linked=raw[cid]["platforms"],
                 score_pvp=scores[cid]["score_pvp"],

@@ -315,6 +315,19 @@ class Round(models.Model):
         return start, end
 
 
+class PapEntry(models.Model):
+    """PAP (fleet points of the allied alliances) for one corp and round. Added to the fleet value of the round,
+    for test and live rounds alike. Imported from a statistics CSV with import_pap_csv."""
+
+    round = models.ForeignKey(Round, on_delete=models.CASCADE, related_name="pap_entries")
+    corporation = models.ForeignKey(EveCorporationInfo, on_delete=models.CASCADE, related_name="+")
+    pap = models.FloatField(default=0)  # sum of the PAP in the imported file, weight 1:1 with FAT
+
+    class Meta:
+        default_permissions = ()
+        unique_together = ("round", "corporation")
+
+
 class ImportedStat(models.Model):
     """Statistics imported from a CSV for one round. If a corp has an entry, these values replace its live values."""
 
@@ -479,10 +492,18 @@ class CorporationScore(models.Model):
     fleet_participations = models.FloatField(
         default=0, help_text=_("Fleet participations, each FAT weighted with the factor of its fleet type."),
     )
+    pap_participations = models.FloatField(
+        default=0, help_text=_("PAP of the allied alliances, already included in the fleet participations."),
+    )
     intel_points = models.FloatField(default=0, help_text=_("Intel / wormhole report points entered for the round."))
     platforms_linked = models.PositiveIntegerField(
         default=0, help_text=_("Players with a linked Discord or Mumble account."),
     )
+
+    @property
+    def fat_participations(self):
+        """FAT only: the fleet value without the imported PAP (both are stored in fleet_participations)."""
+        return self.fleet_participations - self.pap_participations
 
     # Normalised sub-scores 0–100
     score_pvp = models.FloatField(default=0)

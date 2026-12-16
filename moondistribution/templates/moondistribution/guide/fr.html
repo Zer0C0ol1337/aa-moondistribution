@@ -20,7 +20,7 @@
          <thead><tr><th>Critère</th><th>Source</th><th class="text-end">Poids</th></tr></thead>
          <tbody>
          {% if s.weight_pvp %}<tr><td>PvP</td><td>Vaisseaux détruits par votre corp (zKillboard)</td><td class="text-end">{{ s.weight_pvp }}</td></tr>{% endif %}
-         {% if s.weight_fleet %}<tr><td>Flottes</td><td>Participations aux flottes (liens FAT)</td><td class="text-end">{{ s.weight_fleet }}</td></tr>{% endif %}
+         {% if s.weight_fleet %}<tr><td>Flottes</td><td>Participations aux flottes (liens FAT) et PAP des alliances alliées, 1:1 avec FAT</td><td class="text-end">{{ s.weight_fleet }}</td></tr>{% endif %}
          {% if s.weight_members %}<tr><td>Membres actifs</td><td>Joueurs dont le personnage principal est dans votre corp et qui se sont connectés au cours des {{ s.active_days }} derniers jours</td><td class="text-end">{{ s.weight_members }}</td></tr>{% endif %}
          {% if s.weight_activity %}<tr><td>Taux d'activité</td><td>Part de tous les personnages de votre corp (nombre de membres selon EVE) qui se sont connectés au cours des {{ s.active_days }} derniers jours – les personnages non enregistrés dans l'Auth comptent comme inactifs</td><td class="text-end">{{ s.weight_activity }}</td></tr>{% endif %}
          {% if s.weight_platforms %}<tr><td>Discord / Mumble liés</td><td>Joueurs dont le personnage principal est dans votre corp et qui ont lié Discord ou Mumble dans l'Auth</td><td class="text-end">{{ s.weight_platforms }}</td></tr>{% endif %}

@@ -53,6 +53,7 @@ urlpatterns = [
     # officer: Excel template for corps without Auth access
     path("round/<int:round_id>/export/", views.round_export, name="round_export"),
     path("round/<int:round_id>/import/", views.round_import, name="round_import"),
+    path("round/<int:round_id>/pap/", views.round_pap_import, name="round_pap_import"),
     # SIGs: leaders claim moons per round, officers approve and manage SIGs
     path("sigs/", views.sigs, name="sigs"),
     path("sigs/save/", views.sig_save, name="sig_save"),

@@ -9,6 +9,7 @@ Column mapping:
   pvp      = sum of kills (all months in the file)
   members  = average of pilots (all months)
   fleet    = sum of fat (all months)
+  pap      = sum of pap (all months), stored separately and added to the fleet value
   activity = average over October and November of (discord_pct + mumble_pct) / 2, empty = 0
 Corps with left_alliance set are skipped. Corps are matched by corp name, then by ticker.
 """
@@ -18,7 +19,7 @@ from collections import defaultdict
 from allianceauth.eveonline.models import EveCorporationInfo
 from django.core.management.base import BaseCommand, CommandError
 
-from moondistribution.models import ImportedStat, Round
+from moondistribution.models import ImportedStat, PapEntry, Round
 
 ACTIVITY_MONTHS = ("2026-10", "2026-11")  # months used for the activity (Discord/Mumble)
 
@@ -49,6 +50,7 @@ class Command(BaseCommand):
 
         if opts["clear"]:
             deleted, _ = ImportedStat.objects.filter(round__in=rounds).delete()
+            PapEntry.objects.filter(round__in=rounds).delete()
             self.stdout.write(f"{deleted} imported value(s) removed from {len(rounds)} round(s).")
             return
 
@@ -58,7 +60,7 @@ class Command(BaseCommand):
         with open(opts["file"], encoding="utf-8-sig", newline="") as fh:
             rows = list(csv.DictReader(fh))
 
-        data = defaultdict(lambda: {"kills": 0.0, "fat": 0.0, "pilots": [], "activity": [], "left": False})
+        data = defaultdict(lambda: {"kills": 0.0, "fat": 0.0, "pap": 0.0, "pilots": [], "activity": [], "left": False})
         for row in rows:
             name = (row.get("corp") or "").strip()
             if not name:
@@ -68,6 +70,7 @@ class Command(BaseCommand):
                 d["left"] = True
             d["kills"] += _num(row.get("kills")) or 0.0
             d["fat"] += _num(row.get("fat")) or 0.0
+            d["pap"] += _num(row.get("pap")) or 0.0
             pilots = _num(row.get("pilots"))
             if pilots is not None:
                 d["pilots"].append(pilots)
@@ -93,6 +96,7 @@ class Command(BaseCommand):
                 "members": sum(d["pilots"]) / len(d["pilots"]) if d["pilots"] else 0.0,
                 "fleet": d["fat"],
                 "activity": sum(d["activity"]) / len(d["activity"]) if d["activity"] else 0.0,
+                "pap": d["pap"],
             }
 
         # corps of the alliance that are missing in the file get zero values (no statistics = no points)
@@ -101,12 +105,14 @@ class Command(BaseCommand):
         for corp in EveCorporationInfo.objects.all():
             if corp in matched or corp.corporation_name in skipped_names:
                 continue
-            matched[corp] = {"pvp": 0.0, "members": 0.0, "fleet": 0.0, "activity": 0.0}
+            matched[corp] = {"pvp": 0.0, "members": 0.0, "fleet": 0.0, "activity": 0.0, "pap": 0.0}
             zero_filled.append(corp.corporation_name)
 
         for rnd in rounds:
             for corp, values in matched.items():
+                pap = values.pop("pap")
                 ImportedStat.objects.update_or_create(round=rnd, corporation=corp, defaults=values)
+                PapEntry.objects.update_or_create(round=rnd, corporation=corp, defaults={"pap": pap})
             self.stdout.write(f"{rnd.name}: {len(matched)} corp(s) imported")
 
         self.stdout.write(f"Not matched to a corp (check the names): {sorted(unmatched) or 'none'}")
