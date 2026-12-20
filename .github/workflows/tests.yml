@@ -32,9 +32,6 @@ jobs:
         image: mariadb:11
         env:
           MARIADB_ROOT_PASSWORD: root
-          MARIADB_DATABASE: aatest
-          MARIADB_USER: aa
-          MARIADB_PASSWORD: aapass
         ports:
           - 3306:3306
         options: >-
@@ -61,7 +58,7 @@ jobs:
         run: |
           allianceauth start testauth
           if [ "$DB_KIND" = "mariadb" ]; then
-            DB_BLOCK='DATABASES["default"] = {"ENGINE": "django.db.backends.mysql", "NAME": "aatest", "USER": "aa", "PASSWORD": "aapass", "HOST": "127.0.0.1", "PORT": "3306", "OPTIONS": {"charset": "utf8mb4"}}'
+            DB_BLOCK='DATABASES["default"] = {"ENGINE": "django.db.backends.mysql", "NAME": "aatest", "USER": "root", "PASSWORD": "root", "HOST": "127.0.0.1", "PORT": "3306", "OPTIONS": {"charset": "utf8mb4"}}'
           else
             DB_BLOCK='DATABASES["default"] = {"ENGINE": "django.db.backends.sqlite3", "NAME": "test.sqlite3"}'
           fi
