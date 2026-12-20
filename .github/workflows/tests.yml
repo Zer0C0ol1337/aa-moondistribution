@@ -13,6 +13,12 @@ jobs:
       matrix:
         python-version: ["3.11", "3.12"]
         allianceauth: ["5.2.0", "5.4.0", "5.6.0", "5.7.1"]
+        database: ["sqlite"]
+        include:
+          # one run against MariaDB: MariaDB cannot enforce the partial unique constraints of 0021
+          - python-version: "3.12"
+            allianceauth: "5.4.0"
+            database: "mariadb"
         exclude:
           # Alliance Auth 5.7 requires Python 3.12 or newer
           - python-version: "3.11"
@@ -22,6 +28,18 @@ jobs:
         image: redis:7
         ports:
           - 6379:6379
+      mariadb:
+        image: mariadb:11
+        env:
+          MARIADB_ROOT_PASSWORD: root
+          MARIADB_DATABASE: aatest
+          MARIADB_USER: aa
+          MARIADB_PASSWORD: aapass
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s --health-timeout=5s --health-retries=20
     steps:
       - uses: actions/checkout@v4
 
@@ -37,11 +55,18 @@ jobs:
           pip install "allianceauth==${{ matrix.allianceauth }}" "allianceauth-corptools>=3.4" "django-sri<1" httpx
           pip install -e .
 
-      - name: Create a test project (SQLite)
+      - name: Create a test project
+        env:
+          DB_KIND: ${{ matrix.database }}
         run: |
           allianceauth start testauth
-          cat >> testauth/testauth/settings/local.py <<'PY'
-          DATABASES["default"] = {"ENGINE": "django.db.backends.sqlite3", "NAME": "test.sqlite3"}
+          if [ "$DB_KIND" = "mariadb" ]; then
+            DB_BLOCK='DATABASES["default"] = {"ENGINE": "django.db.backends.mysql", "NAME": "aatest", "USER": "aa", "PASSWORD": "aapass", "HOST": "127.0.0.1", "PORT": "3306", "OPTIONS": {"charset": "utf8mb4"}}'
+          else
+            DB_BLOCK='DATABASES["default"] = {"ENGINE": "django.db.backends.sqlite3", "NAME": "test.sqlite3"}'
+          fi
+          cat >> testauth/testauth/settings/local.py <<PY
+          $DB_BLOCK
           INSTALLED_APPS += ["eve_sde", "corptools", "allianceauth.fleetactivitytracking", "moondistribution"]
           ESI_USER_CONTACT_EMAIL = "ci@example.com"
           STORAGES = {
