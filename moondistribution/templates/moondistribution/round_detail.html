@@ -314,6 +314,44 @@
         </div>
     {% endif %}
 
+    {% if leftover %}
+    <h4 class="mb-3">{% translate "Leftover moons" %} <span class="text-muted small">({{ leftover.rows|length }})</span></h4>
+    <div class="card mb-4">
+        <div class="card-body py-2 small">
+            <div class="text-muted mb-2">{% translate "Moons that were not distributed in this round. Corps can ask for them until the next round is opened; an officer approves each request." %}</div>
+            {% for row in leftover.rows %}
+                <div class="d-flex flex-wrap gap-2 align-items-center py-1 border-top">
+                    <span class="text-nowrap">{% include "moondistribution/_rarity_badge.html" with rarity=row.moon.rarity %} <strong>{{ row.moon.name }}</strong></span>
+                    {% for claim in row.pending %}
+                        <span class="badge text-bg-warning">{{ claim.corporation.corporation_name }}: {% translate "waiting for approval" %}</span>
+                        {% if leftover.is_officer %}
+                            <form method="post" action="{% url 'moondistribution:leftover_decide' claim.pk %}" class="d-inline-flex gap-1">{% csrf_token %}
+                                <button name="decision" value="approve" class="btn btn-sm btn-success">{% translate "Approve" %}</button>
+                                <button name="decision" value="reject" class="btn btn-sm btn-outline-danger">{% translate "Reject" %}</button>
+                            </form>
+                        {% endif %}
+                    {% endfor %}
+                    {% if leftover.corps %}
+                        <form method="post" action="{% url 'moondistribution:leftover_request' round.pk row.moon.pk %}" class="d-inline-flex gap-1">{% csrf_token %}
+                            <select name="corporation_id" class="form-select form-select-sm w-auto">
+                                {% for c in leftover.corps %}<option value="{{ c.corporation_id }}">{{ c.corporation_name }}</option>{% endfor %}
+                            </select>
+                            <button class="btn btn-sm btn-outline-primary">{% translate "Request" %}</button>
+                        </form>
+                    {% endif %}
+                </div>
+            {% empty %}
+                <span class="text-muted">{% translate "No leftover moons." %}</span>
+            {% endfor %}
+            {% if leftover.approved %}
+                <div class="mt-2"><strong>{% translate "Assigned" %}:</strong>
+                {% for claim in leftover.approved %}<span class="me-3 text-nowrap">{{ claim.moon.name }} → {{ claim.corporation.corporation_name }}</span>{% endfor %}
+                </div>
+            {% endif %}
+        </div>
+    </div>
+    {% endif %}
+
     <h4 class="mb-3">{% translate "Moons" %} <span class="text-muted small">({{ moons|length }})</span></h4>
     {% include "moondistribution/_region_tabs_nav.html" with groups=moon_regions prefix="moons" %}
     <div class="tab-content">

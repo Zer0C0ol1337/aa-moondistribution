@@ -1,0 +1,1353 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: aa-moondistribution 0.2.4\n"
+"Report-Msgid-Bugs-To: \n"
+"Language-Team: Dutch\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "file larger than 5 MB"
+msgstr "bestand groter dan 5 MB"
+
+msgid "not an Excel file (.xlsx)"
+msgstr "geen Excel-bestand (.xlsx)"
+
+msgid "not an Excel template of this app"
+msgstr "geen Excel-sjabloon van deze app"
+
+msgid "template of another round – please use the template of this round"
+msgstr "sjabloon van een andere ronde – gebruik het sjabloon van deze ronde"
+
+msgid "ticker '%(ticker)s' is not a corp of the alliance"
+msgstr "ticker '%(ticker)s' is geen corp van de alliantie"
+
+msgid "still in its probation until %(date)s"
+msgstr "nog in de proefperiode tot %(date)s"
+
+msgid "no moon marked with x"
+msgstr "geen maan met x gemarkeerd"
+
+msgid "%(n)s moons marked – at most %(max)s allowed"
+msgstr "%(n)s manen gemarkeerd – maximaal %(max)s toegestaan"
+
+msgid "%(n)s marked rows ignored (not in the pool)"
+msgstr "%(n)s gemarkeerde rijen genegeerd (niet in de pool)"
+
+msgid "Moons that are up for distribution in this round."
+msgstr "Manen die in deze ronde worden verdeeld."
+
+msgid "Must be after the evaluation start."
+msgstr "Moet na het begin van de evaluatie liggen."
+
+msgid "At least one weight must be greater than 0."
+msgstr "Minstens één gewicht moet groter zijn dan 0."
+
+msgid "Choose at least one moon."
+msgstr "Kies minstens één maan."
+
+msgid "You can choose at most %(n)s moons (you ticked %(count)s)."
+msgstr "Je kunt maximaal %(n)s manen kiezen (je hebt %(count)s aangevinkt)."
+
+msgid ""
+"EVE alliance ID whose corps may apply and whose refineries are imported."
+msgstr ""
+"EVE-alliantie-ID waarvan de corps mogen solliciteren en wier raffinaderijen "
+"worden geïmporteerd."
+
+msgid ""
+"Activity rate: share of the corp's characters (EVE member count) that logged"
+" in within the active days."
+msgstr ""
+"Activiteitspercentage: aandeel van de personages van de corp (aantal leden "
+"in EVE) dat binnen de actieve dagen heeft ingelogd."
+
+msgid ""
+"Divide PvP and fleet values by the active members, so small but very active "
+"corps are not outranked by size alone."
+msgstr ""
+"Deelt de PvP- en vlootwaarden door de actieve leden, zodat kleine maar zeer "
+"actieve corps niet alleen door omvang worden overtroffen."
+
+msgid "R64 moons are kept by the alliance and never put into a round."
+msgstr ""
+"R64-manen blijven bij de alliantie en worden nooit in een ronde gezet."
+
+msgid "Max. R32 moons per corp and round. Empty = no limit."
+msgstr "Max. R32-manen per corp en ronde. Leeg = geen limiet."
+
+msgid "Max. R16 moons per corp and round. Empty = no limit."
+msgstr "Max. R16-manen per corp en ronde. Leeg = geen limiet."
+
+msgid ""
+"Bonus points if the corp applied in the previous round and got no moon at "
+"all. 0 = off."
+msgstr ""
+"Bonuspunten als de corp in de vorige ronde heeft gesolliciteerd en helemaal "
+"geen maan kreeg. 0 = uit."
+
+msgid ""
+"Bonus points if the corp got moons in the previous round, but no R32. 0 = "
+"off."
+msgstr ""
+"Bonuspunten als de corp in de vorige ronde manen kreeg, maar geen R32. 0 = "
+"uit."
+
+msgid "Maximum number of moons a single corp can receive per round."
+msgstr "Maximaal aantal manen dat één corp per ronde kan ontvangen."
+
+msgid "Maximum number of moons a corp can put on its wishlist."
+msgstr "Maximaal aantal manen dat een corp op zijn verlanglijst kan zetten."
+
+msgid ""
+"A player counts as active if one of his characters logged in within this "
+"many days."
+msgstr ""
+"Een speler telt als actief als een van zijn personages binnen dit aantal "
+"dagen heeft ingelogd."
+
+msgid ""
+"Applications stay open this many days after a round is opened, then it is "
+"distributed once."
+msgstr ""
+"Aanvragen blijven zoveel dagen open nadat een ronde is geopend; daarna wordt"
+" de ronde één keer verdeeld."
+
+msgid ""
+"Corps may only apply after they have been in the alliance this many months "
+"(counted from their last join, EVE alliance history). 0 = off."
+msgstr ""
+"Corps mogen pas solliciteren nadat ze zoveel maanden in de alliantie zitten "
+"(geteld vanaf hun laatste toetreding, EVE-alliantiegeschiedenis). 0 = uit."
+
+msgid ""
+"Besides the CEO, also directors (Corptools role data) may apply for their "
+"corp."
+msgstr ""
+"Naast de CEO mogen ook directeuren (Corptools-rolgegevens) voor hun corp "
+"solliciteren."
+
+msgid "settings"
+msgstr "instellingen"
+
+msgid "unknown"
+msgstr "onbekend"
+
+msgid "Moon name, e.g. 'R-ARKN VII - Moon 3'"
+msgstr "Naam van de maan, bijv. 'R-ARKN VII - Moon 3'"
+
+msgid ""
+"Filled automatically from the EVE map data (SDE) – used for the region tabs."
+msgstr ""
+"Wordt automatisch ingevuld uit de EVE-kaartgegevens (SDE) – gebruikt voor de"
+" regiotabbladen."
+
+msgid "Refinery structure ID (set automatically by the Corptools import)."
+msgstr ""
+"ID van de raffinaderijstructuur (automatisch ingesteld door de Corptools-"
+"import)."
+
+msgid "Corp that currently owns the moon (alliance corp known in AA)."
+msgstr "Corp die de maan momenteel bezit (alliantie-corp bekend in AA)."
+
+msgid ""
+"Owner as written in the sheet – kept even if the corp is not known in AA."
+msgstr ""
+"Eigenaar zoals in het werkblad vermeld – blijft bewaard, ook als de corp "
+"niet bekend is in AA."
+
+msgid ""
+"Ore composition, e.g. [{'ore': 'Zircon', 'percent': 24.5}, ...] – filled by "
+"the scan/sheet import."
+msgstr ""
+"Ertssamenstelling, bijv. [{'ore': 'Zircon', 'percent': 24.5}, ...] – wordt "
+"ingevuld door de scan- of werkbladimport."
+
+msgid ""
+"Monthly rental of the moon in ISK (from the owner sheet), shown with the "
+"moon."
+msgstr ""
+"Maandelijkse huur van de maan in ISK (uit het eigenaarswerkblad), wordt bij "
+"de maan getoond."
+
+msgid "Inactive moons are not added to new rounds."
+msgstr "Inactieve manen worden niet aan nieuwe ronden toegevoegd."
+
+msgid "Last seen in Corptools import."
+msgstr "Laatst gezien bij de Corptools-import."
+
+msgid "Draft"
+msgstr "Concept"
+
+msgid "Applications open"
+msgstr "Aanvragen open"
+
+msgid "Closed – waiting for evaluation"
+msgstr "Gesloten – wacht op evaluatie"
+
+msgid "Distributed"
+msgstr "Verdeeld"
+
+msgid "e.g. 'Moon Distribution H1/2027'"
+msgstr "bijv. 'Moon Distribution H1/2027'"
+
+msgid "Set automatically when the round is opened."
+msgstr "Wordt automatisch ingesteld bij het openen van de ronde."
+
+msgid ""
+"Set automatically when the round is opened; the round is distributed once at"
+" this time."
+msgstr ""
+"Wordt automatisch ingesteld bij het openen van de ronde; de ronde wordt op "
+"dit tijdstip één keer verdeeld."
+
+msgid "Start of the activity period that is checked."
+msgstr "Begin van de gecontroleerde activiteitsperiode."
+
+msgid "End of the activity period that is checked."
+msgstr "Einde van de gecontroleerde activiteitsperiode."
+
+msgid ""
+"Entered by a Mining Officer (Excel template or 'apply for corp'), not by the"
+" corp itself. If the corp has no player in the Auth, it is rated by PvP and "
+"fleets only."
+msgstr ""
+"Ingevoerd door een Mining Officer (Excel-sjabloon of 'solliciteer voor "
+"corp'), niet door de corp zelf. Als de corp geen speler in de Auth heeft, "
+"wordt ze alleen op PvP en vloten beoordeeld."
+
+msgid "Member count according to EVE."
+msgstr "Aantal leden volgens EVE."
+
+msgid "Characters in the corp that logged in within the active days."
+msgstr "Personages van de corp die binnen de actieve dagen hebben ingelogd."
+
+msgid "Active characters / EVE member count in %."
+msgstr "Actieve personages / aantal EVE-leden in %."
+
+msgid "Weighted activity score before bonuses."
+msgstr "Gewogen activiteitsscore vóór bonussen."
+
+msgid "Compensation for a bad result in the previous round."
+msgstr "Compensatie voor een slecht resultaat in de vorige ronde."
+
+msgid "Bonus set by the Mining Officer."
+msgstr "Bonus ingesteld door de Mining Officer."
+
+msgid "zKillboard could not be reached."
+msgstr "zKillboard was niet bereikbaar."
+
+msgid "No Auth access: active members and activity rate were not rated."
+msgstr ""
+"Geen Auth-toegang: actieve leden en activiteitspercentage zijn niet "
+"beoordeeld."
+
+msgid "Which wish of the corp this was."
+msgstr "Welke wens van de corp dit was."
+
+msgid "Order in which the moon was assigned."
+msgstr "Volgorde waarin de maan is toegewezen."
+
+msgid "Start of the current alliance membership according to ESI."
+msgstr "Begin van het huidige alliancelidmaatschap volgens ESI."
+
+msgid "Last successful ESI check."
+msgstr "Laatste geslaagde ESI-controle."
+
+msgid "Exception: the corp may apply although it is still in its probation."
+msgstr ""
+"Uitzondering: de corp mag solliciteren, ook al zit ze nog in de "
+"proefperiode."
+
+msgid "corp probation"
+msgstr "proefperiode van de corp"
+
+msgid "corp probations"
+msgstr "proefperiodes van corps"
+
+msgid "Display name, e.g. 'SIG G-4'."
+msgstr "Weergavenaam, bijv. 'SIG G-4'."
+
+msgid "SIG"
+msgstr "SIG"
+
+msgid "SIGs"
+msgstr "SIG's"
+
+msgid "waiting for approval"
+msgstr "wacht op goedkeuring"
+
+msgid "approved"
+msgstr "goedgekeurd"
+
+msgid "rejected"
+msgstr "afgewezen"
+
+msgid "Why the SIG needs the moon."
+msgstr "Waarom de SIG de maan nodig heeft."
+
+msgid "SIG claim"
+msgstr "SIG-claim"
+
+msgid "SIG claims"
+msgstr "SIG-claims"
+
+msgid "Officer: apply for"
+msgstr "Officer: solliciteer voor"
+
+msgid "Open"
+msgstr "Openen"
+
+msgid "No alliance corps found – check the Alliance ID in the settings."
+msgstr ""
+"Geen alliantie-corps gevonden – controleer het alliantie-ID in de "
+"instellingen."
+
+msgid "Open settings"
+msgstr "Instellingen openen"
+
+msgid "Click to sort, Shift+click to add a sort level"
+msgstr "Klik om te sorteren, Shift+klik om een sorteerniveau toe te voegen"
+
+msgid "Application"
+msgstr "Aanvraag"
+
+msgid "Applications until"
+msgstr "Aanvragen tot"
+
+msgid "How it works"
+msgstr "Hoe het werkt"
+
+msgid ""
+"Tick every moon your corp wants – up to %(max_wishes)s. All ticked moons "
+"count the same: when it is your corp's turn in the distribution, you get the"
+" best of your moons that is still free (rarity first, then share of the "
+"valuable ore). You can change your choice until applications close."
+msgstr ""
+"Vink elke maan aan die je corp wil – tot %(max_wishes)s. Alle aangevinkte "
+"manen tellen even zwaar: als je corp aan de beurt is in de verdeling, krijg "
+"je de beste van je manen die nog vrij is (eerst zeldzaamheid, dan aandeel "
+"van het waardevolle erts). Je kunt je keuze wijzigen tot de aanvragen "
+"sluiten."
+
+msgid "moons selected"
+msgstr "manen geselecteerd"
+
+msgid "Too many – untick some moons."
+msgstr "Te veel – haal het vinkje bij sommige manen weg."
+
+msgid "Wanted"
+msgstr "Gewenst"
+
+msgid "Moon"
+msgstr "Maan"
+
+msgid "Rarity, then best share"
+msgstr "Zeldzaamheid, dan beste aandeel"
+
+msgid "Rarity"
+msgstr "Zeldzaamheid"
+
+msgid "Share of the valuable ore"
+msgstr "Aandeel van het waardevolle erts"
+
+msgid "Best %%"
+msgstr "Beste %%"
+
+msgid "Monthly rental (owner sheet)"
+msgstr "Maandhuur (eigenaarswerkblad)"
+
+msgid "Rental / month"
+msgstr "Huur / maand"
+
+msgid "Composition"
+msgstr "Samenstelling"
+
+msgid "Current owner"
+msgstr "Huidige eigenaar"
+
+msgid "Your selection counts across all region tabs."
+msgstr "Je selectie telt voor alle regiotabbladen."
+
+msgid "Comment (optional)"
+msgstr "Opmerking (optioneel)"
+
+msgid "Save application"
+msgstr "Aanvraag opslaan"
+
+msgid "Cancel"
+msgstr "Annuleren"
+
+msgid "Moon Distribution"
+msgstr "Maanverdeling"
+
+msgid "Rounds"
+msgstr "Ronden"
+
+msgid "New round"
+msgstr "Nieuwe ronde"
+
+msgid "Moons"
+msgstr "Manen"
+
+msgid "Corps"
+msgstr "Corps"
+
+msgid "Settings"
+msgstr "Instellingen"
+
+msgid "Alliance corps"
+msgstr "Alliantie-corps"
+
+msgid "Update join dates from ESI"
+msgstr "Toetredingsdatums bijwerken vanuit ESI"
+
+msgid "No alliance ID set."
+msgstr "Geen alliantie-ID ingesteld."
+
+msgid ""
+"Probation: corps can apply after %(months)s months in the alliance, counted "
+"from their last join (EVE alliance history)."
+msgstr ""
+"Proefperiode: corps mogen solliciteren na %(months)s maanden in de "
+"alliantie, geteld vanaf hun laatste toetreding (EVE-alliantiegeschiedenis)."
+
+msgid "Probation is switched off (0 months) – every alliance corp can apply."
+msgstr ""
+"Proefperiode is uitgeschakeld (0 maanden) – elke alliantie-corp kan "
+"solliciteren."
+
+msgid "Change"
+msgstr "Wijzigen"
+
+msgid ""
+"Join dates are updated automatically when a round is opened and before it is"
+" distributed."
+msgstr ""
+"Toetredingsdatums worden automatisch bijgewerkt bij het openen van een ronde"
+" en voordat die wordt verdeeld."
+
+msgid "Last update"
+msgstr "Laatste update"
+
+msgid "Corps without Auth access"
+msgstr "Corps zonder Auth-toegang"
+
+msgid ""
+"no player of the corp is registered in the Auth. Such corps can apply via "
+"the Excel template: download it on the round page, send it to the CEO, "
+"import the returned file. They are then rated by PvP and fleets only."
+msgstr ""
+"geen enkele speler van de corp is in de Auth geregistreerd. Zulke corps "
+"kunnen solliciteren via het Excel-sjabloon: download het op de rondepagina, "
+"stuur het naar de CEO en importeer het teruggestuurde bestand. Ze worden "
+"daarna alleen op PvP en vloten beoordeeld."
+
+msgid "Corporation"
+msgstr "Corporatie"
+
+msgid "Members in EVE"
+msgstr "Leden in EVE"
+
+msgid "Players with their main in the corp registered in the Auth"
+msgstr "Spelers met hun hoofdpersonage in de corp, geregistreerd in de Auth"
+
+msgid "In the Auth"
+msgstr "In de Auth"
+
+msgid "In the alliance since"
+msgstr "In de alliantie sinds"
+
+msgid "Probation until"
+msgstr "Proefperiode tot"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Exception"
+msgstr "Uitzondering"
+
+msgid "In probation"
+msgstr "In proefperiode"
+
+msgid "No join date from ESI yet – the corp is not blocked."
+msgstr "Nog geen toetredingsdatum uit ESI – de corp is niet geblokkeerd."
+
+msgid "Unknown"
+msgstr "Onbekend"
+
+msgid "May apply"
+msgstr "Mag solliciteren"
+
+msgid "Remove exception"
+msgstr "Uitzondering verwijderen"
+
+msgid "Reason"
+msgstr "Reden"
+
+msgid "Allow"
+msgstr "Toestaan"
+
+msgid "No alliance corps known in AA."
+msgstr "Geen alliantie-corps bekend in AA."
+
+msgid "No alliance configured yet."
+msgstr "Nog geen alliantie ingesteld."
+
+msgid "Open rounds"
+msgstr "Open ronden"
+
+msgid "moons in the pool"
+msgstr "manen in de pool"
+
+msgid "applications"
+msgstr "aanvragen"
+
+msgid "activity checked"
+msgstr "activiteit gecontroleerd"
+
+msgid "Applications open on"
+msgstr "Aanvragen open op"
+
+msgid "applied"
+msgstr "gesolliciteerd"
+
+msgid "Change wishlist"
+msgstr "Verlanglijst wijzigen"
+
+msgid "Apply"
+msgstr "Solliciteren"
+
+msgid "Only the CEO or a director of a corp can apply."
+msgstr "Alleen de CEO of een directeur van een corp kan solliciteren."
+
+msgid "There is no open round at the moment."
+msgstr "Er is op dit moment geen open ronde."
+
+msgid "All rounds"
+msgstr "Alle ronden"
+
+msgid "Round"
+msgstr "Ronde"
+
+msgid "Applications"
+msgstr "Aanvragen"
+
+msgid "Application end"
+msgstr "Einde aanvragen"
+
+msgid "No rounds yet."
+msgstr "Nog geen ronden."
+
+msgid "Add moon"
+msgstr "Maan toevoegen"
+
+msgid "Moon name"
+msgstr "Naam van de maan"
+
+msgid "System"
+msgstr "Systeem"
+
+msgid "Region"
+msgstr "Regio"
+
+msgid "Owner corp"
+msgstr "Eigenaar-corp"
+
+msgid "Linked to AA corp"
+msgstr "Gekoppeld aan AA-corp"
+
+msgid "Rental / month (ISK)"
+msgstr "Huur / maand (ISK)"
+
+msgid "Notes (shown to applicants)"
+msgstr "Notities (zichtbaar voor aanvragers)"
+
+msgid "Active (added to new rounds)"
+msgstr "Actief (wordt aan nieuwe ronden toegevoegd)"
+
+msgid "Save"
+msgstr "Opslaan"
+
+msgid "Import from Corptools"
+msgstr "Importeren uit Corptools"
+
+msgid "Add moons / rarity from scans"
+msgstr "Manen / zeldzaamheid toevoegen uit scans"
+
+msgid "Add manually"
+msgstr "Handmatig toevoegen"
+
+msgid ""
+"The import takes all Athanors and Tataras of the alliance corps from "
+"Corptools (runs daily)."
+msgstr ""
+"De import haalt alle Athanors en Tataras van de alliantie-corps uit "
+"Corptools op (draait dagelijks)."
+
+msgid "Missing rarities are filled automatically from aa-moonmining."
+msgstr ""
+"Ontbrekende zeldzaamheden worden automatisch aangevuld vanuit aa-moonmining."
+
+msgid "Paste moon scans or a moon list"
+msgstr "Plak maanscans of een maanlijst"
+
+msgid ""
+"Paste the copied results of the in-game moon scan (any number of moons at "
+"once) – the rarity is taken from the best ore. A simple list with one moon "
+"per line also works:"
+msgstr ""
+"Plak de gekopieerde resultaten van de maanscan in het spel (zoveel manen als"
+" je wilt tegelijk) – de zeldzaamheid wordt bepaald door het beste erts. Een "
+"eenvoudige lijst met één maan per regel werkt ook:"
+
+msgid ""
+"Rows copied from your moon sheets work directly (system | planet | moon, "
+"with category and/or ores and shares, or with the owner corp, in any of the "
+"usual layouts) – ores become the moon's composition, a corp name becomes its"
+" current owner. With 'Overwrite' an owner list updates the owners."
+msgstr ""
+"Rijen die je uit je maanwerkbladen kopieert werken direct (systeem | planeet"
+" | maan, met categorie en/of erts en aandelen, of met de eigenaar-corp, in "
+"elk van de gebruikelijke opmaken) – erts wordt de samenstelling van de maan,"
+" een corpnaam wordt de huidige eigenaar. Met 'Overschrijven' werkt een "
+"eigenaarslijst de eigenaren bij."
+
+msgid "Create missing moons"
+msgstr "Ontbrekende manen aanmaken"
+
+msgid "Overwrite rarities that are already set"
+msgstr "Al ingestelde zeldzaamheden overschrijven"
+
+msgid "Apply scans"
+msgstr "Scans toepassen"
+
+msgid "Take all from aa-moonmining"
+msgstr "Alles uit aa-moonmining halen"
+
+msgid "All regions"
+msgstr "Alle regio's"
+
+msgid "Other"
+msgstr "Overig"
+
+msgid "All"
+msgstr "Alle"
+
+msgid "No rarity"
+msgstr "Geen zeldzaamheid"
+
+msgid "Search moon / system"
+msgstr "Maan / systeem zoeken"
+
+msgid "Selected moons"
+msgstr "Geselecteerde manen"
+
+msgid "Set rarity"
+msgstr "Zeldzaamheid instellen"
+
+msgid "Remove rarity"
+msgstr "Zeldzaamheid verwijderen"
+
+msgid "Activate"
+msgstr "Activeren"
+
+msgid "Deactivate"
+msgstr "Deactiveren"
+
+msgid "Owner"
+msgstr "Eigenaar"
+
+msgid "Last assigned"
+msgstr "Laatst toegewezen"
+
+msgid "Source"
+msgstr "Bron"
+
+msgid "Active"
+msgstr "Actief"
+
+msgid "Sheet / manual"
+msgstr "Werkblad / handmatig"
+
+msgid "Sheet"
+msgstr "Werkblad"
+
+msgid "No moons found."
+msgstr "Geen manen gevonden."
+
+msgid ""
+"Applications open for %(application_days)s days once the round is opened"
+msgstr "Aanvragen %(application_days)s dagen open na het openen van de ronde"
+
+msgid "Activity checked"
+msgstr "Activiteitscontrole"
+
+msgid "Edit"
+msgstr "Bewerken"
+
+msgid "Open for applications (%(application_days)s days)"
+msgstr "Openen voor aanvragen (%(application_days)s dagen)"
+
+msgid "Delete this draft?"
+msgstr "Dit concept verwijderen?"
+
+msgid "Delete"
+msgstr "Verwijderen"
+
+msgid "Close applications now and distribute?"
+msgstr "Aanvragen nu sluiten en verdelen?"
+
+msgid "Close now & distribute"
+msgstr "Nu sluiten en verdelen"
+
+msgid ""
+"Re-run evaluation and distribution? The current result will be replaced."
+msgstr ""
+"Evaluatie en verdeling opnieuw uitvoeren? Het huidige resultaat wordt "
+"vervangen."
+
+msgid "Re-run distribution"
+msgstr "Verdeling opnieuw uitvoeren"
+
+msgid ""
+"The distribution failed. An officer can start it again with “Re-run "
+"distribution”."
+msgstr ""
+"De verdeling is mislukt. Een officer kan deze opnieuw starten met «Verdeling"
+" opnieuw uitvoeren»."
+
+msgid "Applications are closed – the distribution is running."
+msgstr "Aanvragen zijn gesloten – de verdeling loopt."
+
+msgid "Excel template"
+msgstr "Excel-sjabloon"
+
+msgid "Download template"
+msgstr "Sjabloon downloaden"
+
+msgid "Import filled templates"
+msgstr "Ingevulde sjablonen importeren"
+
+msgid ""
+"For corps that cannot log in: the CEO enters the corp ticker and an x next "
+"to the wanted moons and sends the file back. Several files can be imported "
+"at once; the corp is taken from the ticker in the file."
+msgstr ""
+"Voor corps die niet kunnen inloggen: de CEO vult de corp-ticker in en een x "
+"naast de gewenste manen, en stuurt het bestand terug. Meerdere bestanden "
+"kunnen tegelijk worden geïmporteerd; de corp wordt herkend aan de ticker in "
+"het bestand."
+
+msgid "Apply / change wishlist for"
+msgstr "Solliciteren / verlanglijst wijzigen voor"
+
+msgid "Still in its probation – can apply later"
+msgstr "Nog in de proefperiode – kan later solliciteren"
+
+msgid "more…"
+msgstr "meer…"
+
+msgid "Ranking"
+msgstr "Ranglijst"
+
+msgid "Weights"
+msgstr "Gewichten"
+
+msgid "Active members"
+msgstr "Actieve leden"
+
+msgid "Activity rate"
+msgstr "Activiteitspercentage"
+
+msgid "values per active member"
+msgstr "waarden per actief lid"
+
+msgid "max. moons per corp"
+msgstr "max. manen per corp"
+
+msgid "max. R32"
+msgstr "max. R32"
+
+msgid "max. R16"
+msgstr "max. R16"
+
+msgid "compensation"
+msgstr "compensatie"
+
+msgid "no moon"
+msgstr "geen maan"
+
+msgid "no R32 last round"
+msgstr "geen R32 vorige ronde"
+
+msgid "Each criterion is scaled 0–100 against the best applicant."
+msgstr ""
+"Elk criterium wordt geschaald van 0 tot 100 ten opzichte van de beste "
+"aanvraag."
+
+msgid "Not considered – still in the %(months)s-month probation:"
+msgstr "Niet meegeteld – nog in de proefperiode van %(months)s maanden:"
+
+msgid "Kills"
+msgstr "Kills"
+
+msgid "Active players / players registered in the Auth"
+msgstr "Actieve spelers / spelers geregistreerd in de Auth"
+
+msgid "Active / members"
+msgstr "Actief / leden"
+
+msgid "Active characters / EVE member count"
+msgstr "Actieve personages / aantal EVE-leden"
+
+msgid "Fleets"
+msgstr "Vloten"
+
+msgid "Activity"
+msgstr "Activiteit"
+
+msgid "Bonus"
+msgstr "Bonus"
+
+msgid "Score"
+msgstr "Score"
+
+msgid ""
+"No Auth access: rated by PvP and fleets only, active members and activity "
+"rate were not rated"
+msgstr ""
+"Geen Auth-toegang: alleen beoordeeld op PvP en vloten; actieve leden en "
+"activiteitspercentage zijn niet beoordeeld"
+
+msgid "zKillboard not reachable"
+msgstr "zKillboard niet bereikbaar"
+
+msgid "Compensation for the previous round"
+msgstr "Compensatie voor de vorige ronde"
+
+msgid "No applications."
+msgstr "Geen aanvragen."
+
+msgid "Bonus points"
+msgstr "Bonuspunten"
+
+msgid ""
+"Extra points on top of the activity score, e.g. for corps that got little "
+"last time. Corps that did badly in the previous round also get an automatic "
+"compensation bonus."
+msgstr ""
+"Extra punten bovenop de activiteitsscore, bijvoorbeeld voor corps die de "
+"vorige keer weinig kregen. Corps die in de vorige ronde slecht presteerden, "
+"krijgen ook automatisch een compensatiebonus."
+
+msgid "No manual bonuses."
+msgstr "Geen handmatige bonussen."
+
+msgid "Reason (visible to everyone)"
+msgstr "Reden (zichtbaar voor iedereen)"
+
+msgid "Save bonus"
+msgstr "Bonus opslaan"
+
+msgid "Reserved for SIGs"
+msgstr "Gereserveerd voor SIG's"
+
+msgid "%(n)s claim waiting for approval"
+msgstr "%(n)s claims wachten op goedkeuring"
+
+msgid "SIG page"
+msgstr "SIG-pagina"
+
+msgid "None approved yet."
+msgstr "Nog niets goedgekeurd."
+
+msgid ""
+"Waiting claims count only after approval – unapproved claims are distributed"
+" normally."
+msgstr ""
+"Wachtende claims tellen pas mee na goedkeuring – niet-goedgekeurde claims "
+"worden gewoon verdeeld."
+
+msgid "Number of corps that have this moon on their wishlist"
+msgstr "Aantal corps die deze maan op hun verlanglijst hebben"
+
+msgid "Assigned to"
+msgstr "Toegewezen aan"
+
+msgid "Reserved for a SIG – not distributed"
+msgstr "Gereserveerd voor een SIG – niet verdeeld"
+
+msgid "SIG claim waiting for approval"
+msgstr "SIG-claim wacht op goedkeuring"
+
+msgid "No moons in this round."
+msgstr "Geen manen in deze ronde."
+
+msgid "Your applications"
+msgstr "Je aanvragen"
+
+msgid ""
+"Applications of corps in their probation are not considered in the "
+"distribution."
+msgstr ""
+"Aanvragen van corps in de proefperiode worden niet meegenomen in de "
+"verdeling."
+
+msgid "Entered by a Mining Officer (Excel template or apply for corp)"
+msgstr ""
+"Ingevoerd door een Mining Officer (Excel-sjabloon of solliciteren voor corp)"
+
+msgid "entered by officer"
+msgstr "ingevoerd door officer"
+
+msgid "by"
+msgstr "door"
+
+msgid ""
+"%(ingame)s members in EVE · %(total)s in the Auth · %(active)s active "
+"players"
+msgstr ""
+"%(ingame)s leden in EVE · %(total)s in de Auth · %(active)s actieve spelers"
+
+msgid "Withdraw this application?"
+msgstr "Deze aanvraag intrekken?"
+
+msgid "Withdraw"
+msgstr "Intrekken"
+
+msgid "Edit round"
+msgstr "Ronde bewerken"
+
+msgid "Name"
+msgstr "Naam"
+
+msgid "Description (shown to the corps)"
+msgstr "Beschrijving (getoond aan de corps)"
+
+msgid ""
+"The application phase starts when you open the round and lasts "
+"%(application_days)s days. Afterwards the round is evaluated and distributed"
+" automatically – exactly once."
+msgstr ""
+"De aanvraagfase begint wanneer je de ronde opent en duurt "
+"%(application_days)s dagen. Daarna wordt de ronde automatisch geëvalueerd en"
+" verdeeld – precies één keer."
+
+msgid "Activity period from"
+msgstr "Activiteitsperiode van"
+
+msgid "Activity period to"
+msgstr "Activiteitsperiode tot"
+
+msgid "Moons in this round"
+msgstr "Manen in deze ronde"
+
+msgid "None"
+msgstr "Geen"
+
+msgid "All in %(region)s"
+msgstr "Alle in %(region)s"
+
+msgid "None in %(region)s"
+msgstr "Geen in %(region)s"
+
+msgid "No active moons yet."
+msgstr "Nog geen actieve manen."
+
+msgid "Import or add moons"
+msgstr "Manen importeren of toevoegen"
+
+msgid "Alliance"
+msgstr "Alliantie"
+
+msgid "Alliance ID"
+msgstr "Alliantie-ID"
+
+msgid "corps known in AA"
+msgstr "corps bekend in AA"
+
+msgid "Probation (months)"
+msgstr "Proefperiode (maanden)"
+
+msgid "Corps, join dates and exceptions"
+msgstr "Corps, toetredingsdatums en uitzonderingen"
+
+msgid ""
+"Each criterion is scaled 0–100 against the best applicant, then the weighted"
+" average gives the score. Weight 0 = criterion ignored."
+msgstr ""
+"Elk criterium wordt geschaald van 0 tot 100 ten opzichte van de beste "
+"aanvraag; het gewogen gemiddelde geeft de score. Gewicht 0 = criterium "
+"genegeerd."
+
+msgid ""
+"Active members = number of players (AA users with their main in the corp) "
+"who logged in recently – favours big corps. Activity rate = share of all "
+"characters in the corp (EVE member count) that logged in recently – favours "
+"corps where most members are really active, regardless of size."
+msgstr ""
+"Actieve leden = aantal spelers (AA-gebruikers met hun hoofdpersonage in de "
+"corp) die recent hebben ingelogd – bevoordeelt grote corps. "
+"Activiteitspercentage = aandeel van alle personages van de corp (aantal EVE-"
+"leden) dat recent heeft ingelogd – bevoordeelt corps waarin de meeste leden "
+"echt actief zijn, ongeacht de grootte."
+
+msgid "Per active member (helps small corps)"
+msgstr "Per actief lid (helpt kleine corps)"
+
+msgid "Rules"
+msgstr "Regels"
+
+msgid "Application phase (days)"
+msgstr "Aanvraagfase (dagen)"
+
+msgid "Starts when you open a round, then it is distributed once."
+msgstr ""
+"Begint wanneer je een ronde opent; daarna wordt de ronde één keer verdeeld."
+
+msgid "Max. moons per corp"
+msgstr "Max. manen per corp"
+
+msgid "Max. wishes per application"
+msgstr "Max. wensen per aanvraag"
+
+msgid "Active = login within days"
+msgstr "Actief = inloggen binnen dagen"
+
+msgid "Directors may apply too"
+msgstr "Directeuren mogen ook solliciteren"
+
+msgid "Fairness"
+msgstr "Eerlijkheid"
+
+msgid "Exclude R64 moons"
+msgstr "R64-manen uitsluiten"
+
+msgid "Max. R32 per corp"
+msgstr "Max. R32 per corp"
+
+msgid "Max. R16 per corp"
+msgstr "Max. R16 per corp"
+
+msgid "Bonus: no moon last round"
+msgstr "Bonus: geen maan vorige ronde"
+
+msgid "Bonus: no R32 last round"
+msgstr "Bonus: geen R32 vorige ronde"
+
+msgid ""
+"Bonus points are added to the score (0–100). Manual bonuses per corp are set"
+" on the round page. For small corps also consider “Per active member” in the"
+" weights."
+msgstr ""
+"Bonuspunten worden bij de score opgeteld (0–100). Handmatige bonussen per "
+"corp worden ingesteld op de rondepagina. Overweeg voor kleine corps ook «Per"
+" actief lid» in de gewichten."
+
+msgid "Save settings"
+msgstr "Instellingen opslaan"
+
+msgid "Claim moons for %(sig)s"
+msgstr "Manen claimen voor %(sig)s"
+
+msgid ""
+"Tick the moons the SIG needs for this round. New and changed claims wait for"
+" a Mining Officer's approval; approved moons are not distributed. Unticking "
+"a moon withdraws the claim. Moons another SIG already claimed can't be "
+"ticked."
+msgstr ""
+"Vink de manen aan die de SIG voor deze ronde nodig heeft. Nieuwe en "
+"gewijzigde claims wachten op goedkeuring van een Mining Officer; "
+"goedgekeurde manen worden niet verdeeld. Een maan uitvinken trekt de claim "
+"in. Manen die al door een andere SIG zijn geclaimd, kunnen niet worden "
+"aangevinkt."
+
+msgid "Claim"
+msgstr "Claimen"
+
+msgid "claimed by %(sig)s"
+msgstr "geclaimd door %(sig)s"
+
+msgid "Reason (for the Mining Officers)"
+msgstr "Reden (voor de Mining Officers)"
+
+msgid "Save claims"
+msgstr "Claims opslaan"
+
+msgid ""
+"SIGs (e.g. G-4) can reserve moons for a round before it is distributed. The "
+"SIG leaders tick the moons, a Mining Officer approves them. Approved moons "
+"are taken out of the distribution and can't be applied for."
+msgstr ""
+"SIG's (bijv. G-4) kunnen manen voor een ronde reserveren voordat die wordt "
+"verdeeld. De SIG-leiders vinken de manen aan, een Mining Officer keurt ze "
+"goed. Goedgekeurde manen worden uit de verdeling gehaald en kunnen niet "
+"worden aangevraagd."
+
+msgid "Decision"
+msgstr "Besluit"
+
+msgid "Note (optional)"
+msgstr "Notitie (optioneel)"
+
+msgid "Approve"
+msgstr "Goedkeuren"
+
+msgid "Reject"
+msgstr "Afwijzen"
+
+msgid "Approve all waiting claims of %(sig)s"
+msgstr "Alle wachtende claims van %(sig)s goedkeuren"
+
+msgid ""
+"No round in preparation or open for applications – SIGs can claim moons as "
+"soon as a round is created."
+msgstr ""
+"Geen ronde in voorbereiding of open voor aanvragen – SIG's kunnen manen "
+"claimen zodra een ronde is aangemaakt."
+
+msgid "Manage SIGs"
+msgstr "SIG's beheren"
+
+msgid ""
+"A SIG is an AA group. Its group leaders (Group Management → leaders) may "
+"claim moons for it."
+msgstr ""
+"Een SIG is een AA-groep. De groepsleiders (Groepsbeheer → leiders) mogen er "
+"manen voor claimen."
+
+msgid "AA group"
+msgstr "AA-groep"
+
+msgid "no group leader set"
+msgstr "geen groepsleider ingesteld"
+
+msgid "No SIGs yet."
+msgstr "Nog geen SIG's."
+
+msgid "AA group …"
+msgstr "AA-groep …"
+
+msgid "Display name, e.g. SIG G-4"
+msgstr "Weergavenaam, bijv. SIG G-4"
+
+msgid "Add as SIG"
+msgstr "Toevoegen als SIG"
+
+msgid ""
+"The task queue is not reachable right now – please try again in a few "
+"minutes."
+msgstr ""
+"De taakwachtrij is nu niet bereikbaar – probeer het over een paar minuten "
+"opnieuw."
+
+msgid "Applications for this round are not open."
+msgstr "Aanvragen voor deze ronde zijn niet open."
+
+msgid ""
+"%(corp)s has been in the alliance since %(joined)s – corps can apply after "
+"%(months)s months, i.e. from %(end)s."
+msgstr ""
+"%(corp)s zit sinds %(joined)s in de alliantie – corps mogen solliciteren na "
+"%(months)s maanden, dus vanaf %(end)s."
+
+msgid "Officers can make an exception on the Corps page."
+msgstr "Officers kunnen een uitzondering maken op de Corps-pagina."
+
+msgid "Application for %(corp)s saved."
+msgstr "Aanvraag voor %(corp)s opgeslagen."
+
+msgid "The round is no longer open."
+msgstr "De ronde is niet langer open."
+
+msgid "Application withdrawn."
+msgstr "Aanvraag ingetrokken."
+
+msgid "Round created as draft. Open it when everything is set."
+msgstr "Ronde aangemaakt als concept. Open hem wanneer alles klaar is."
+
+msgid "A distributed round can't be edited anymore."
+msgstr "Een verdeelde ronde kan niet meer worden bewerkt."
+
+msgid "Round saved."
+msgstr "Ronde opgeslagen."
+
+msgid "Add at least one moon to the round first."
+msgstr "Voeg eerst minstens één maan aan de ronde toe."
+
+msgid ""
+"Round is open for applications until %(end)s EVE time – then it is "
+"distributed automatically."
+msgstr ""
+"De ronde staat open voor aanvragen tot %(end)s EVE-tijd – daarna wordt hij "
+"automatisch verdeeld."
+
+msgid "Applications closed – distribution is running, reload in a moment."
+msgstr ""
+"Aanvragen gesloten – de verdeling loopt, herlaad de pagina zo dadelijk."
+
+msgid ""
+"The round is closed; start the distribution with 'Re-run distribution' "
+"later."
+msgstr ""
+"De ronde is gesloten; start de verdeling later met «Verdeling opnieuw "
+"uitvoeren»."
+
+msgid "Distribution restarted – reload in a moment."
+msgstr "Verdeling opnieuw gestart – herlaad de pagina zo dadelijk."
+
+msgid "Draft deleted."
+msgstr "Concept verwijderd."
+
+msgid "The round is already distributed – bonuses can't be changed anymore."
+msgstr "De ronde is al verdeeld – bonussen kunnen niet meer worden gewijzigd."
+
+msgid "Bonus saved."
+msgstr "Bonus opgeslagen."
+
+msgid "Bonus removed."
+msgstr "Bonus verwijderd."
+
+msgid "Please choose a corp of the alliance."
+msgstr "Kies een corp van de alliantie."
+
+msgid "No moons selected."
+msgstr "Geen manen geselecteerd."
+
+msgid "Rarity set for %(n)s moons."
+msgstr "Zeldzaamheid ingesteld voor %(n)s manen."
+
+msgid "%(n)s moons updated."
+msgstr "%(n)s manen bijgewerkt."
+
+msgid "Unknown action."
+msgstr "Onbekende actie."
+
+msgid "No moons recognised in the pasted text."
+msgstr "Geen manen herkend in de geplakte tekst."
+
+msgid "Import started – you get a notification with the result in a moment."
+msgstr "Import gestart – je krijgt zo dadelijk een melding met het resultaat."
+
+msgid "Moon saved."
+msgstr "Maan opgeslagen."
+
+msgid ""
+"Import from Corptools started – you get a notification with the result."
+msgstr ""
+"Import uit Corptools gestart – je krijgt een melding met het resultaat."
+
+msgid "Settings saved."
+msgstr "Instellingen opgeslagen."
+
+msgid "%(corp)s may apply despite its probation."
+msgstr "%(corp)s mag solliciteren ondanks de proefperiode."
+
+msgid "Exception for %(corp)s removed."
+msgstr "Uitzondering voor %(corp)s verwijderd."
+
+msgid ""
+"Join dates are being updated from ESI – you get a notification when done."
+msgstr ""
+"Toetredingsdatums worden bijgewerkt vanuit ESI – je krijgt een melding als "
+"het klaar is."
+
+msgid "Please choose at least one file."
+msgstr "Kies minstens één bestand."
+
+msgid "%(file)s: application of %(corp)s with %(n)s moons saved."
+msgstr "%(file)s: aanvraag van %(corp)s met %(n)s manen opgeslagen."
+
+msgid "%(file)s: not imported – %(reason)s"
+msgstr "%(file)s: niet geïmporteerd – %(reason)s"
+
+msgid "You do not lead a SIG."
+msgstr "Je leidt geen SIG."
+
+msgid "Only the leaders of %(sig)s can claim moons for it."
+msgstr "Alleen de leiders van %(sig)s kunnen er manen voor claimen."
+
+msgid ""
+"Claims of %(sig)s saved – %(n)s new, waiting for approval by a Mining "
+"Officer."
+msgstr ""
+"Claims van %(sig)s opgeslagen – %(n)s nieuw, wachten op goedkeuring door een"
+" Mining Officer."
+
+msgid "The round is already closed."
+msgstr "De ronde is al gesloten."
+
+msgid "Claim updated."
+msgstr "Claim bijgewerkt."
+
+msgid "%(n)s claims of %(sig)s approved."
+msgstr "%(n)s claims van %(sig)s goedgekeurd."
+
+msgid "SIG %(sig)s saved."
+msgstr "SIG %(sig)s opgeslagen."
+
+msgid "SIG %(sig)s is now %(state)s."
+msgstr "SIG %(sig)s is nu %(state)s."
+
+msgid "active"
+msgstr "actief"
+
+msgid "inactive"
+msgstr "inactief"
+
+msgid "FAT and PAP together."
+msgstr "FAT en PAP samen."
+
+msgid "The leftover window is closed."
+msgstr "Het venster voor restmanen is gesloten."
+
+msgid "This moon is not available any more."
+msgstr "Deze maan is niet meer beschikbaar."
+
+msgid "This request is already waiting for approval."
+msgstr "Dit verzoek wacht al op goedkeuring."
+
+msgid "Request for %(moon)s sent for %(corp)s – an officer will approve it."
+msgstr ""
+"Verzoek voor %(moon)s verstuurd voor %(corp)s – een officer keurt het goed."
+
+msgid "This moon has already been assigned."
+msgstr "Deze maan is al toegewezen."
+
+msgid "moon already assigned to another corp"
+msgstr "maan al toegewezen aan een andere corp"
+
+msgid "Moon assigned to %(corp)s."
+msgstr "Maan toegewezen aan %(corp)s."
+
+msgid "Request updated."
+msgstr "Verzoek bijgewerkt."
+
+msgid "Leftover moons"
+msgstr "Restmanen"
+
+msgid ""
+"Moons that were not distributed in this round. Corps can ask for them until "
+"the next round is opened; an officer approves each request."
+msgstr ""
+"Manen die in deze ronde niet zijn verdeeld. Corps kunnen ze aanvragen tot de"
+" volgende ronde wordt geopend; een officer keurt elk verzoek goed."
+
+msgid "No leftover moons."
+msgstr "Geen restmanen."
+
+msgid "Assigned"
+msgstr "Toegewezen"
+
+msgid "Request"
+msgstr "Aanvragen"
+
+msgid "leftover claim"
+msgstr "verzoek voor restmaan"
+
+msgid "leftover claims"
+msgstr "verzoeken voor restmanen"

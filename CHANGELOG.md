@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.2.4] - 2026-12-17
+
+### Added
+
+- **Leftover moons.** Moons a distribution did not hand out stay on the round page as *Leftover moons* until the next round is opened. Corps that are eligible for the application (same probation rule) can request one of them; an officer approves or rejects each request on the round page. An approved moon is assigned to the corp at once and shows in the round's moon list. Requests still open when the next round opens are rejected automatically. Migration `0021` (table `LeftoverClaim`).
+- Translations of all plugin pages for Russian, Ukrainian, French, Spanish, Italian, Dutch, Polish, Japanese, Korean and Simplified Chinese, next to the German one. Every user sees the plugin in the language chosen in Alliance Auth; no switch is needed.
+
+### Changed
+
+- **Moon wishes without limit.** The wish limit (*Max. wishes per application*) defaults to 32767, which means no limit. Existing settings are switched to no limit by migration `0020`. A real limit still works below 32767. The application page shows ∞ for no limit.
+
 ## [0.2.3] - 2026-12-16
 
 ### Added

@@ -1759,3 +1759,53 @@ msgstr "inaktiv"
 #: templates/moondistribution/settings.html:44
 msgid "FAT and PAP together."
 msgstr "FAT und PAP zusammen."
+
+msgid "The leftover window is closed."
+msgstr "Das Restmond-Fenster ist geschlossen."
+
+msgid "This moon is not available any more."
+msgstr "Dieser Mond ist nicht mehr verfügbar."
+
+msgid "This request is already waiting for approval."
+msgstr "Diese Anfrage wartet bereits auf Genehmigung."
+
+msgid "Request for %(moon)s sent for %(corp)s – an officer will approve it."
+msgstr ""
+"Anfrage für %(moon)s an %(corp)s gesendet – ein Officer genehmigt sie."
+
+msgid "This moon has already been assigned."
+msgstr "Dieser Mond wurde bereits vergeben."
+
+msgid "moon already assigned to another corp"
+msgstr "Mond bereits einer anderen Corp zugewiesen"
+
+msgid "Moon assigned to %(corp)s."
+msgstr "Mond an %(corp)s vergeben."
+
+msgid "Request updated."
+msgstr "Anfrage aktualisiert."
+
+msgid "Leftover moons"
+msgstr "Restmonde"
+
+msgid ""
+"Moons that were not distributed in this round. Corps can ask for them until "
+"the next round is opened; an officer approves each request."
+msgstr ""
+"Monde, die in dieser Runde nicht verteilt wurden. Corps können sie bis zur "
+"Öffnung der nächsten Runde anfragen; ein Officer genehmigt jede Anfrage."
+
+msgid "No leftover moons."
+msgstr "Keine Restmonde."
+
+msgid "Assigned"
+msgstr "Vergeben"
+
+msgid "Request"
+msgstr "Anfragen"
+
+msgid "leftover claim"
+msgstr "Restmond-Anfrage"
+
+msgid "leftover claims"
+msgstr "Restmond-Anfragen"

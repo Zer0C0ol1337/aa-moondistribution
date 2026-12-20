@@ -1,0 +1,1230 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: aa-moondistribution 0.2.4\n"
+"Report-Msgid-Bugs-To: \n"
+"Language-Team: Simplified Chinese\n"
+"Language: zh_Hans\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "file larger than 5 MB"
+msgstr "文件超过 5 MB"
+
+msgid "not an Excel file (.xlsx)"
+msgstr "不是 Excel 文件（.xlsx）"
+
+msgid "not an Excel template of this app"
+msgstr "不是本应用的 Excel 模板"
+
+msgid "template of another round – please use the template of this round"
+msgstr "这是其他轮次的模板 – 请使用本轮次的模板"
+
+msgid "ticker '%(ticker)s' is not a corp of the alliance"
+msgstr "代码 '%(ticker)s' 不是联盟中的军团"
+
+msgid "still in its probation until %(date)s"
+msgstr "仍处于试用期，至 %(date)s"
+
+msgid "no moon marked with x"
+msgstr "没有标记 x 的月球"
+
+msgid "%(n)s moons marked – at most %(max)s allowed"
+msgstr "标记了 %(n)s 个月球 – 最多允许 %(max)s 个"
+
+msgid "%(n)s marked rows ignored (not in the pool)"
+msgstr "已忽略 %(n)s 个标记行（不在池中）"
+
+msgid "Moons that are up for distribution in this round."
+msgstr "本轮次要分配的月球。"
+
+msgid "Must be after the evaluation start."
+msgstr "必须晚于评估开始时间。"
+
+msgid "At least one weight must be greater than 0."
+msgstr "至少一个权重必须大于 0。"
+
+msgid "Choose at least one moon."
+msgstr "请至少选择一个月球。"
+
+msgid "You can choose at most %(n)s moons (you ticked %(count)s)."
+msgstr "最多只能选择 %(n)s 个月球（您勾选了 %(count)s 个）。"
+
+msgid ""
+"EVE alliance ID whose corps may apply and whose refineries are imported."
+msgstr "允许申请的军团所属 EVE 联盟 ID，其精炼厂会被导入。"
+
+msgid ""
+"Activity rate: share of the corp's characters (EVE member count) that logged"
+" in within the active days."
+msgstr "活跃率：在活跃天数内登录过的军团角色所占比例（以 EVE 成员数计）。"
+
+msgid ""
+"Divide PvP and fleet values by the active members, so small but very active "
+"corps are not outranked by size alone."
+msgstr "用活跃成员数去除 PvP 和舰队数值，使规模小但非常活跃的军团不会仅因规模而落后。"
+
+msgid "R64 moons are kept by the alliance and never put into a round."
+msgstr "R64 月球由联盟保留，从不放入轮次。"
+
+msgid "Max. R32 moons per corp and round. Empty = no limit."
+msgstr "每个军团每轮最多 R32 月球数。留空 = 不限。"
+
+msgid "Max. R16 moons per corp and round. Empty = no limit."
+msgstr "每个军团每轮最多 R16 月球数。留空 = 不限。"
+
+msgid ""
+"Bonus points if the corp applied in the previous round and got no moon at "
+"all. 0 = off."
+msgstr "若军团上一轮申请了但一个月球都没获得，则给予的加分。0 = 关闭。"
+
+msgid ""
+"Bonus points if the corp got moons in the previous round, but no R32. 0 = "
+"off."
+msgstr "若军团上一轮获得了月球但没有 R32，则给予的加分。0 = 关闭。"
+
+msgid "Maximum number of moons a single corp can receive per round."
+msgstr "单个军团每轮最多可获得的月球数。"
+
+msgid "Maximum number of moons a corp can put on its wishlist."
+msgstr "军团愿望清单中最多可放入的月球数。"
+
+msgid ""
+"A player counts as active if one of his characters logged in within this "
+"many days."
+msgstr "若玩家的某个角色在此天数内登录过，则视为活跃。"
+
+msgid ""
+"Applications stay open this many days after a round is opened, then it is "
+"distributed once."
+msgstr "轮次开启后申请保持开放的天数，之后该轮次分配一次。"
+
+msgid ""
+"Corps may only apply after they have been in the alliance this many months "
+"(counted from their last join, EVE alliance history). 0 = off."
+msgstr "军团须在联盟中满此月数后才能申请（从最近一次加入起算，依据 EVE 联盟历史）。0 = 关闭。"
+
+msgid ""
+"Besides the CEO, also directors (Corptools role data) may apply for their "
+"corp."
+msgstr "除 CEO 外，董事（Corptools 角色数据）也可为其军团申请。"
+
+msgid "settings"
+msgstr "设置"
+
+msgid "unknown"
+msgstr "未知"
+
+msgid "Moon name, e.g. 'R-ARKN VII - Moon 3'"
+msgstr "月球名称，例如 'R-ARKN VII - Moon 3'"
+
+msgid ""
+"Filled automatically from the EVE map data (SDE) – used for the region tabs."
+msgstr "根据 EVE 地图数据（SDE）自动填写 – 用于星域标签页。"
+
+msgid "Refinery structure ID (set automatically by the Corptools import)."
+msgstr "精炼厂建筑 ID（由 Corptools 导入自动设置）。"
+
+msgid "Corp that currently owns the moon (alliance corp known in AA)."
+msgstr "当前拥有该月球的军团（AA 中已知的联盟军团）。"
+
+msgid ""
+"Owner as written in the sheet – kept even if the corp is not known in AA."
+msgstr "表格中记录的所有者 – 即使军团在 AA 中未知，也会保留。"
+
+msgid ""
+"Ore composition, e.g. [{'ore': 'Zircon', 'percent': 24.5}, ...] – filled by "
+"the scan/sheet import."
+msgstr "矿石组成，例如 [{'ore': 'Zircon', 'percent': 24.5}, ...] – 由扫描或表格导入填写。"
+
+msgid ""
+"Monthly rental of the moon in ISK (from the owner sheet), shown with the "
+"moon."
+msgstr "月球的月租金（ISK，来自所有者表格），与月球一同显示。"
+
+msgid "Inactive moons are not added to new rounds."
+msgstr "非活跃月球不会加入新轮次。"
+
+msgid "Last seen in Corptools import."
+msgstr "最近一次在 Corptools 导入中出现。"
+
+msgid "Draft"
+msgstr "草稿"
+
+msgid "Applications open"
+msgstr "申请开放中"
+
+msgid "Closed – waiting for evaluation"
+msgstr "已关闭 – 等待评估"
+
+msgid "Distributed"
+msgstr "已分配"
+
+msgid "e.g. 'Moon Distribution H1/2027'"
+msgstr "例如 'Moon Distribution H1/2027'"
+
+msgid "Set automatically when the round is opened."
+msgstr "开启轮次时自动设置。"
+
+msgid ""
+"Set automatically when the round is opened; the round is distributed once at"
+" this time."
+msgstr "开启轮次时自动设置；轮次在此时间分配一次。"
+
+msgid "Start of the activity period that is checked."
+msgstr "所检查活动期的开始时间。"
+
+msgid "End of the activity period that is checked."
+msgstr "所检查活动期的结束时间。"
+
+msgid ""
+"Entered by a Mining Officer (Excel template or 'apply for corp'), not by the"
+" corp itself. If the corp has no player in the Auth, it is rated by PvP and "
+"fleets only."
+msgstr "由采矿军官录入（Excel 模板或“代军团申请”），而非军团自行录入。若军团在 Auth 中没有玩家，则仅按 PvP 和舰队评分。"
+
+msgid "Member count according to EVE."
+msgstr "按 EVE 计算的成员数。"
+
+msgid "Characters in the corp that logged in within the active days."
+msgstr "军团中在活跃天数内登录过的角色。"
+
+msgid "Active characters / EVE member count in %."
+msgstr "活跃角色 / EVE 成员数（%）。"
+
+msgid "Weighted activity score before bonuses."
+msgstr "加权活跃度得分（加奖励前）。"
+
+msgid "Compensation for a bad result in the previous round."
+msgstr "对上一轮结果不佳的补偿。"
+
+msgid "Bonus set by the Mining Officer."
+msgstr "由采矿军官设置的加分。"
+
+msgid "zKillboard could not be reached."
+msgstr "无法连接 zKillboard。"
+
+msgid "No Auth access: active members and activity rate were not rated."
+msgstr "无 Auth 访问权限：未评估活跃成员和活跃率。"
+
+msgid "Which wish of the corp this was."
+msgstr "这是军团的哪一个愿望。"
+
+msgid "Order in which the moon was assigned."
+msgstr "月球被分配的顺序。"
+
+msgid "Start of the current alliance membership according to ESI."
+msgstr "根据 ESI，当前联盟成员资格的开始时间。"
+
+msgid "Last successful ESI check."
+msgstr "最近一次成功的 ESI 检查。"
+
+msgid "Exception: the corp may apply although it is still in its probation."
+msgstr "例外：即使仍在试用期，军团也可以申请。"
+
+msgid "corp probation"
+msgstr "军团试用期"
+
+msgid "corp probations"
+msgstr "军团试用期"
+
+msgid "Display name, e.g. 'SIG G-4'."
+msgstr "显示名称，例如 'SIG G-4'。"
+
+msgid "SIG"
+msgstr "SIG"
+
+msgid "SIGs"
+msgstr "SIG"
+
+msgid "waiting for approval"
+msgstr "等待批准"
+
+msgid "approved"
+msgstr "已批准"
+
+msgid "rejected"
+msgstr "已拒绝"
+
+msgid "Why the SIG needs the moon."
+msgstr "SIG 需要该月球的原因。"
+
+msgid "SIG claim"
+msgstr "SIG 预留"
+
+msgid "SIG claims"
+msgstr "SIG 预留"
+
+msgid "Officer: apply for"
+msgstr "军官：代为申请"
+
+msgid "Open"
+msgstr "打开"
+
+msgid "No alliance corps found – check the Alliance ID in the settings."
+msgstr "未找到联盟军团 – 请检查设置中的联盟 ID。"
+
+msgid "Open settings"
+msgstr "打开设置"
+
+msgid "Click to sort, Shift+click to add a sort level"
+msgstr "点击排序，Shift+点击添加排序层级"
+
+msgid "Application"
+msgstr "申请"
+
+msgid "Applications until"
+msgstr "申请截止至"
+
+msgid "How it works"
+msgstr "运作方式"
+
+msgid ""
+"Tick every moon your corp wants – up to %(max_wishes)s. All ticked moons "
+"count the same: when it is your corp's turn in the distribution, you get the"
+" best of your moons that is still free (rarity first, then share of the "
+"valuable ore). You can change your choice until applications close."
+msgstr ""
+"勾选军团想要的每个月球 – 最多 %(max_wishes)s "
+"个。所有勾选的月球权重相同：轮到您的军团分配时，将获得仍然空闲的最佳月球（先看稀有度，再看珍贵矿石的比例）。申请截止前您可以修改选择。"
+
+msgid "moons selected"
+msgstr "个月球已选"
+
+msgid "Too many – untick some moons."
+msgstr "太多了 – 请取消勾选部分月球。"
+
+msgid "Wanted"
+msgstr "想要"
+
+msgid "Moon"
+msgstr "月球"
+
+msgid "Rarity, then best share"
+msgstr "稀有度，然后是最佳比例"
+
+msgid "Rarity"
+msgstr "稀有度"
+
+msgid "Share of the valuable ore"
+msgstr "珍贵矿石的比例"
+
+msgid "Best %%"
+msgstr "最佳 %%"
+
+msgid "Monthly rental (owner sheet)"
+msgstr "月租金（所有者表格）"
+
+msgid "Rental / month"
+msgstr "月租 / 月"
+
+msgid "Composition"
+msgstr "组成"
+
+msgid "Current owner"
+msgstr "当前所有者"
+
+msgid "Your selection counts across all region tabs."
+msgstr "您的选择适用于所有星域标签页。"
+
+msgid "Comment (optional)"
+msgstr "备注（可选）"
+
+msgid "Save application"
+msgstr "保存申请"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Moon Distribution"
+msgstr "月球分配"
+
+msgid "Rounds"
+msgstr "轮次"
+
+msgid "New round"
+msgstr "新建轮次"
+
+msgid "Moons"
+msgstr "月球"
+
+msgid "Corps"
+msgstr "军团"
+
+msgid "Settings"
+msgstr "设置"
+
+msgid "Alliance corps"
+msgstr "联盟军团"
+
+msgid "Update join dates from ESI"
+msgstr "从 ESI 更新加入日期"
+
+msgid "No alliance ID set."
+msgstr "未设置联盟 ID。"
+
+msgid ""
+"Probation: corps can apply after %(months)s months in the alliance, counted "
+"from their last join (EVE alliance history)."
+msgstr "试用期：军团在联盟中满 %(months)s 个月后可以申请，从最近一次加入起算（EVE 联盟历史）。"
+
+msgid "Probation is switched off (0 months) – every alliance corp can apply."
+msgstr "试用期已关闭（0 个月）– 每个联盟军团都可以申请。"
+
+msgid "Change"
+msgstr "修改"
+
+msgid ""
+"Join dates are updated automatically when a round is opened and before it is"
+" distributed."
+msgstr "加入日期会在开启轮次时以及分配前自动更新。"
+
+msgid "Last update"
+msgstr "最近更新"
+
+msgid "Corps without Auth access"
+msgstr "无 Auth 访问权限的军团"
+
+msgid ""
+"no player of the corp is registered in the Auth. Such corps can apply via "
+"the Excel template: download it on the round page, send it to the CEO, "
+"import the returned file. They are then rated by PvP and fleets only."
+msgstr ""
+"该军团没有玩家在 Auth 中注册。此类军团可通过 Excel 模板申请：在轮次页面下载，发送给 CEO，再导入返回的文件。之后仅按 PvP "
+"和舰队评分。"
+
+msgid "Corporation"
+msgstr "军团"
+
+msgid "Members in EVE"
+msgstr "EVE 成员数"
+
+msgid "Players with their main in the corp registered in the Auth"
+msgstr "主角色在该军团且在 Auth 中注册的玩家"
+
+msgid "In the Auth"
+msgstr "Auth 中的人数"
+
+msgid "In the alliance since"
+msgstr "加入联盟时间"
+
+msgid "Probation until"
+msgstr "试用期至"
+
+msgid "Status"
+msgstr "状态"
+
+msgid "Exception"
+msgstr "例外"
+
+msgid "In probation"
+msgstr "试用期中"
+
+msgid "No join date from ESI yet – the corp is not blocked."
+msgstr "尚无 ESI 的加入日期 – 该军团未被阻止。"
+
+msgid "Unknown"
+msgstr "未知"
+
+msgid "May apply"
+msgstr "可以申请"
+
+msgid "Remove exception"
+msgstr "移除例外"
+
+msgid "Reason"
+msgstr "原因"
+
+msgid "Allow"
+msgstr "允许"
+
+msgid "No alliance corps known in AA."
+msgstr "AA 中没有已知的联盟军团。"
+
+msgid "No alliance configured yet."
+msgstr "尚未配置联盟。"
+
+msgid "Open rounds"
+msgstr "开放中的轮次"
+
+msgid "moons in the pool"
+msgstr "池中的月球"
+
+msgid "applications"
+msgstr "申请"
+
+msgid "activity checked"
+msgstr "已检查活跃度"
+
+msgid "Applications open on"
+msgstr "申请开放于"
+
+msgid "applied"
+msgstr "已申请"
+
+msgid "Change wishlist"
+msgstr "修改愿望清单"
+
+msgid "Apply"
+msgstr "申请"
+
+msgid "Only the CEO or a director of a corp can apply."
+msgstr "只有军团的 CEO 或董事可以申请。"
+
+msgid "There is no open round at the moment."
+msgstr "目前没有开放的轮次。"
+
+msgid "All rounds"
+msgstr "全部轮次"
+
+msgid "Round"
+msgstr "轮次"
+
+msgid "Applications"
+msgstr "申请"
+
+msgid "Application end"
+msgstr "申请结束"
+
+msgid "No rounds yet."
+msgstr "暂无轮次。"
+
+msgid "Add moon"
+msgstr "添加月球"
+
+msgid "Moon name"
+msgstr "月球名称"
+
+msgid "System"
+msgstr "星系"
+
+msgid "Region"
+msgstr "星域"
+
+msgid "Owner corp"
+msgstr "所有者军团"
+
+msgid "Linked to AA corp"
+msgstr "已关联 AA 军团"
+
+msgid "Rental / month (ISK)"
+msgstr "月租（ISK）"
+
+msgid "Notes (shown to applicants)"
+msgstr "备注（向申请人显示）"
+
+msgid "Active (added to new rounds)"
+msgstr "活跃（加入新轮次）"
+
+msgid "Save"
+msgstr "保存"
+
+msgid "Import from Corptools"
+msgstr "从 Corptools 导入"
+
+msgid "Add moons / rarity from scans"
+msgstr "从扫描添加月球 / 稀有度"
+
+msgid "Add manually"
+msgstr "手动添加"
+
+msgid ""
+"The import takes all Athanors and Tataras of the alliance corps from "
+"Corptools (runs daily)."
+msgstr "导入会从 Corptools 获取联盟军团的所有 Athanor 和 Tatara（每天运行）。"
+
+msgid "Missing rarities are filled automatically from aa-moonmining."
+msgstr "缺失的稀有度会自动从 aa-moonmining 补全。"
+
+msgid "Paste moon scans or a moon list"
+msgstr "粘贴月球扫描或月球列表"
+
+msgid ""
+"Paste the copied results of the in-game moon scan (any number of moons at "
+"once) – the rarity is taken from the best ore. A simple list with one moon "
+"per line also works:"
+msgstr "粘贴游戏内月球扫描的复制结果（一次可包含任意数量的月球）– 稀有度取自最佳矿石。每行一个月球的简单列表也可以："
+
+msgid ""
+"Rows copied from your moon sheets work directly (system | planet | moon, "
+"with category and/or ores and shares, or with the owner corp, in any of the "
+"usual layouts) – ores become the moon's composition, a corp name becomes its"
+" current owner. With 'Overwrite' an owner list updates the owners."
+msgstr ""
+"从您的月球表格复制的行可直接使用（星系 | 行星 | 月球，包含类别和/或矿石及比例，或包含所有者军团，任何常见格式均可）– "
+"矿石成为月球的组成，军团名称成为当前所有者。选择“覆盖”时，所有者列表会更新所有者。"
+
+msgid "Create missing moons"
+msgstr "创建缺失的月球"
+
+msgid "Overwrite rarities that are already set"
+msgstr "覆盖已设置的稀有度"
+
+msgid "Apply scans"
+msgstr "应用扫描"
+
+msgid "Take all from aa-moonmining"
+msgstr "全部从 aa-moonmining 获取"
+
+msgid "All regions"
+msgstr "所有星域"
+
+msgid "Other"
+msgstr "其他"
+
+msgid "All"
+msgstr "全部"
+
+msgid "No rarity"
+msgstr "无稀有度"
+
+msgid "Search moon / system"
+msgstr "搜索月球 / 星系"
+
+msgid "Selected moons"
+msgstr "已选月球"
+
+msgid "Set rarity"
+msgstr "设置稀有度"
+
+msgid "Remove rarity"
+msgstr "移除稀有度"
+
+msgid "Activate"
+msgstr "启用"
+
+msgid "Deactivate"
+msgstr "停用"
+
+msgid "Owner"
+msgstr "所有者"
+
+msgid "Last assigned"
+msgstr "最近分配"
+
+msgid "Source"
+msgstr "来源"
+
+msgid "Active"
+msgstr "活跃"
+
+msgid "Sheet / manual"
+msgstr "表格 / 手动"
+
+msgid "Sheet"
+msgstr "表格"
+
+msgid "No moons found."
+msgstr "未找到月球。"
+
+msgid ""
+"Applications open for %(application_days)s days once the round is opened"
+msgstr "开启轮次后申请开放 %(application_days)s 天"
+
+msgid "Activity checked"
+msgstr "活跃度检查"
+
+msgid "Edit"
+msgstr "编辑"
+
+msgid "Open for applications (%(application_days)s days)"
+msgstr "开放申请（%(application_days)s 天）"
+
+msgid "Delete this draft?"
+msgstr "删除此草稿？"
+
+msgid "Delete"
+msgstr "删除"
+
+msgid "Close applications now and distribute?"
+msgstr "立即关闭申请并分配？"
+
+msgid "Close now & distribute"
+msgstr "立即关闭并分配"
+
+msgid ""
+"Re-run evaluation and distribution? The current result will be replaced."
+msgstr "重新运行评估和分配？当前结果将被替换。"
+
+msgid "Re-run distribution"
+msgstr "重新运行分配"
+
+msgid ""
+"The distribution failed. An officer can start it again with “Re-run "
+"distribution”."
+msgstr "分配失败。军官可以通过“重新运行分配”再次启动。"
+
+msgid "Applications are closed – the distribution is running."
+msgstr "申请已关闭 – 分配正在进行中。"
+
+msgid "Excel template"
+msgstr "Excel 模板"
+
+msgid "Download template"
+msgstr "下载模板"
+
+msgid "Import filled templates"
+msgstr "导入已填写的模板"
+
+msgid ""
+"For corps that cannot log in: the CEO enters the corp ticker and an x next "
+"to the wanted moons and sends the file back. Several files can be imported "
+"at once; the corp is taken from the ticker in the file."
+msgstr "针对无法登录的军团：CEO 填写军团代码，并在想要的月球旁边填写 x，然后将文件发回。可一次导入多个文件；军团根据文件中的代码识别。"
+
+msgid "Apply / change wishlist for"
+msgstr "为以下对象申请 / 修改愿望清单"
+
+msgid "Still in its probation – can apply later"
+msgstr "仍在试用期 – 稍后可以申请"
+
+msgid "more…"
+msgstr "更多…"
+
+msgid "Ranking"
+msgstr "排名"
+
+msgid "Weights"
+msgstr "权重"
+
+msgid "Active members"
+msgstr "活跃成员"
+
+msgid "Activity rate"
+msgstr "活跃率"
+
+msgid "values per active member"
+msgstr "每个活跃成员的数值"
+
+msgid "max. moons per corp"
+msgstr "每军团最多月球数"
+
+msgid "max. R32"
+msgstr "最多 R32"
+
+msgid "max. R16"
+msgstr "最多 R16"
+
+msgid "compensation"
+msgstr "补偿"
+
+msgid "no moon"
+msgstr "无月球"
+
+msgid "no R32 last round"
+msgstr "上一轮无 R32"
+
+msgid "Each criterion is scaled 0–100 against the best applicant."
+msgstr "每项标准都以最佳申请为基准缩放到 0–100。"
+
+msgid "Not considered – still in the %(months)s-month probation:"
+msgstr "未计入 – 仍处于 %(months)s 个月试用期："
+
+msgid "Kills"
+msgstr "击杀"
+
+msgid "Active players / players registered in the Auth"
+msgstr "活跃玩家 / 在 Auth 中注册的玩家"
+
+msgid "Active / members"
+msgstr "活跃 / 成员"
+
+msgid "Active characters / EVE member count"
+msgstr "活跃角色 / EVE 成员数"
+
+msgid "Fleets"
+msgstr "舰队"
+
+msgid "Activity"
+msgstr "活跃度"
+
+msgid "Bonus"
+msgstr "加分"
+
+msgid "Score"
+msgstr "得分"
+
+msgid ""
+"No Auth access: rated by PvP and fleets only, active members and activity "
+"rate were not rated"
+msgstr "无 Auth 访问权限：仅按 PvP 和舰队评分，未评估活跃成员和活跃率"
+
+msgid "zKillboard not reachable"
+msgstr "无法访问 zKillboard"
+
+msgid "Compensation for the previous round"
+msgstr "上一轮的补偿"
+
+msgid "No applications."
+msgstr "无申请。"
+
+msgid "Bonus points"
+msgstr "加分点"
+
+msgid ""
+"Extra points on top of the activity score, e.g. for corps that got little "
+"last time. Corps that did badly in the previous round also get an automatic "
+"compensation bonus."
+msgstr "在活跃度得分之外额外增加的分数，例如给上一轮获得较少的军团。上一轮表现不佳的军团也会自动获得补偿加分。"
+
+msgid "No manual bonuses."
+msgstr "无手动加分。"
+
+msgid "Reason (visible to everyone)"
+msgstr "原因（所有人可见）"
+
+msgid "Save bonus"
+msgstr "保存加分"
+
+msgid "Reserved for SIGs"
+msgstr "为 SIG 保留"
+
+msgid "%(n)s claim waiting for approval"
+msgstr "%(n)s 个预留等待批准"
+
+msgid "SIG page"
+msgstr "SIG 页面"
+
+msgid "None approved yet."
+msgstr "尚无已批准项。"
+
+msgid ""
+"Waiting claims count only after approval – unapproved claims are distributed"
+" normally."
+msgstr "等待中的预留仅在批准后计入 – 未批准的预留正常分配。"
+
+msgid "Number of corps that have this moon on their wishlist"
+msgstr "将该月球加入愿望清单的军团数"
+
+msgid "Assigned to"
+msgstr "分配给"
+
+msgid "Reserved for a SIG – not distributed"
+msgstr "为 SIG 保留 – 不参与分配"
+
+msgid "SIG claim waiting for approval"
+msgstr "SIG 预留等待批准"
+
+msgid "No moons in this round."
+msgstr "本轮次没有月球。"
+
+msgid "Your applications"
+msgstr "您的申请"
+
+msgid ""
+"Applications of corps in their probation are not considered in the "
+"distribution."
+msgstr "处于试用期的军团的申请不计入分配。"
+
+msgid "Entered by a Mining Officer (Excel template or apply for corp)"
+msgstr "由采矿军官录入（Excel 模板或代军团申请）"
+
+msgid "entered by officer"
+msgstr "由军官录入"
+
+msgid "by"
+msgstr "由"
+
+msgid ""
+"%(ingame)s members in EVE · %(total)s in the Auth · %(active)s active "
+"players"
+msgstr "EVE 成员 %(ingame)s · Auth 中 %(total)s · 活跃玩家 %(active)s"
+
+msgid "Withdraw this application?"
+msgstr "撤回此申请？"
+
+msgid "Withdraw"
+msgstr "撤回"
+
+msgid "Edit round"
+msgstr "编辑轮次"
+
+msgid "Name"
+msgstr "名称"
+
+msgid "Description (shown to the corps)"
+msgstr "描述（向军团显示）"
+
+msgid ""
+"The application phase starts when you open the round and lasts "
+"%(application_days)s days. Afterwards the round is evaluated and distributed"
+" automatically – exactly once."
+msgstr "开启轮次时申请阶段开始，持续 %(application_days)s 天。之后轮次会被自动评估并分配 – 且仅一次。"
+
+msgid "Activity period from"
+msgstr "活跃期起始"
+
+msgid "Activity period to"
+msgstr "活跃期结束"
+
+msgid "Moons in this round"
+msgstr "本轮次的月球"
+
+msgid "None"
+msgstr "无"
+
+msgid "All in %(region)s"
+msgstr "%(region)s 全部"
+
+msgid "None in %(region)s"
+msgstr "%(region)s 无"
+
+msgid "No active moons yet."
+msgstr "暂无活跃月球。"
+
+msgid "Import or add moons"
+msgstr "导入或添加月球"
+
+msgid "Alliance"
+msgstr "联盟"
+
+msgid "Alliance ID"
+msgstr "联盟 ID"
+
+msgid "corps known in AA"
+msgstr "AA 中已知的军团"
+
+msgid "Probation (months)"
+msgstr "试用期（月）"
+
+msgid "Corps, join dates and exceptions"
+msgstr "军团、加入日期和例外"
+
+msgid ""
+"Each criterion is scaled 0–100 against the best applicant, then the weighted"
+" average gives the score. Weight 0 = criterion ignored."
+msgstr "每项标准都以最佳申请为基准缩放到 0–100，然后加权平均得出分数。权重 0 = 忽略该标准。"
+
+msgid ""
+"Active members = number of players (AA users with their main in the corp) "
+"who logged in recently – favours big corps. Activity rate = share of all "
+"characters in the corp (EVE member count) that logged in recently – favours "
+"corps where most members are really active, regardless of size."
+msgstr ""
+"活跃成员 = 近期登录过的玩家数（主角色在该军团的 AA 用户）– 有利于大型军团。活跃率 = 军团中近期登录过的角色所占比例（以 EVE 成员数计）–"
+" 有利于大多数成员真正活跃的军团，与规模无关。"
+
+msgid "Per active member (helps small corps)"
+msgstr "按每名活跃成员（帮助小型军团）"
+
+msgid "Rules"
+msgstr "规则"
+
+msgid "Application phase (days)"
+msgstr "申请阶段（天）"
+
+msgid "Starts when you open a round, then it is distributed once."
+msgstr "开启轮次时开始，之后该轮次分配一次。"
+
+msgid "Max. moons per corp"
+msgstr "每军团最多月球数"
+
+msgid "Max. wishes per application"
+msgstr "每次申请最多愿望数"
+
+msgid "Active = login within days"
+msgstr "活跃 = 在天数内登录"
+
+msgid "Directors may apply too"
+msgstr "董事也可以申请"
+
+msgid "Fairness"
+msgstr "公平性"
+
+msgid "Exclude R64 moons"
+msgstr "排除 R64 月球"
+
+msgid "Max. R32 per corp"
+msgstr "每军团最多 R32"
+
+msgid "Max. R16 per corp"
+msgstr "每军团最多 R16"
+
+msgid "Bonus: no moon last round"
+msgstr "加分：上一轮无月球"
+
+msgid "Bonus: no R32 last round"
+msgstr "加分：上一轮无 R32"
+
+msgid ""
+"Bonus points are added to the score (0–100). Manual bonuses per corp are set"
+" on the round page. For small corps also consider “Per active member” in the"
+" weights."
+msgstr "加分会计入得分（0–100）。每个军团的手动加分在轮次页面设置。对于小型军团，也可考虑权重中的“按每名活跃成员”。"
+
+msgid "Save settings"
+msgstr "保存设置"
+
+msgid "Claim moons for %(sig)s"
+msgstr "为 %(sig)s 预留月球"
+
+msgid ""
+"Tick the moons the SIG needs for this round. New and changed claims wait for"
+" a Mining Officer's approval; approved moons are not distributed. Unticking "
+"a moon withdraws the claim. Moons another SIG already claimed can't be "
+"ticked."
+msgstr ""
+"勾选 SIG 本轮次需要的月球。新建和修改的预留需等待采矿军官批准；已批准的月球不参与分配。取消勾选月球即撤回预留。其他 SIG 已预留的月球无法勾选。"
+
+msgid "Claim"
+msgstr "预留"
+
+msgid "claimed by %(sig)s"
+msgstr "已被 %(sig)s 预留"
+
+msgid "Reason (for the Mining Officers)"
+msgstr "原因（供采矿军官查看）"
+
+msgid "Save claims"
+msgstr "保存预留"
+
+msgid ""
+"SIGs (e.g. G-4) can reserve moons for a round before it is distributed. The "
+"SIG leaders tick the moons, a Mining Officer approves them. Approved moons "
+"are taken out of the distribution and can't be applied for."
+msgstr "SIG（例如 G-4）可以在轮次分配前为其预留月球。SIG 负责人勾选月球，采矿军官批准。已批准的月球将从分配中移出，无法申请。"
+
+msgid "Decision"
+msgstr "决定"
+
+msgid "Note (optional)"
+msgstr "备注（可选）"
+
+msgid "Approve"
+msgstr "批准"
+
+msgid "Reject"
+msgstr "拒绝"
+
+msgid "Approve all waiting claims of %(sig)s"
+msgstr "批准 %(sig)s 的所有等待中的预留"
+
+msgid ""
+"No round in preparation or open for applications – SIGs can claim moons as "
+"soon as a round is created."
+msgstr "没有准备中或开放申请的轮次 – 轮次一旦创建，SIG 即可预留月球。"
+
+msgid "Manage SIGs"
+msgstr "管理 SIG"
+
+msgid ""
+"A SIG is an AA group. Its group leaders (Group Management → leaders) may "
+"claim moons for it."
+msgstr "SIG 是一个 AA 组。其组负责人（组管理 → 负责人）可以为其预留月球。"
+
+msgid "AA group"
+msgstr "AA 组"
+
+msgid "no group leader set"
+msgstr "未设置组负责人"
+
+msgid "No SIGs yet."
+msgstr "暂无 SIG。"
+
+msgid "AA group …"
+msgstr "AA 组 …"
+
+msgid "Display name, e.g. SIG G-4"
+msgstr "显示名称，例如 SIG G-4"
+
+msgid "Add as SIG"
+msgstr "添加为 SIG"
+
+msgid ""
+"The task queue is not reachable right now – please try again in a few "
+"minutes."
+msgstr "任务队列目前无法连接 – 请几分钟后再试。"
+
+msgid "Applications for this round are not open."
+msgstr "本轮次未开放申请。"
+
+msgid ""
+"%(corp)s has been in the alliance since %(joined)s – corps can apply after "
+"%(months)s months, i.e. from %(end)s."
+msgstr "%(corp)s 自 %(joined)s 起在联盟中 – 军团须满 %(months)s 个月后才能申请，即 %(end)s 起。"
+
+msgid "Officers can make an exception on the Corps page."
+msgstr "军官可以在军团页面设置例外。"
+
+msgid "Application for %(corp)s saved."
+msgstr "已保存 %(corp)s 的申请。"
+
+msgid "The round is no longer open."
+msgstr "该轮次已不再开放。"
+
+msgid "Application withdrawn."
+msgstr "申请已撤回。"
+
+msgid "Round created as draft. Open it when everything is set."
+msgstr "轮次已创建为草稿。全部设置完成后再开启。"
+
+msgid "A distributed round can't be edited anymore."
+msgstr "已分配的轮次无法再编辑。"
+
+msgid "Round saved."
+msgstr "轮次已保存。"
+
+msgid "Add at least one moon to the round first."
+msgstr "请先向轮次添加至少一个月球。"
+
+msgid ""
+"Round is open for applications until %(end)s EVE time – then it is "
+"distributed automatically."
+msgstr "轮次在 EVE 时间 %(end)s 之前开放申请 – 之后将自动分配。"
+
+msgid "Applications closed – distribution is running, reload in a moment."
+msgstr "申请已关闭 – 分配进行中，请稍后刷新。"
+
+msgid ""
+"The round is closed; start the distribution with 'Re-run distribution' "
+"later."
+msgstr "轮次已关闭；稍后可通过“重新运行分配”开始分配。"
+
+msgid "Distribution restarted – reload in a moment."
+msgstr "分配已重新开始 – 请稍后刷新。"
+
+msgid "Draft deleted."
+msgstr "草稿已删除。"
+
+msgid "The round is already distributed – bonuses can't be changed anymore."
+msgstr "轮次已分配 – 无法再修改加分。"
+
+msgid "Bonus saved."
+msgstr "加分已保存。"
+
+msgid "Bonus removed."
+msgstr "加分已移除。"
+
+msgid "Please choose a corp of the alliance."
+msgstr "请选择联盟中的一个军团。"
+
+msgid "No moons selected."
+msgstr "未选择月球。"
+
+msgid "Rarity set for %(n)s moons."
+msgstr "已为 %(n)s 个月球设置稀有度。"
+
+msgid "%(n)s moons updated."
+msgstr "已更新 %(n)s 个月球。"
+
+msgid "Unknown action."
+msgstr "未知操作。"
+
+msgid "No moons recognised in the pasted text."
+msgstr "粘贴的文本中未识别到月球。"
+
+msgid "Import started – you get a notification with the result in a moment."
+msgstr "导入已开始 – 稍后您将收到结果通知。"
+
+msgid "Moon saved."
+msgstr "月球已保存。"
+
+msgid ""
+"Import from Corptools started – you get a notification with the result."
+msgstr "从 Corptools 导入已开始 – 您将收到结果通知。"
+
+msgid "Settings saved."
+msgstr "设置已保存。"
+
+msgid "%(corp)s may apply despite its probation."
+msgstr "%(corp)s 尽管处于试用期，仍可申请。"
+
+msgid "Exception for %(corp)s removed."
+msgstr "已移除 %(corp)s 的例外。"
+
+msgid ""
+"Join dates are being updated from ESI – you get a notification when done."
+msgstr "正在从 ESI 更新加入日期 – 完成后您将收到通知。"
+
+msgid "Please choose at least one file."
+msgstr "请至少选择一个文件。"
+
+msgid "%(file)s: application of %(corp)s with %(n)s moons saved."
+msgstr "%(file)s：已保存 %(corp)s 的申请，包含 %(n)s 个月球。"
+
+msgid "%(file)s: not imported – %(reason)s"
+msgstr "%(file)s：未导入 – %(reason)s"
+
+msgid "You do not lead a SIG."
+msgstr "您不是任何 SIG 的负责人。"
+
+msgid "Only the leaders of %(sig)s can claim moons for it."
+msgstr "只有 %(sig)s 的负责人才能为其预留月球。"
+
+msgid ""
+"Claims of %(sig)s saved – %(n)s new, waiting for approval by a Mining "
+"Officer."
+msgstr "已保存 %(sig)s 的预留 – 新增 %(n)s 个，等待采矿军官批准。"
+
+msgid "The round is already closed."
+msgstr "该轮次已关闭。"
+
+msgid "Claim updated."
+msgstr "预留已更新。"
+
+msgid "%(n)s claims of %(sig)s approved."
+msgstr "已批准 %(sig)s 的 %(n)s 个预留。"
+
+msgid "SIG %(sig)s saved."
+msgstr "已保存 SIG %(sig)s。"
+
+msgid "SIG %(sig)s is now %(state)s."
+msgstr "SIG %(sig)s 现在为 %(state)s。"
+
+msgid "active"
+msgstr "活跃"
+
+msgid "inactive"
+msgstr "非活跃"
+
+msgid "FAT and PAP together."
+msgstr "FAT 与 PAP 合计。"
+
+msgid "The leftover window is closed."
+msgstr "剩余月球的申请窗口已关闭。"
+
+msgid "This moon is not available any more."
+msgstr "该月球已不可用。"
+
+msgid "This request is already waiting for approval."
+msgstr "此申请已在等待批准。"
+
+msgid "Request for %(moon)s sent for %(corp)s – an officer will approve it."
+msgstr "已为 %(corp)s 发送 %(moon)s 的申请 – 军官将进行批准。"
+
+msgid "This moon has already been assigned."
+msgstr "该月球已被分配。"
+
+msgid "moon already assigned to another corp"
+msgstr "月球已分配给其他军团"
+
+msgid "Moon assigned to %(corp)s."
+msgstr "月球已分配给 %(corp)s。"
+
+msgid "Request updated."
+msgstr "申请已更新。"
+
+msgid "Leftover moons"
+msgstr "剩余月球"
+
+msgid ""
+"Moons that were not distributed in this round. Corps can ask for them until "
+"the next round is opened; an officer approves each request."
+msgstr "本轮次未分配的月球。军团可在下一轮次开启前申请；每项申请均需军官批准。"
+
+msgid "No leftover moons."
+msgstr "没有剩余月球。"
+
+msgid "Assigned"
+msgstr "已分配"
+
+msgid "Request"
+msgstr "申请"
+
+msgid "leftover claim"
+msgstr "剩余月球申请"
+
+msgid "leftover claims"
+msgstr "剩余月球申请"
