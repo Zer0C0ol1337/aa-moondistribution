@@ -59,11 +59,13 @@ class ApplicationAdmin(admin.ModelAdmin):
 
 @admin.register(Round)
 class RoundAdmin(admin.ModelAdmin):
-    """Rounds."""
+    """Rounds. Status and distribution state change only through the round page, so the distribution rules hold."""
 
     list_display = ("name", "status", "application_start", "application_end", "distributed_at")
     list_filter = ("status",)
     filter_horizontal = ("moons",)
+    # status, approval and run results are written by the app's own actions, never by hand in admin
+    readonly_fields = ("status", "distribution_approved", "distributed_at", "last_error")
 
 
 @admin.register(RoundBonus)

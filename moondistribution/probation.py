@@ -1,9 +1,10 @@
 """Probation: corps may only apply after being in the alliance for a configurable number of months.
 
 The join date is taken from the public EVE alliance history of the corp (ESI, no token needed)
-and stored in CorporationProbation. Requests never call ESI – they only read the stored date;
-the Celery task update_join_dates refreshes it (when a round is opened, on the officer's button
-and right before a round is distributed).
+and stored in CorporationProbation. Requests never call ESI for join dates – they only read the
+stored date; the Celery task update_join_dates refreshes it (when a round is opened, on the
+officer's button and right before a round is distributed). The one exception is the CEO name
+shown on My Moons, which handover.py looks up from ESI when Alliance Auth has no record (cached).
 """
 
 import calendar

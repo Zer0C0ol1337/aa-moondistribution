@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.2.7] - 2027-01-01
+
+### Changed
+
+- **Admin: round status is read-only.** Status, approval and run results of a round can only change through the round page, so the distribution rules cannot be bypassed in the admin.
+
+### Fixed
+
+- **README.** The ESI list names the CEO-name endpoint too, and the data protection section names it and describes what happens when an account is deleted.
+- **Docstring of `probation.py`** no longer says that no request calls ESI; the one exception is named.
+
 ## [0.2.6] - 2027-01-01
 
 ### Changed
