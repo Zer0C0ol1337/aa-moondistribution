@@ -652,6 +652,18 @@ class SigClaim(models.Model):
 
 
 
+def is_test_round(round_obj) -> bool:
+    """TEST rounds (name starts with 'TEST') are for trying out a distribution; they never replace live results."""
+    return round_obj.name.upper().startswith("TEST")
+
+
+def same_kind_rounds(queryset, round_obj):
+    """Limit rounds to the kind of round_obj: TEST rounds only see TEST rounds, live rounds only live rounds."""
+    if is_test_round(round_obj):
+        return queryset.filter(name__istartswith="TEST")
+    return queryset.exclude(name__istartswith="TEST")
+
+
 class LeftoverClaim(models.Model):
     """A corp asks for a moon that was not distributed in the last round. An officer approves it, then the moon is assigned."""
 

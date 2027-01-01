@@ -1,6 +1,6 @@
 # aa-moondistribution
 
-**Version 0.2.5** – see [CHANGELOG](CHANGELOG.md)
+**Version 0.2.6** – see [CHANGELOG](CHANGELOG.md)
 
 Alliance Auth plugin for the periodic **moon distribution** of an alliance (e.g. every 6 months).
 
@@ -47,7 +47,7 @@ Activity is always attributed via the **main character** of the AA user, so alts
 ## Requirements
 
 - Alliance Auth 5.2 or newer (5.x)
-- *recommended:* [allianceauth-corptools](https://github.com/pvyParts/allianceauth-corp-tools) ≥ 3.4, installed with `pip install "aa-moondistribution[corptools]"` (roles, logins, refineries, EVE map data). Without it the app still runs; the moon import, director roles and login-based activity need it.
+- *recommended:* [allianceauth-corptools](https://github.com/pvyParts/allianceauth-corp-tools) ≥ 3.4, installed together with the plugin with `pip install "aa-moondistribution[corptools] @ git+https://github.com/Zer0C0ol1337/aa-moondistribution.git"` (roles, logins, refineries, EVE map data). Without it the app still runs; the moon import, director roles and login-based activity need it.
 - a fleet tracker: [aFAT](https://github.com/ppfeufer/allianceauth-afat) or `allianceauth.fleetactivitytracking` – without one the fleet criterion is 0 for everybody (system check `moondistribution.W002` warns)
 - optional: [aa-moonmining](https://gitlab.com/ErikKalkoken/aa-moonmining) for automatic moon rarity
 
@@ -172,17 +172,17 @@ Installing Corptools 3.5.x on Alliance Auth 5.5 or newer needed these pins, foun
 
 ### External dependency: zKillboard
 
-The PvP criterion comes from zKillboard. If zKillboard is unreachable for a corporation, that corporation gets PvP 0 and is marked with a zKillboard error flag in the ranking. The distribution message states how many corporations were affected. The timeout is set by `MOONDIST_ZKILL_TIMEOUT` (default 20 seconds).
+The PvP criterion comes from zKillboard. If zKillboard is unreachable, or answers with an error (e.g. an unknown corp id), the distribution **stops**: the round stays in status *closed* and shows the error. No moon is handed out on a missing PvP count. An officer uses *Re-run distribution* once zKillboard is back. The timeout is set by `MOONDIST_ZKILL_TIMEOUT` (default 20 seconds).
 
 ### Data protection
 
-The app stores character names, corporation names and tickers, applications with the names of the submitting user, round results, and the optional intel/report entries with the name of the officer who entered them. Data about people without an account is limited to corporation data. Nothing is sent to third parties except the requests to zKillboard (kill numbers by corporation) and the public ESI alliance history (join date of corporations). Retention: the last finished round stays in the database until the next distribution is finished. Then all older finished rounds are deleted automatically, together with their applications, allocations and scores. Open and unfinished rounds are not touched; they can be deleted by an officer on the round page.
+The app stores character names, corporation names and tickers, applications with the names of the submitting user, round results, and the optional intel/report entries with the name of the officer who entered them. Data about people without an account is limited to corporation data. Nothing is sent to third parties except the requests to zKillboard (kill numbers by corporation) and the public ESI alliance history (join date of corporations). Retention: the last two finished rounds of each kind stay in the database (the previous round is the base of the compensation bonus, and a re-run of the last round needs it). When the next distribution is finished, the older finished rounds are deleted automatically, together with their applications, allocations and scores. TEST rounds are kept apart from live rounds: a TEST round never deletes or replaces a live round, and the live leftover window is not affected by it. Open and unfinished rounds are not touched; they can be deleted by an officer on the round page.
 
 
 
 - **Outgoing traffic:** during a distribution the plugin calls the public zKillboard stats API once per applying corp (only corporation IDs are sent).
 - **ESI:** only the public endpoint `GET /corporations/{corporation_id}/alliancehistory/` (no token, no scopes) for the probation – for all alliance corps when a round is opened or an officer clicks *Update join dates from ESI*, and for the applicants right before the distribution. The calls run also when the probation is 0, because the join date limits the counted data. If ESI is down the stored date is kept; a corp without any known date is never blocked.
-- zKillboard stats are monthly, so the PvP window is counted in full months. If zKillboard is down, PvP counts as 0 for the affected corps and the round shows a warning – use *Re-run distribution* later.
+- zKillboard stats are monthly, so the PvP window is counted in full months. If zKillboard is down, the round stops with the error (see above) – use *Re-run distribution* later. A corp with no kills at all is a real zero, not an error.
 - **Join date limits the counted data:** nothing from before a corp joined the alliance counts. Fleets count from the join day on, zKillboard from the first full month after it, and PAP only from the months after it (the statistics CSV needs a `month` column, `YYYY-MM`). A corp without a known join date keeps the whole window; the round and the PAP upload show a warning. *Active members*, the *activity rate* and intel / wormhole points are not limited this way: the login data only knows the last login, and officers enter the report points for the round without dates.
 - **Active members** and the **activity rate** use the Corptools login data (`last_known_login`); if there is none at all, every registered member counts as active and the activity rate is 0 for everybody. The EVE member count comes from Alliance Auth's corp data (updated daily).
 - **Directors** (only relevant if *Directors may apply too* is on) are taken from the Corptools role data of active Corptools characters; role changes show up after the next Corptools update.
@@ -214,7 +214,7 @@ python manage.py import_stats_csv <file.csv> --prefix "TEST R"
 python manage.py import_stats_csv --prefix "TEST R" --clear
 ```
 
-- **PAP for a live round (`import_pap_csv`):** same data as the officer upload on the round page, for the container shell. `--round` takes the exact round name, `--replace` overwrites an earlier import of that round, `--clear` removes it. PAP are imported once per round.
+- **PAP for a live round (`import_pap_csv`):** same data as the officer upload on the round page, for the container shell. `--round` takes the exact round name, `--replace` overwrites an earlier import of that round (all PAP of the round are replaced; corps missing from the file lose theirs), `--clear` removes it. PAP are imported once per round. A PAP cell must be a plain number with a dot (`12.5`): a decimal comma or a thousands separator is refused with an error, and so is a negative value.
 
 ```bash
 python manage.py import_pap_csv <file.csv> --round "<exact round name>"

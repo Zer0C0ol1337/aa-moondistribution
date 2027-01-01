@@ -23,9 +23,10 @@ from . import __version__
 from .decorators import check_access, officer_required
 from .distribution import application_summary, unassigned_wishes
 from .handover import handover_rows
-from .excel_template import export_round, import_templates
+from .excel_template import MAX_FILES_PER_IMPORT, export_round, import_templates
 from .pap_import import PapImportError, import_pap
 from .forms import (
+    distributable_moons,
     ActivityEntryForm, ActivityTypeForm, FleetTypeFactorForm, MoonForm, RoundBonusForm, RoundForm, RoundPeriodForm,
     SettingsForm, parse_selection,
 )
@@ -162,7 +163,8 @@ def round_progress(request, round_id: int):
         "status": round_obj.status,
         "percent": percent,
         "label": label,
-        "error": round_obj.last_error,
+        # the raw error text is for officers only
+        "error": round_obj.last_error if request.user.has_perm("moondistribution.mining_officer") else "",
     })
 
 
@@ -280,9 +282,10 @@ def apply(request, round_id: int, corporation_id: int):
             selected = set(posted_ids)
         else:
             with transaction.atomic():
-                # get_or_create + row lock: two officers/directors saving at the same time can't create
-                # a second application (unique constraint) or mix their wishlists
-                application, _created = Application.objects.select_for_update().get_or_create(
+                # lock the round row (it always exists): two saves at the same time wait for each other, so they
+                # can't create a second application (unique constraint) or mix their wishlists
+                Round.objects.select_for_update().get(pk=round_obj.pk)
+                application, _created = Application.objects.get_or_create(
                     round=round_obj, corporation=corporation,
                     defaults={"submitted_by": request.user, "comment": comment},
                 )
@@ -399,7 +402,15 @@ def round_edit(request, round_id: int):
             messages.success(request, _("Activity period saved. Redistribute the round to apply it."))
             return redirect("moondistribution:round_detail", round_id=round_obj.pk)
         return render(request, "moondistribution/round_period.html", _ctx(request, form=period, round=round_obj))
-    form = RoundForm(round_form_data(request.POST) if request.method == "POST" else None, instance=round_obj)
+    data = round_form_data(request.POST) if request.method == "POST" else None
+    if data is not None:
+        # moons the form does not offer (not distributable) are not posted: keep them in the round
+        offered = set(distributable_moons().values_list("pk", flat=True))
+        kept = [str(m.pk) for m in round_obj.moons.all() if m.pk not in offered]
+        if kept:
+            data = data.copy()
+            data.setlist("moons", data.getlist("moons") + kept)
+    form = RoundForm(data, instance=round_obj)
     if request.method == "POST" and form.is_valid():
         form.save()
         # Wishes for moons that left the pool are removed, and every affected applicant is told which ones
@@ -443,10 +454,17 @@ def round_open(request, round_id: int):
         round_obj.save(update_fields=["application_start", "application_end", "status"])
         reset_open_rounds_count()
         # the leftover window closes with the new round: open leftover requests are rejected
-        LeftoverClaim.objects.filter(status=LeftoverClaim.Status.PENDING).update(
+        pending = list(LeftoverClaim.objects.filter(status=LeftoverClaim.Status.PENDING).select_related("requested_by", "moon"))
+        LeftoverClaim.objects.filter(pk__in=[c.pk for c in pending]).update(
             status=LeftoverClaim.Status.REJECTED, decided_at=timezone.now(),
             decision_note="leftover window closed – new round opened",
         )
+        for claim in pending:
+            notify_user(
+                claim.requested_by, f"Moon Distribution: {claim.moon.name}",
+                _("Your leftover request was rejected: a new round has opened and the leftover window is closed."),
+                "warning",
+            )
         if DistributionSettings.get_solo().probation_months:
             _queue(request, update_join_dates)  # fresh join dates for the probation check
         messages.success(request, _("Round is open for applications until %(end)s EVE time – then it waits for your approval.") % {
@@ -456,14 +474,16 @@ def round_open(request, round_id: int):
 
 
 def _parse_local_datetime(text: str):
-    """Parse a 'YYYY-MM-DDTHH:MM' value from a datetime-local field in the server's local time zone, or None."""
+    """Parse a 'YYYY-MM-DDTHH:MM' value from a datetime-local field. The field is EVE time (UTC), whatever
+    time zone the server runs in. Returns None if it is empty or not a date."""
+    from datetime import timezone as dt_timezone
     if not text:
         return None
     try:
         naive = datetime.strptime(text, "%Y-%m-%dT%H:%M")
     except ValueError:
         return None
-    return timezone.make_aware(naive, timezone.get_current_timezone())
+    return naive.replace(tzinfo=dt_timezone.utc)
 
 
 @officer_required
@@ -502,11 +522,15 @@ def round_redistribute(request, round_id: int):
         messages.error(request, _("Approve the round first – the distribution starts only after approval."))
         return redirect("moondistribution:round_detail", round_id=round_obj.pk)
     # reset the progress too, otherwise the old 100 % of the last run would show until the new run reports
+    previous_status = round_obj.status
     Round.objects.filter(pk=round_obj.pk).update(
         status=Round.Status.CLOSED, last_error="", progress_percent=0, progress_label="Restarting…",
     )
     if _queue(request, distribute_round, round_obj.pk):
         messages.success(request, _("Distribution restarted – reload in a moment."))
+    else:
+        # the task could not be queued: go back to the state before, so nothing waits in 'closed' forever
+        Round.objects.filter(pk=round_obj.pk).update(status=previous_status, progress_label="")
     return redirect("moondistribution:round_detail", round_id=round_obj.pk)
 
 
@@ -528,6 +552,9 @@ def bonus_save(request, round_id: int):
     round_obj = get_object_or_404(Round, pk=round_id)
     if round_obj.status == Round.Status.DONE:
         messages.error(request, _("The round is already distributed – bonuses can't be changed anymore."))
+        return redirect("moondistribution:round_detail", round_id=round_obj.pk)
+    if not (request.POST.get("corporation") or "").isdigit():
+        messages.error(request, _("Please choose a corporation."))
         return redirect("moondistribution:round_detail", round_id=round_obj.pk)
     existing = RoundBonus.objects.filter(round=round_obj, corporation_id=request.POST.get("corporation")).first()
     form = RoundBonusForm(request.POST, instance=existing, corporations=alliance_corporations())
@@ -783,6 +810,9 @@ def activity_save(request, round_id: int):
     if round_obj.status == Round.Status.DONE:
         messages.error(request, _("The round is already distributed – entries can't be changed anymore."))
         return redirect("moondistribution:round_detail", round_id=round_obj.pk)
+    if not ((request.POST.get("corporation") or "").isdigit() and (request.POST.get("activity_type") or "").isdigit()):
+        messages.error(request, _("Please choose a corporation and an activity type."))
+        return redirect("moondistribution:round_detail", round_id=round_obj.pk)
     existing = ActivityEntry.objects.filter(
         round=round_obj, corporation_id=request.POST.get("corporation"), activity_type_id=request.POST.get("activity_type"),
     ).first()
@@ -893,9 +923,13 @@ def round_pap_import(request, round_id: int):
     if upload.size > 5 * 1024 * 1024:
         messages.error(request, _("The file is larger than 5 MB."))
         return redirect("moondistribution:round_detail", round_id=round_obj.pk)
+    raw = upload.read()
     try:
-        text = io.TextIOWrapper(upload.file, encoding="utf-8-sig", newline="")
-        res = import_pap(round_obj, text, replace=bool(request.POST.get("replace")))
+        text = raw.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        text = raw.decode("cp1252", errors="replace")  # Excel's default on Windows
+    try:
+        res = import_pap(round_obj, io.StringIO(text, newline=""), replace=bool(request.POST.get("replace")))
     except PapImportError as exc:
         messages.error(request, _("PAP not imported: %(reason)s") % {"reason": str(exc)})
         return redirect("moondistribution:round_detail", round_id=round_obj.pk)
@@ -923,6 +957,11 @@ def round_import(request, round_id: int):
     if not files:
         messages.error(request, _("Please choose at least one file."))
         return redirect("moondistribution:round_detail", round_id=round_obj.pk)
+    if len(files) > MAX_FILES_PER_IMPORT:
+        messages.error(request, _("At most %(n)s files at once – please import the rest separately.") % {
+            "n": MAX_FILES_PER_IMPORT,
+        })
+        return redirect("moondistribution:round_detail", round_id=round_obj.pk)
     for res in import_templates(round_obj, files, request.user):
         if res["ok"]:
             messages.success(request, _("%(file)s: application of %(corp)s with %(n)s moons saved.") % {
@@ -940,8 +979,11 @@ def round_import(request, round_id: int):
 # ---------------------------------------------------------------------------
 
 def _claim_rounds():
-    """Rounds in which SIGs can still claim moons: drafts and rounds open for applications."""
-    return Round.objects.filter(status__in=[Round.Status.DRAFT, Round.Status.OPEN]).order_by("-pk")
+    """Rounds in which SIGs can still claim moons: drafts, rounds open for applications and rounds closed
+    and waiting for the distribution (their reservations still count until the distribution runs)."""
+    return Round.objects.filter(
+        status__in=[Round.Status.DRAFT, Round.Status.OPEN, Round.Status.CLOSED],
+    ).order_by("-pk")
 
 
 def _may_claim_for(user, sig) -> bool:
@@ -990,16 +1032,25 @@ def sig_claim(request, round_id: int, sig_id: int):
     own = {c.moon_id: c for c in SigClaim.objects.filter(round=round_obj, sig=sig)}
 
     if request.method == "POST":
-        wanted = {mid for mid in ids_from_csv(request.POST.get("moon_ids", "")) if mid not in others}
+        # one row per moon and round: a moon with any row of another SIG (also a rejected one) can't be claimed
+        taken_by_other = set(
+            SigClaim.objects.filter(round=round_obj).exclude(sig=sig).exclude(status=SigClaim.Status.REJECTED)
+            .values_list("moon_id", flat=True)
+        )
+        wanted = {mid for mid in ids_from_csv(request.POST.get("moon_ids", "")) if mid not in taken_by_other}
         wanted &= {m.pk for m in pool}
         reason = (request.POST.get("reason") or "").strip()[:255]
         new = 0
         with transaction.atomic():
-            # unticked → claim withdrawn
-            SigClaim.objects.filter(round=round_obj, sig=sig).exclude(moon_id__in=wanted).delete()
+            # unticked → pending claim withdrawn; an approved claim stays (only an officer can take it back),
+            # also when its moon has left the pool meanwhile
+            SigClaim.objects.filter(round=round_obj, sig=sig).exclude(moon_id__in=wanted).exclude(
+                status=SigClaim.Status.APPROVED).delete()
             for moon_id in wanted:
                 claim = own.get(moon_id)
                 if claim is None:
+                    # a rejected claim of another SIG releases the moon: its row makes room for this one
+                    SigClaim.objects.filter(round=round_obj, moon_id=moon_id).exclude(sig=sig).delete()
                     SigClaim.objects.create(round=round_obj, sig=sig, moon_id=moon_id, reason=reason,
                                             requested_by=request.user)
                     new += 1
@@ -1039,10 +1090,15 @@ def sig_claim_decide(request, claim_id: int):
         messages.error(request, _("The round is already closed."))
         return redirect("moondistribution:sigs")
     approve = request.POST.get("decision") == "approve"
-    claim.status = SigClaim.Status.APPROVED if approve else SigClaim.Status.REJECTED
-    claim.decided_by, claim.decided_at = request.user, timezone.now()
-    claim.decision_note = (request.POST.get("note") or "").strip()[:255]
-    claim.save()
+    # update() instead of save(): a claim that the SIG leader replaced meanwhile must not be written back
+    updated = SigClaim.objects.filter(pk=claim.pk).update(
+        status=SigClaim.Status.APPROVED if approve else SigClaim.Status.REJECTED,
+        decided_by=request.user, decided_at=timezone.now(),
+        decision_note=(request.POST.get("note") or "").strip()[:255],
+    )
+    if not updated:
+        messages.error(request, _("This claim no longer exists – the SIG has changed its request."))
+        return redirect("moondistribution:sigs")
     notify_user(
         claim.requested_by, f"Moon Distribution: SIG claim {'approved' if approve else 'rejected'}",
         f"{claim.moon.name} for {claim.sig.name} ({claim.round.name}): {'approved' if approve else 'rejected'}"
@@ -1073,7 +1129,8 @@ def sig_claims_approve_all(request, round_id: int, sig_id: int):
 @require_POST
 def sig_save(request):
     """Officer marks an AA group as SIG (its group leaders may then claim moons)."""
-    group = get_object_or_404(Group, pk=request.POST.get("group_id") or 0)
+    group_id = request.POST.get("group_id") or ""
+    group = get_object_or_404(Group, pk=int(group_id) if group_id.isdigit() else 0)
     name = (request.POST.get("name") or "").strip()[:100] or group.name
     sig, created = Sig.objects.get_or_create(group=group, defaults={"name": name})
     if not created:
@@ -1205,7 +1262,7 @@ def leftover_decide(request, claim_id: int):
 @check_access()
 def my_moons(request):
     """My Moons: for the user's corps, which moons they keep, receive or must give up in the latest distributed round."""
-    latest = Round.objects.filter(status=Round.Status.DONE).order_by("-application_end", "-pk").first()
+    latest = Round.objects.filter(status=Round.Status.DONE).order_by("-distributed_at", "-pk").first()
     own_corps = list(eligible_corporations_for(request.user, include_officer=False))
     # Mining Officers see every corp of the alliance, so they can follow all handovers
     is_officer = request.user.has_perm("moondistribution.mining_officer")
@@ -1224,6 +1281,9 @@ def handover_confirm(request, round_id: int, moon_id: int):
     alloc = get_object_or_404(Allocation.objects.select_related("corporation"), round=round_obj, moon_id=moon_id)
     own_ids = {c.corporation_id for c in eligible_corporations_for(request.user, include_officer=False)}
     is_officer = request.user.has_perm("moondistribution.mining_officer")
+    if alloc.moon.owner_corporation_id == alloc.corporation_id:
+        messages.error(request, _("This moon stays with its corporation – there is no handover to confirm."))
+        return redirect("moondistribution:my_moons")
     if alloc.corporation.corporation_id not in own_ids and not is_officer:
         messages.error(request, _("Only the receiving corporation can confirm this handover."))
         return redirect("moondistribution:my_moons")

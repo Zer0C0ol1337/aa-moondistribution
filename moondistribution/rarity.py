@@ -81,11 +81,14 @@ def parse_percent(cell: str):
     """'24.5%' / '24,5 %' / '0.245' (scan fraction) → 24.5; None if it is no number."""
     raw = cell.strip().replace(" ", "")
     has_percent = raw.endswith("%")
-    raw = raw.rstrip("%").replace(",", ".")
+    raw = raw.rstrip("%")
+    # only a decimal value can be a scan fraction: a plain "1" is 1 %, "0.30" or "0,30" is 30 %
+    is_decimal = "." in raw or "," in raw
+    raw = raw.replace(",", ".")
     if not _NUMBER.match(raw):
         return None
     value = float(raw)
-    if not has_percent and 0 < value <= 1:
+    if not has_percent and is_decimal and 0 < value <= 1:
         value *= 100  # EVE scan copy gives fractions (0.30 = 30 %)
     return round(value, 1)
 
@@ -301,7 +304,8 @@ def apply_moon_data(entries: dict, overwrite: bool = False, create_missing: bool
     create_missing=True adds moons that are not in the list yet – needed when the refineries
     are not visible in Corptools.
     """
-    stats = {"created": 0, "updated": 0, "unchanged": 0, "unknown": 0, "owners_not_in_aa": 0}
+    stats = {"created": 0, "updated": 0, "unchanged": 0, "unknown": 0, "owners_not_in_aa": 0, "duplicates": 0}
+    seen_keys = set()
     moons = {moon_key(m.name): m for m in Moon.objects.all()}
 
     # Owner names from the paste → AA corps (case-insensitive name match)
@@ -319,6 +323,11 @@ def apply_moon_data(entries: dict, overwrite: bool = False, create_missing: bool
         if isinstance(entry, str):
             entry = {"rarity": entry, "composition": [], "note": ""}
         clean = " ".join(name.split())
+        if moon_key(clean) in seen_keys:
+            # the same moon twice (e.g. spelled differently): the first entry counts, silently overwriting it would lose data
+            stats["duplicates"] += 1
+            continue
+        seen_keys.add(moon_key(clean))
         rarity, composition, note = entry["rarity"], entry.get("composition") or [], entry.get("note") or ""
         owner = entry.get("owner") or ""
         rental = entry.get("rental")

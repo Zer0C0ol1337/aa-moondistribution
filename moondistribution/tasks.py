@@ -39,6 +39,12 @@ def sync_moons(user_id: int | None = None):
         fill_missing_regions()  # manually added moons still get their region
         _notify_user(user_id, "Moon Distribution: import from Corptools", str(exc), "warning")
         return None
+    except Exception:
+        # Corptools or database errors must not vanish silently: the officer gets the message, the log the trace
+        logger.exception("Moon sync failed")
+        _notify_user(user_id, "Moon Distribution: import from Corptools",
+                     "The moon sync failed – see the log of the worker.", "danger")
+        return None
     _notify_user(
         user_id, "Moon Distribution: import from Corptools",
         "{created} new, {updated} updated, {skipped} skipped, {rarity_from_moonmining} rarities from "
@@ -74,7 +80,9 @@ def update_join_dates(user_id: int | None = None):
     stats = _update_join_dates(alliance_corporations())
     _notify_user(
         user_id, "Moon Distribution: probation",
-        "Join dates updated for {updated} corps, {failed} not reachable on ESI.".format(**stats),
+        "Join dates updated for {updated} corps, {failed} not reachable on ESI, {left} no longer in the alliance.".format(
+            left=len(stats.get("left", [])), **stats,
+        ),
         "success" if not stats["failed"] else "warning",
     )
     return stats

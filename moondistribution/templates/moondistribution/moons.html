@@ -155,7 +155,7 @@ R-ARKN I - Moon 1
         </div>
     </form>
 {% for moon in moons %}
-    <form id="moon-del-{{ moon.pk }}" method="post" action="{% url 'moondistribution:moon_delete' moon.pk %}" onsubmit="return confirm('{% translate "Delete this moon? Its allocations are removed too." %}');">{% csrf_token %}</form>
+    <form id="moon-del-{{ moon.pk }}" method="post" action="{% url 'moondistribution:moon_delete' moon.pk %}" onsubmit="return confirm('{% translate "Delete this moon? Its allocations are removed too." as msg %}{{ msg|escapejs }}');">{% csrf_token %}</form>
 {% endfor %}
 {% endblock moondist_content %}
 

@@ -1,4 +1,5 @@
-{% if r.status == "draft" %}<span class="badge text-bg-secondary">{{ r.get_status_display }}</span>
+{% load i18n %}{% if r.status == "draft" %}<span class="badge text-bg-secondary">{{ r.get_status_display }}</span>
 {% elif r.status == "open" %}<span class="badge text-bg-success">{{ r.get_status_display }}</span>
+{% elif r.status == "closed" and r.distribution_approved and not r.last_error %}<span class="badge text-bg-info">{% translate "Distribution running" %}</span>
 {% elif r.status == "closed" %}<span class="badge text-bg-warning">{{ r.get_status_display }}</span>
 {% else %}<span class="badge text-bg-primary">{{ r.get_status_display }}</span>{% endif %}

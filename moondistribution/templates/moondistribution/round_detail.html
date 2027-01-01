@@ -32,23 +32,24 @@
                         <span class="small text-muted">{% translate "Leave the date empty to use the configured days. With a date, applications end exactly then." %}</span>
                     </form>
                     <form method="post" action="{% url 'moondistribution:round_delete' round.pk %}"
-                          onsubmit="return confirm('{% translate "Delete this draft?" %}');">{% csrf_token %}
+                          onsubmit="return confirm('{% translate "Delete this draft?" as msg %}{{ msg|escapejs }}');">{% csrf_token %}
                         <button class="btn btn-sm btn-outline-danger">{% translate "Delete" %}</button>
                     </form>
                 {% elif round.status == "open" %}
                     <form method="post" action="{% url 'moondistribution:round_close_now' round.pk %}"
-                          onsubmit="return confirm('{% translate "Close applications now? The distribution waits for your approval." %}');">{% csrf_token %}
+                          onsubmit="return confirm('{% translate "Close applications now? The distribution waits for your approval." as msg %}{{ msg|escapejs }}');">{% csrf_token %}
                         <button class="btn btn-sm btn-warning">{% translate "Close applications now" %}</button>
                     </form>
                 {% elif round.status == "closed" and not round.distribution_approved %}
                     <span class="small text-warning align-self-center">{% translate "Applications closed – waiting for your approval. Import the data first if needed." %}</span>
                     <form method="post" action="{% url 'moondistribution:round_approve' round.pk %}"
-                          onsubmit="return confirm('{% translate "Approve and distribute now? This cannot be undone." %}');">{% csrf_token %}
+                          onsubmit="return confirm('{% translate "Approve and distribute now? This cannot be undone." as msg %}{{ msg|escapejs }}');">{% csrf_token %}
                         <button class="btn btn-sm btn-success">{% translate "Approve and distribute" %}</button>
                     </form>
-                {% else %}
+                {% elif round.status != "closed" or round.last_error %}
+                    {# while a distribution runs (closed and approved, no error) there is no re-run button #}
                     <form method="post" action="{% url 'moondistribution:round_redistribute' round.pk %}"
-                          onsubmit="return confirm('{% translate "Re-run evaluation and distribution? The current result will be replaced." %}');">{% csrf_token %}
+                          onsubmit="return confirm('{% translate "Re-run evaluation and distribution? The current result will be replaced." as msg %}{{ msg|escapejs }}');">{% csrf_token %}
                         <button class="btn btn-sm btn-outline-warning">{% translate "Re-run distribution" %}</button>
                     </form>
                 {% endif %}
@@ -84,8 +85,10 @@
     {% if round.status == "closed" %}
         {% if round.last_error %}
             <div class="alert alert-danger">{% translate "The distribution failed. An officer can start it again with “Re-run distribution”." %}</div>
-        {% else %}
+        {% elif round.distribution_approved %}
             <div class="alert alert-info">{% translate "Applications are closed – the distribution is running." %}</div>
+        {% else %}
+            <div class="alert alert-info">{% translate "Applications closed – waiting for your approval. Import the data first if needed." %}</div>
         {% endif %}
     {% endif %}
 
@@ -165,6 +168,12 @@
             {% if snapshot.bonus_no_moon or snapshot.bonus_no_r32 %} · {% translate "compensation" %}: +{{ snapshot.bonus_no_moon }} {% translate "no moon" %} / +{{ snapshot.bonus_no_r32 }} {% translate "no R32 last round" %}{% endif %}.
             {% translate "Each criterion is scaled 0–100 against the best applicant." %}
         </p>
+        {% if snapshot.not_in_alliance %}
+            <div class="alert alert-warning small py-2">
+                {% translate "Not considered – no longer in the alliance:" %}
+                {{ snapshot.not_in_alliance|join:", " }}
+            </div>
+        {% endif %}
         {% if snapshot.probation_excluded %}
             <div class="alert alert-warning small py-2">
                 {% blocktranslate with months=snapshot.probation_months %}Not considered – still in the {{ months }}-month probation:{% endblocktranslate %}
@@ -471,7 +480,7 @@
                         <div class="d-flex gap-2">
                             <a class="btn btn-sm btn-outline-primary" href="{% url 'moondistribution:apply' round.pk app.corporation.corporation_id %}">{% translate "Change" %}</a>
                             <form method="post" action="{% url 'moondistribution:withdraw' round.pk app.corporation.corporation_id %}"
-                                  onsubmit="return confirm('{% translate "Withdraw this application?" %}');">{% csrf_token %}
+                                  onsubmit="return confirm('{% translate "Withdraw this application?" as msg %}{{ msg|escapejs }}');">{% csrf_token %}
                                 <button class="btn btn-sm btn-outline-danger">{% translate "Withdraw" %}</button>
                             </form>
                         </div>

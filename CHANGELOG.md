@@ -1,5 +1,45 @@
 # Changelog
 
+## [0.2.6] - 2027-01-01
+
+### Changed
+
+- **Corps that are no longer in the alliance take no part.** If ESI shows that an applicant is not in the alliance, the corp is left out of the round before the distribution, with a notice to its applicant and a note in the round. The answer is stored, so the corp stays out even if ESI fails later. Before, a corp without a known join date had all months counted.
+- **zKillboard errors stop the round.** If zKillboard is unreachable, or an answer contains an error (e.g. an unknown corp id), the distribution no longer continues with PvP 0. The round stays in status *closed* with the error; an officer re-runs it when zKillboard is back. An answer without monthly data and without an error counts as zero kills.
+- **Last two finished rounds per kind are kept** (was: only the previous one), so a re-run keeps the compensation bonus of the round before.
+
+### Fixed
+
+- Moons without a known rarity are not distributed (they were before). The reason shows in the round.
+- Review follow-ups: the moon sync reports every error to the officer (not only "no Corptools data"); the application deadline is read as EVE time whatever the server zone; at most 50 templates per import; a moon listed twice in one paste is reported instead of silently overwritten; the PAP upload no longer calls ESI per corp; My Moons and the leftover window use the same round; applications lock the round row (no gap-lock error on the first two applications); a SIG decision on a claim that was replaced meanwhile no longer writes it back; the reasons "not granted" use the settings and SIG reservations of the distribution.
+- Excel template: the moon sheet is found even if the tabs were reordered, the header row is searched, and a re-import keeps the submitter and the rating of an application the corp already sent.
+- A plain number in the percent columns is a percentage (“1” = 1 %); only a decimal such as “0.30” is read as a scan fraction.
+- The status badge of a round shows *Distribution running* while an approved distribution runs.
+- The banner of a closed round says *waiting for your approval* until the distribution is approved, and the *Re-run distribution* button is hidden while a distribution runs.
+- A distribution of a TEST round no longer deletes the live round (TEST and live rounds are kept apart for retention, the previous round and the leftover window).
+- Re-running a distribution keeps the compensation bonus: the previous round is still there, because the last two finished rounds of each kind are kept.
+- Re-running a distribution keeps approved leftover moons with their corp; they are assigned again after the normal picks.
+- A moon that a sync finds again (same name, other spelling, or pasted from a sheet) is updated, not duplicated; its rarity (e.g. R64 from the sheet) is kept.
+- A moon can be in only one open or closed round at a time; the round form says which round holds it.
+- PAP import: a decimal comma (`12,5`), a thousands separator or a negative value is an error instead of being stored as 0 or as a wrong number; a file in Windows-1252 no longer causes an error page.
+- A SIG claim on a moon that another SIG already has is refused; a rejected claim releases the moon for other SIGs.
+- The SIG page lists rounds that are closed and waiting for the distribution (they disappeared before); distributed rounds are still not listed.
+- Saving the SIG claims form no longer removes an approved claim (also when its moon left the pool); only pending ones are withdrawn.
+- A join date that ESI does not return (no alliance history entry) keeps the stored one instead of clearing the probation.
+- A re-run that can't be queued goes back to the previous round status instead of waiting in *closed* forever.
+- Requesters of open leftover moons are told when a new round opens and their request is closed.
+- A moon that stays with its own corporation has no handover to confirm; the confirmation is refused.
+- Approving a leftover moon is refused while a SIG claims it; the round is locked during the approval, so two approvals can't take the same pick number.
+- A new distribution removes the handover confirmations of the previous one.
+- Saving a round keeps the moons it contains that the form does not offer (e.g. moons not distributable), instead of dropping them and their wishes.
+- The guide generator (`tools/generate_guide.py`) produces the guides of all 12 languages unchanged, including the PAP note in the fleets row.
+- PAP overwrite replaces all PAP of the round: a corp missing from the new file loses its old PAP (before: only the corps in the file were replaced).
+- Non-numeric IDs in the bonus, activity and SIG forms show a message instead of an error page.
+- The raw zKillboard error text in the round progress is shown to officers only.
+- Corps that the probation kept out of the previous round get no compensation bonus in the next round.
+- The confirmation dialogs of the round pages work with apostrophes in the translation (e.g. French).
+- README: the Corptools install line now uses a Git URL, the package is not on PyPI.
+
 ## [0.2.5] - 2026-12-31
 
 ### Fixed

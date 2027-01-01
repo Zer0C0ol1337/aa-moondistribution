@@ -24,6 +24,7 @@ from .providers import alliance_corporations
 logger = get_extension_logger(__name__)
 
 MAX_FILE_SIZE = 5 * 1024 * 1024  # 5 MB per uploaded file
+MAX_FILES_PER_IMPORT = 50  # more files in one request would tie up a worker for minutes
 META_SHEET = "meta"
 TICKER_CELL = "B3"
 HEADER_ROW = 6
@@ -132,6 +133,14 @@ def _same_round(value, round_pk) -> bool:
         return False
 
 
+def _header_row(ws) -> int:
+    """Number of the moon table's header row (the row with a cell 'ID'); HEADER_ROW if none is found."""
+    for number, row in enumerate(ws.iter_rows(min_row=1, max_row=30, values_only=True), start=1):
+        if any(str(cell or "").strip() == "ID" for cell in row):
+            return number
+    return HEADER_ROW
+
+
 def read_template(uploaded, round_obj) -> dict:
     """Read one returned template. Returns {"ticker", "moon_ids"} or {"error"} – nothing is saved here."""
     if uploaded.size > MAX_FILE_SIZE:
@@ -145,13 +154,15 @@ def read_template(uploaded, round_obj) -> dict:
     meta = {row[0]: row[1] for row in wb[META_SHEET].iter_rows(min_row=1, max_row=5, values_only=True) if row}
     if not _same_round(meta.get("round"), round_obj.pk):
         return {"error": _("template of another round – please use the template of this round")}
-    ws = wb.worksheets[0]
+    # the moon sheet is the first sheet that is not the meta sheet (the order of the tabs may have changed)
+    ws = next(sheet for sheet in wb.worksheets if sheet.title != META_SHEET)
     ticker = _ticker(ws[TICKER_CELL].value)
+    header_row = _header_row(ws)
     # the ID column is found by its header, so templates of older versions (ID in column H) still work
-    header = next(ws.iter_rows(min_row=HEADER_ROW, max_row=HEADER_ROW, values_only=True), ())
+    header = next(ws.iter_rows(min_row=header_row, max_row=header_row, values_only=True), ())
     id_index = next((i for i, h in enumerate(header) if str(h or "").strip() == "ID"), ID_COLUMN - 1)
     moon_ids = []
-    for row in ws.iter_rows(min_row=FIRST_MOON_ROW, values_only=True):
+    for row in ws.iter_rows(min_row=header_row + 1, values_only=True):
         if not row or len(row) <= id_index:
             continue
         mark = str(row[0] if row[0] is not None else "").strip().lower()
@@ -205,11 +216,10 @@ def import_templates(round_obj, files, user) -> list:
             results.append(res)
             continue
         with transaction.atomic():
-            application, _created = Application.objects.select_for_update().get_or_create(
-                round=round_obj, corporation=corp, defaults={"submitted_by": user},
+            # an application the corp already sent keeps its submitter and its rating; only the wishes are replaced
+            application, created = Application.objects.select_for_update().get_or_create(
+                round=round_obj, corporation=corp, defaults={"submitted_by": user, "entered_by_officer": True},
             )
-            application.submitted_by = user
-            application.entered_by_officer = True
             if not application.comment:
                 application.comment = f"Imported from the Excel template ({uploaded.name})"[:2000]
             application.save()

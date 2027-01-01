@@ -177,7 +177,7 @@ class DistributionIntegrationTest(IntegrationBase):
         self.assertContains(resp, "(1 / 10)")
 
     def test_zkill_down_still_distributes(self):
-        """zKillboard errors don't stop the round – PvP = 0 and a warning."""
+        """zKillboard errors stop the round: it waits in 'closed' with the error until an officer re-runs it (0.2.6)."""
         settings = DistributionSettings.get_solo()
         settings.weight_pvp = 30
         settings.save()
@@ -190,8 +190,9 @@ class DistributionIntegrationTest(IntegrationBase):
                 mock.patch.object(distribute_round, "delay", side_effect=distribute_round):
             process_rounds()
         r.refresh_from_db()
-        self.assertEqual(r.status, Round.Status.DONE)
+        self.assertEqual(r.status, Round.Status.CLOSED)
         self.assertIn("zKillboard", r.last_error)
+        self.assertFalse(r.allocations.exists(), "no moon may be handed out on a missing PvP count")
 
     def test_apply_view(self):
         """CEO ticks moons, all are stored as equal wishes."""
@@ -727,6 +728,28 @@ class ProbationTest(IntegrationBase):
         self.assertEqual(list(r.scores.values_list("corporation_id", flat=True)), [self.corp_b.pk])
         self.assertEqual(r.settings_snapshot["probation_excluded"], ["Alpha Corp"])
 
+    def test_corp_not_in_alliance_is_left_out(self):
+        """ESI says the corp is no longer in the alliance: it takes no part and its months are not counted."""
+        r = self._round(ended=True)
+        for corp, user in ((self.corp_a, self.ceo_a), (self.corp_b, self.ceo_b)):
+            app = Application.objects.create(round=r, corporation=corp, submitted_by=user)
+            ApplicationWish.objects.create(application=app, moon=self.moon1, priority=1)
+
+        def history_for(corp_id, alliance_id):
+            """Alpha left the alliance (None), Beta is a member since long ago."""
+            if corp_id == self.corp_a.corporation_id:
+                return None
+            return timezone.now() - timedelta(days=400)
+
+        with mock.patch("moondistribution.probation.fetch_join_date", side_effect=history_for), \
+                mock.patch.object(distribute_round, "delay", side_effect=distribute_round):
+            process_rounds()
+        r.refresh_from_db()
+        self.assertEqual(r.status, Round.Status.DONE, r.last_error)
+        self.assertEqual(r.allocations.get().corporation, self.corp_b)
+        self.assertEqual(r.settings_snapshot["not_in_alliance"], ["Alpha Corp"])
+        self.assertNotIn(self.corp_a.corporation_id, r.settings_snapshot.get("probation_excluded_ids", []))
+
     def test_esi_down_does_not_block(self):
         """No join date (ESI error) never blocks a corp."""
         self.esi_mock.side_effect = ConnectionError("ESI down")
@@ -1251,7 +1274,7 @@ class RetentionTest(IntegrationBase):
             ApplicationWish.objects.create(application=app, moon=moon, priority=1)
 
     def test_previous_round_kept_until_next_is_finished(self):
-        """Round 1 stays after it finished, is deleted only when round 2 finishes; round 2 stays."""
+        """Round 1 stays when round 2 finishes (base of round 2's bonus and of a re-run of round 2)."""
         first = self._round(ended=True)
         self._apply(first, self.corp_a, self.ceo_a, [self.moon1])
         first = self._distribute(first)
@@ -1262,8 +1285,20 @@ class RetentionTest(IntegrationBase):
         second = self._distribute(second)
         self.assertEqual(second.status, Round.Status.DONE, second.last_error)
 
-        self.assertFalse(Round.objects.filter(pk=first.pk).exists())
+        self.assertTrue(Round.objects.filter(pk=first.pk, status=Round.Status.DONE).exists())
         self.assertTrue(Round.objects.filter(pk=second.pk, status=Round.Status.DONE).exists())
+
+    def test_round_before_previous_is_deleted_when_next_finishes(self):
+        """When round 3 finishes, round 1 goes; rounds 2 and 3 stay."""
+        rounds = []
+        for _ in range(3):
+            r = self._round(ended=True)
+            self._apply(r, self.corp_a, self.ceo_a, [self.moon1])
+            rounds.append(self._distribute(r))
+        first, second, third = rounds
+        self.assertFalse(Round.objects.filter(pk=first.pk).exists())
+        self.assertTrue(Round.objects.filter(pk=second.pk).exists())
+        self.assertTrue(Round.objects.filter(pk=third.pk).exists())
 
     def test_previous_round_kept_when_next_distribution_fails(self):
         """A failing distribution does not delete the finished round it would have replaced."""

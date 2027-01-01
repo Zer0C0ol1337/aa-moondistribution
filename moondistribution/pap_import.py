@@ -5,9 +5,11 @@ Column used: pap (summed over all months of the file). Corps that left the allia
 not in the file get nothing. Live FAT and all other values stay unchanged.
 """
 import csv
+import math
 from datetime import date, datetime
 
 from allianceauth.eveonline.models import EveCorporationInfo
+from django.utils.translation import gettext as _
 
 from . import probation
 from .models import PapEntry
@@ -17,12 +19,18 @@ class PapImportError(Exception):
     """The file or the round can't take a PAP import; the message is shown to the officer."""
 
 
-def _num(value):
-    """Float from a CSV cell, None if empty or not a number."""
+def _pap_value(value, name):
+    """PAP from a CSV cell: empty is 0; a decimal comma, a thousands separator, text or a negative value is an error."""
+    text = (value or "").strip()
+    if not text:
+        return 0.0
     try:
-        return float(value)
-    except (TypeError, ValueError):
-        return None
+        number = float(text)
+    except ValueError:
+        raise PapImportError(_("invalid PAP '%(value)s' for %(corp)s – use a plain number with a dot, e.g. 12.5") % {"value": text, "corp": name}) from None
+    if not math.isfinite(number) or number < 0:
+        raise PapImportError(_("PAP for %(corp)s must not be negative, got '%(value)s'") % {"corp": name, "value": text})
+    return number
 
 
 def _month(value):
@@ -41,27 +49,30 @@ def import_pap(round_obj, text_stream, replace=False) -> dict:
     the round already has PAP and replace is False, or if the file has no pap, corp or month column.
     """
     if not replace and PapEntry.objects.filter(round=round_obj).exists():
-        raise PapImportError("this round already has imported PAP – tick 'overwrite' to replace them")
+        raise PapImportError(_("this round already has imported PAP – tick 'overwrite' to replace them"))
 
     reader = csv.DictReader(text_stream)
     if not reader.fieldnames or "pap" not in reader.fieldnames or "corp" not in reader.fieldnames:
-        raise PapImportError("the file needs the columns 'corp' and 'pap' (statistics CSV)")
+        raise PapImportError(_("the file needs the columns 'corp' and 'pap' (statistics CSV)"))
     if "month" not in reader.fieldnames:
-        raise PapImportError("the file needs the column 'month' (YYYY-MM) – PAP count only from the join date on")
+        raise PapImportError(_("the file needs the column 'month' (YYYY-MM) – PAP count only from the join date on"))
 
     per_corp, left = {}, set()
     for row in reader:
         name = (row.get("corp") or "").strip()
         if not name:
             continue
+        if None in row:
+            # more cells than columns: an unquoted decimal comma ("12,5") splits the number, so it must not be read as 12
+            raise PapImportError(_("row for %(corp)s has too many cells – use a dot for decimals or quote the number") % {"corp": name})
         if (row.get("left_alliance") or "").strip():
             left.add(name)
             continue
         month = _month(row.get("month"))
         if month is None:
-            raise PapImportError(f"invalid month '{row.get('month')}' for {name} – expected YYYY-MM")
+            raise PapImportError(_("invalid month '%(value)s' for %(corp)s – expected YYYY-MM") % {"value": row.get("month"), "corp": name})
         months = per_corp.setdefault(name, {})
-        months[month] = months.get(month, 0.0) + (_num(row.get("pap")) or 0.0)
+        months[month] = months.get(month, 0.0) + _pap_value(row.get("pap"), name)
 
     by_name = {c.corporation_name: c for c in EveCorporationInfo.objects.all()}
     by_ticker = {c.corporation_ticker: c for c in EveCorporationInfo.objects.all()}
@@ -75,10 +86,13 @@ def import_pap(round_obj, text_stream, replace=False) -> dict:
         else:
             matched[name] = corp
 
-    # fresh join dates of the matched corps (ESI, cached) – a corp's PAP count only from its join on
-    probation.update_join_dates(list(matched.values()))
+    # the stored join dates of the matched corps (refreshed from ESI when a round opens and at every distribution);
+    # no ESI call per corp here, so a large alliance cannot time out the upload
     joined = probation.join_dates([corp.corporation_id for corp in matched.values()])
     unknown_join, saved = [], 0
+    if replace:
+        # overwrite = the round's PAP are exactly what this file says; corps missing from the file lose theirs
+        PapEntry.objects.filter(round=round_obj).delete()
     for name, corp in matched.items():
         counted_from = probation.counting_start(joined[corp.corporation_id], date.min, monthly=True)
         if joined[corp.corporation_id] is None:

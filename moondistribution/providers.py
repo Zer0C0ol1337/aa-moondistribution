@@ -267,6 +267,10 @@ def fetch_zkill_kills(corporation_id: int, start: date, end: date) -> int:
     )
     response.raise_for_status()
     data = response.json() or {}
+    if not isinstance(data, dict) or data.get("error"):
+        # zKillboard answers 200 with an error text for unknown or invalid ids: that is a failure, the round waits
+        raise ValueError(f"zKillboard answer with error: {str(data)[:120]}")
+    # no 'months' and no error: the corp has no kills in the stats, which is a real zero
     months = data.get("months") or {}
 
     first = start.year * 100 + start.month
@@ -326,8 +330,11 @@ def sync_moons_from_corptools() -> dict:
         corporation__corporation__alliance__alliance_id=settings.alliance_id,
     ).select_related("closest_celestial", "system_name", "corporation__corporation")
 
+    from .rarity import moon_key  # same key for 'VI' and '6' and for pasted sheet names
+
     now = timezone.now()
     seen_names: set[str] = set()
+    known = {moon_key(m.name): m for m in Moon.objects.all()}
     for structure in structures:
         celestial = structure.closest_celestial
         moon_name = celestial.celestial_name if celestial and celestial.celestial_name else ""
@@ -341,17 +348,27 @@ def sync_moons_from_corptools() -> dict:
             stats["duplicate"] = stats.get("duplicate", 0) + 1  # one refinery per moon
             continue
         seen_names.add(moon_name)
-        _moon, created = Moon.objects.update_or_create(
-            structure_id=structure.structure_id,
-            defaults={
-                "name": moon_name,
-                "system_name": structure.system_name.name if structure.system_name else "",
-                "structure_name": structure.name,
-                "owner_corporation": structure.corporation.corporation,
-                "owner_name": structure.corporation.corporation.corporation_name,
-                "last_seen": now,
-            },
-        )
+        fields = {
+            "name": moon_name,
+            "system_name": structure.system_name.name if structure.system_name else "",
+            "structure_name": structure.name,
+            "owner_corporation": structure.corporation.corporation,
+            "owner_name": structure.corporation.corporation.corporation_name,
+            "last_seen": now,
+        }
+        # an existing moon (pasted from a sheet, or known by the same key) is updated, not duplicated;
+        # its rarity is not touched, so an R64 from the sheet stays excluded
+        moon = Moon.objects.filter(structure_id=structure.structure_id).first() or known.get(moon_key(moon_name))
+        if moon is None:
+            moon = Moon.objects.create(structure_id=structure.structure_id, **fields)
+            created = True
+        else:
+            for field, value in fields.items():
+                setattr(moon, field, value)
+            moon.structure_id = structure.structure_id
+            moon.save()
+            created = False
+        known[moon_key(moon_name)] = moon
         stats["created" if created else "updated"] += 1
 
     # Imports from earlier versions may hold non-moon names (stargates, planets): deactivate, do not delete,

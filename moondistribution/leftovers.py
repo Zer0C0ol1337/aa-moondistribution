@@ -5,7 +5,7 @@ from django.db.models import Max
 from django.utils import timezone
 from django.utils.translation import gettext as _
 
-from .models import Allocation, DistributionSettings, LeftoverClaim, Moon, Round
+from .models import Allocation, DistributionSettings, LeftoverClaim, Moon, Round, SigClaim
 from .sigs import reserved_moon_ids
 
 
@@ -18,9 +18,11 @@ def leftover_round():
 
     The window stays open from the distribution until the next round is opened (status open or closed).
     """
-    if Round.objects.filter(status__in=[Round.Status.OPEN, Round.Status.CLOSED]).exists():
+    # TEST rounds neither open nor close the window of the live rounds
+    live = Round.objects.exclude(name__istartswith="TEST")
+    if live.filter(status__in=[Round.Status.OPEN, Round.Status.CLOSED]).exists():
         return None
-    return Round.objects.filter(status=Round.Status.DONE).order_by("-distributed_at", "-pk").first()
+    return live.filter(status=Round.Status.DONE).order_by("-distributed_at", "-pk").first()
 
 
 def leftover_moons(round_obj) -> list:
@@ -47,6 +49,11 @@ def approve_leftover(claim, user, note: str = "") -> list:
     with transaction.atomic():
         # lock the moon row so two approvals at the same time can't assign it twice
         Moon.objects.select_for_update().get(pk=claim.moon_id)
+        # the pick order of the round is set under this lock: two approvals can't take the same pick number
+        Round.objects.select_for_update().get(pk=claim.round_id)
+        if SigClaim.objects.filter(round=claim.round, moon_id=claim.moon_id).exclude(
+                status=SigClaim.Status.REJECTED).exists():
+            raise LeftoverError(_("This moon is claimed by a SIG."))
         if LeftoverClaim.objects.filter(moon_id=claim.moon_id, status=LeftoverClaim.Status.APPROVED).exists():
             raise LeftoverError(_("This moon has already been assigned."))
         if Allocation.objects.filter(round=claim.round, moon_id=claim.moon_id).exists():

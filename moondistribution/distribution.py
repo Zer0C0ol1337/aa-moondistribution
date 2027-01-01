@@ -14,9 +14,10 @@ from allianceauth.services.hooks import get_extension_logger
 from allianceauth.notifications import notify
 
 from . import probation, providers, sigs
+from .models import MoonHandover
 from .models import (
     ActivityType, Allocation, Application, ApplicationWish, CorporationScore, DistributionSettings, FleetTypeFactor,
-    Moon, Round,
+    LeftoverClaim, Moon, Round, same_kind_rounds,
 )
 
 logger = get_extension_logger(__name__)
@@ -159,8 +160,16 @@ def allocate_moons(ranking: list, wishes: dict, max_per_corp: int,
 
 
 def prune_finished_rounds(keep: Round) -> int:
-    """Delete all finished rounds except `keep` (the one that was just distributed). Returns the count deleted."""
-    old = Round.objects.filter(status=Round.Status.DONE).exclude(pk=keep.pk)
+    """Delete the older finished rounds of the same kind (live or TEST) as `keep`. Returns the count deleted.
+
+    `keep` is the round that was just distributed. The newest earlier round of the same kind is kept as well:
+    it is the base of the compensation bonus, so re-running `keep` still finds it.
+    """
+    earlier = same_kind_rounds(
+        Round.objects.filter(status=Round.Status.DONE).exclude(pk=keep.pk), keep,
+    ).order_by("-created_at", "-pk")
+    newest_earlier = earlier.first()
+    old = earlier.exclude(pk=newest_earlier.pk) if newest_earlier else earlier
     count = old.count()
     old.delete()
     if count:
@@ -170,16 +179,18 @@ def prune_finished_rounds(keep: Round) -> int:
 
 def previous_round_results(round_obj: Round) -> dict | None:
     """Result of the last distributed round before this one: {corp_id: [rarities received]} per applicant."""
-    previous = (
-        Round.objects.filter(status=Round.Status.DONE, created_at__lt=round_obj.created_at)
-        .exclude(pk=round_obj.pk)
-        .order_by("-created_at")
-        .first()
-    )
+    previous = same_kind_rounds(
+        Round.objects.filter(status=Round.Status.DONE, created_at__lt=round_obj.created_at).exclude(pk=round_obj.pk),
+        round_obj,
+    ).order_by("-created_at").first()
     if previous is None:
         return None
+    # corps the probation kept out of the previous round did not apply for real: no bonus for them later
+    snapshot = previous.settings_snapshot or {}
+    excluded_ids = set(snapshot.get("probation_excluded_ids", [])) | set(snapshot.get("not_in_alliance_ids", []))
     result = {
         cid: [] for cid in previous.applications.values_list("corporation__corporation_id", flat=True)
+        if cid not in excluded_ids
     }
     for cid, rarity in previous.allocations.values_list("corporation__corporation_id", "moon__rarity"):
         result.setdefault(cid, []).append(rarity)
@@ -242,10 +253,15 @@ def run_distribution(round_obj: Round) -> None:
         round_obj.applications.select_related("corporation", "submitted_by").prefetch_related("wishes")
     )
     # 0) join dates of the applicants from ESI (needed for the probation and for counting only from the join on)
-    probation.update_join_dates([a.corporation for a in all_applications])
-    blocked = probation.blocked_corporation_ids([a.corporation for a in all_applications])
-    applications = [a for a in all_applications if a.corporation.corporation_id not in blocked]
+    join_stats = probation.update_join_dates([a.corporation for a in all_applications])
+    # corps that ESI says are no longer in the alliance take no part at all (their months would count wrongly)
+    left = set(join_stats.get("left", [])) | probation.not_in_alliance([a.corporation for a in all_applications])
+    blocked = probation.blocked_corporation_ids([a.corporation for a in all_applications]) - left
+    applications = [
+        a for a in all_applications if a.corporation.corporation_id not in blocked | left
+    ]
     excluded = [a for a in all_applications if a.corporation.corporation_id in blocked]
+    not_in_alliance = [a for a in all_applications if a.corporation.corporation_id in left]
     corp_ids = [a.corporation.corporation_id for a in applications]
     start, end = round_obj.evaluation_start, round_obj.evaluation_end
     _progress(round_obj, 1, "Starting")
@@ -268,6 +284,12 @@ def run_distribution(round_obj: Round) -> None:
     platforms = providers.collect_platforms(corp_ids) if settings.weight_platforms else {}
     pvp, pvp_errors = _collect_pvp_per_start(round_obj, corp_ids, monthly_start, end) if settings.weight_pvp else (
         {}, set())
+    if pvp_errors:
+        # a missing PvP count would decide the moon on a wrong basis: the round waits for an officer's re-run instead
+        raise RuntimeError(
+            f"zKillboard not reachable for {len(pvp_errors)} corp(s) – distribution stopped. "
+            "Use 'Re-run distribution' when zKillboard is back."
+        )
 
     raw = {
         cid: {
@@ -336,12 +358,20 @@ def run_distribution(round_obj: Round) -> None:
     _progress(round_obj, 88, "Allocating moons")
     # 3) rank + allocate
     ranking = rank_corporations(scores, corp_ids)  # applications are ordered by submitted_at
-    pool_qs = round_obj.moons.all()
+    # moons without a known rarity are not distributed: their value is unknown (a moon added from Corptools
+    # before the sheet had it could otherwise go out next to its R64 twin)
+    pool_qs = round_obj.moons.exclude(rarity=Moon.Rarity.UNKNOWN)
     if settings.exclude_r64:
         pool_qs = pool_qs.exclude(rarity=Moon.Rarity.R64)
     # moons reserved for a SIG (approved claim) are not distributed
     reserved = sigs.reserved_moon_ids(round_obj)
     pool_qs = pool_qs.exclude(pk__in=reserved)
+    # leftover moons approved after an earlier run stay with their corp (added again below)
+    kept_leftovers = list(
+        LeftoverClaim.objects.filter(round=round_obj, status=LeftoverClaim.Status.APPROVED)
+        .select_related("corporation").order_by("created_at", "pk")
+    )
+    pool_qs = pool_qs.exclude(pk__in=[claim.moon_id for claim in kept_leftovers])
     pool_moons = list(pool_qs)
     moon_rarity = {m.pk: m.rarity for m in pool_moons}
     moon_quality = {m.pk: m.rarity_sort for m in pool_moons}
@@ -359,6 +389,7 @@ def run_distribution(round_obj: Round) -> None:
     with transaction.atomic():
         round_obj.scores.all().delete()
         round_obj.allocations.all().delete()
+        MoonHandover.objects.filter(round=round_obj).delete()  # confirmations of the old allocations are void
         CorporationScore.objects.bulk_create([
             CorporationScore(
                 round=round_obj,
@@ -390,7 +421,7 @@ def run_distribution(round_obj: Round) -> None:
             )
             for rank, cid in enumerate(ranking, start=1)
         ])
-        Allocation.objects.bulk_create([
+        allocations = [
             Allocation(
                 round=round_obj,
                 moon_id=p["moon"],
@@ -399,7 +430,15 @@ def run_distribution(round_obj: Round) -> None:
                 pick_number=p["pick"],
             )
             for p in picks
-        ])
+        ]
+        # approved leftover moons keep their corp; they come after the picks of this run
+        last_pick = max((p["pick"] for p in picks), default=0)
+        for offset, claim in enumerate(kept_leftovers, start=1):
+            allocations.append(Allocation(
+                round=round_obj, moon_id=claim.moon_id, corporation=claim.corporation,
+                wish_priority=0, pick_number=last_pick + offset,
+            ))
+        Allocation.objects.bulk_create(allocations)
         round_obj.status = Round.Status.DONE
         round_obj.progress_percent = 100
         round_obj.progress_label = "Distributed"
@@ -421,7 +460,11 @@ def run_distribution(round_obj: Round) -> None:
             "bonus_no_r32": settings.bonus_no_r32,
             "probation_months": settings.probation_months,
             "probation_excluded": sorted(a.corporation.corporation_name for a in excluded),
+            "probation_excluded_ids": sorted(a.corporation.corporation_id for a in excluded),
+            "not_in_alliance": sorted(a.corporation.corporation_name for a in not_in_alliance),
+            "not_in_alliance_ids": sorted(a.corporation.corporation_id for a in not_in_alliance),
             "sig_reserved": len(reserved),
+            "sig_reserved_ids": sorted(reserved),
         }
         round_obj.save()
         # Keep the last finished round until the next distribution is finished (it is the base of the
@@ -430,6 +473,7 @@ def run_distribution(round_obj: Round) -> None:
 
     _notify_applicants(round_obj, applications, picks)
     _notify_excluded(round_obj, excluded, settings.probation_months)
+    _notify_not_in_alliance(round_obj, not_in_alliance)
     logger.info("Round %s distributed: %s applicants, %s moons assigned", round_obj.pk, len(applications), len(picks))
 
 
@@ -470,6 +514,18 @@ def _notify_excluded(round_obj: Round, excluded: list, months: int) -> None:
             logger.exception("Could not notify user %s", app.submitted_by_id)
 
 
+def _notify_not_in_alliance(round_obj: Round, left: list) -> None:
+    """Tell applicants whose corp is no longer in the alliance and therefore was not considered."""
+    for app in left:
+        if not app.submitted_by:
+            continue
+        msg = f"{app.corporation.corporation_name} was not considered: the corp is no longer in the alliance."
+        try:
+            notify(app.submitted_by, f"Moon Distribution: {round_obj.name}", msg, "warning")
+        except Exception:  # notifications must never break the distribution
+            logger.exception("Could not notify user %s", app.submitted_by_id)
+
+
 def application_summary(round_obj: Round) -> list:
     """Applications of a round with their wishes – used by the officer view."""
     return list(
@@ -482,10 +538,13 @@ def application_summary(round_obj: Round) -> list:
 def unassigned_wishes(round_obj) -> list:
     """Wishes that were not granted, each with the reason – nothing is dropped without being shown."""
     settings = DistributionSettings.get_solo()
+    snapshot = round_obj.settings_snapshot or {}
     pool = {m.pk: m for m in round_obj.moons.all()}
+    # the reasons describe the distribution as it ran: the settings and reservations stored with it
+    exclude_r64 = snapshot.get("exclude_r64", settings.exclude_r64)
+    reserved = set(snapshot["sig_reserved_ids"]) if "sig_reserved_ids" in snapshot else sigs.reserved_moon_ids(round_obj)
     # moons that exist in the round but are left out by a setting or a SIG reservation
-    r64_excluded = {pk for pk, m in pool.items() if settings.exclude_r64 and m.rarity == Moon.Rarity.R64}
-    reserved = sigs.reserved_moon_ids(round_obj)
+    r64_excluded = {pk for pk, m in pool.items() if exclude_r64 and m.rarity == Moon.Rarity.R64}
     granted = set(round_obj.allocations.values_list("moon_id", flat=True))
 
     rows = []
@@ -498,6 +557,8 @@ def unassigned_wishes(round_obj) -> list:
         # the first matching reason is shown
         if wish.moon_id not in pool:
             reason = gettext("not in this round's moon list")
+        elif not pool[wish.moon_id].rarity:
+            reason = gettext("rarity of the moon unknown")
         elif wish.moon_id in r64_excluded:
             reason = gettext("R64 excluded by setting")
         elif wish.moon_id in reserved:

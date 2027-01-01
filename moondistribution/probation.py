@@ -105,17 +105,43 @@ def update_join_dates(corporations) -> dict:
                 if stored is not None:
                     stored.checked_at = timezone.now()
                     stored.save(update_fields=["checked_at"])
-                    stats["unchanged"] = stats.get("unchanged", 0) + 1
+                    if stored.joined_at is None and not stored.exempt:
+                        # the last ESI answer was "not in the alliance" – still true
+                        stats.setdefault("left", []).append(corp.corporation_id)
+                    else:
+                        stats["unchanged"] = stats.get("unchanged", 0) + 1
                     continue
             # ESI down / timeout – never block anybody because of that
             logger.warning("Alliance history of one corp not available from ESI", exc_info=True)
             stats["failed"] += 1
+            continue
+        if joined is None:
+            # ESI answers: the corp is NOT in our alliance (any more). The record keeps that answer, so the corp stays
+            # out of the distribution even when ESI fails later (see not_in_alliance).
+            logger.warning("Corp %s is not in the alliance according to ESI – left out of the distribution",
+                           corp.corporation_id)
+            CorporationProbation.objects.update_or_create(
+                corporation=corp, defaults={"joined_at": None, "checked_at": timezone.now()},
+            )
+            stats.setdefault("left", []).append(corp.corporation_id)
             continue
         CorporationProbation.objects.update_or_create(
             corporation=corp, defaults={"joined_at": joined, "checked_at": timezone.now()},
         )
         stats["updated"] += 1
     return stats
+
+
+def not_in_alliance(corporations) -> set:
+    """IDs of the given corps that ESI showed as no longer in the alliance.
+
+    Such a record has no join date (it is cleared when ESI says so). Officer exceptions are not counted here.
+    """
+    return set(
+        CorporationProbation.objects.filter(
+            corporation__in=list(corporations), joined_at__isnull=True, exempt=False,
+        ).values_list("corporation__corporation_id", flat=True)
+    )
 
 
 def add_months(value: datetime, months: int) -> datetime:

@@ -109,6 +109,21 @@ class RoundForm(forms.ModelForm):
             if name != "moons":
                 field.widget.attrs.setdefault("class", "form-control")
 
+    def clean_moons(self):
+        """A moon can be in one open or closed round at a time: a second round would hand it out twice."""
+        moons = list(self.cleaned_data.get("moons") or [])
+        busy = Round.objects.filter(
+            status__in=[Round.Status.OPEN, Round.Status.CLOSED], moons__in=moons,
+        ).exclude(pk=self.instance.pk).distinct()
+        for other in busy:
+            taken = [m.name for m in moons if other.moons.filter(pk=m.pk).exists()]
+            if taken:
+                raise forms.ValidationError(
+                    _("%(moons)s is already in the open or closed round '%(round)s'.")
+                    % {"moons": ", ".join(taken), "round": other.name}
+                )
+        return self.cleaned_data.get("moons")
+
     def clean(self):
         """Derive the activity window from the month count, counted back from the end of applications."""
         data = super().clean()

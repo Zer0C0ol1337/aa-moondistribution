@@ -18,6 +18,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "rarity of the moon unknown"
+msgstr "Seltenheit des Mondes unbekannt"
+
 msgid "not in this round's moon list"
 msgstr "nicht in der Mondliste dieser Runde"
 
@@ -900,6 +903,9 @@ msgstr ""
 "Die Verteilung ist fehlgeschlagen. Ein Officer kann sie mit „Verteilung neu "
 "starten“ erneut anstoßen."
 
+msgid "Distribution running"
+msgstr "Verteilung läuft"
+
 msgid "Applications are closed – the distribution is running."
 msgstr "Bewerbung geschlossen – die Verteilung läuft."
 
@@ -987,6 +993,9 @@ msgid "Each criterion is scaled 0–100 against the best applicant."
 msgstr "Jedes Kriterium wird gegen den besten Bewerber auf 0–100 skaliert."
 
 #, python-format
+msgid "Not considered – no longer in the alliance:"
+msgstr "Nicht berücksichtigt – nicht mehr in der Allianz:"
+
 msgid "Not considered – still in the %(months)s-month probation:"
 msgstr "Nicht berücksichtigt – noch in der %(months)s-monatigen Probezeit:"
 
@@ -1778,3 +1787,25 @@ msgstr "Diese Übergabe wurde schon bestätigt."
 #~ msgstr ""
 #~ "Die Runde ist geschlossen; starte die Verteilung später mit „Verteilung neu "
 #~ "starten“."
+
+#: pap_import.py
+msgid "invalid PAP '%(value)s' for %(corp)s – use a plain number with a dot, e.g. 12.5"
+msgstr "ungültiger PAP-Wert '%(value)s' für %(corp)s – bitte eine Zahl mit Punkt verwenden, z. B. 12.5"
+
+msgid "PAP for %(corp)s must not be negative, got '%(value)s'"
+msgstr "PAP für %(corp)s darf nicht negativ sein, gefunden: '%(value)s'"
+
+msgid "this round already has imported PAP – tick 'overwrite' to replace them"
+msgstr "Diese Runde hat schon importierte PAP – Haken bei „überschreiben“ setzen, um sie zu ersetzen"
+
+msgid "the file needs the columns 'corp' and 'pap' (statistics CSV)"
+msgstr "Die Datei braucht die Spalten „corp“ und „pap“ (Statistik-CSV)"
+
+msgid "the file needs the column 'month' (YYYY-MM) – PAP count only from the join date on"
+msgstr "Die Datei braucht die Spalte „month“ (JJJJ-MM) – PAP werden erst ab dem Beitrittsmonat gezählt"
+
+msgid "row for %(corp)s has too many cells – use a dot for decimals or quote the number"
+msgstr "Zeile für %(corp)s hat zu viele Zellen – Dezimalzahlen mit Punkt schreiben oder die Zahl in Anführungszeichen setzen"
+
+msgid "invalid month '%(value)s' for %(corp)s – expected YYYY-MM"
+msgstr "ungültiger Monat '%(value)s' für %(corp)s – erwartet JJJJ-MM"

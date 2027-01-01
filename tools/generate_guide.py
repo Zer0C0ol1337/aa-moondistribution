@@ -69,7 +69,7 @@ T["en"] = dict(
          <thead><tr><th>Criterion</th><th>Source</th><th class="text-end">Weight</th></tr></thead>
          <tbody>
          {{% if s.weight_pvp %}}<tr><td>PvP</td><td>Ships destroyed by your corp (zKillboard)</td><td class="text-end">{V['wp']}</td></tr>{{% endif %}}
-         {{% if s.weight_fleet %}}<tr><td>Fleets</td><td>Fleet participations (FAT links)</td><td class="text-end">{V['wf']}</td></tr>{{% endif %}}
+         {{% if s.weight_fleet %}}<tr><td>Fleets</td><td>Fleet participations (FAT links) and PAP of the allied alliances, 1:1 with FAT</td><td class="text-end">{V['wf']}</td></tr>{{% endif %}}
          {{% if s.weight_members %}}<tr><td>Active members</td><td>Players whose main is in your corp and who logged in within the last {V['act']} days</td><td class="text-end">{V['wm']}</td></tr>{{% endif %}}
          {{% if s.weight_activity %}}<tr><td>Activity rate</td><td>Share of all characters in your corp (EVE member count) that logged in within the last {V['act']} days – characters that are not registered in the Auth count as inactive</td><td class="text-end">{V['wa']}</td></tr>{{% endif %}}
          </tbody></table>
@@ -137,7 +137,7 @@ T["de"] = dict(
          <thead><tr><th>Kriterium</th><th>Quelle</th><th class="text-end">Gewicht</th></tr></thead>
          <tbody>
          {{% if s.weight_pvp %}}<tr><td>PvP</td><td>Von eurer Corp zerstörte Schiffe (zKillboard)</td><td class="text-end">{V['wp']}</td></tr>{{% endif %}}
-         {{% if s.weight_fleet %}}<tr><td>Fleets</td><td>Fleet-Teilnahmen (FAT-Links)</td><td class="text-end">{V['wf']}</td></tr>{{% endif %}}
+         {{% if s.weight_fleet %}}<tr><td>Fleets</td><td>Fleet-Teilnahmen (FAT-Links) und PAP der verbündeten Allianzen, 1:1 wie FAT</td><td class="text-end">{V['wf']}</td></tr>{{% endif %}}
          {{% if s.weight_members %}}<tr><td>Aktive Mitglieder</td><td>Spieler, deren Main in eurer Corp ist und die sich in den letzten {V['act']} Tagen eingeloggt haben</td><td class="text-end">{V['wm']}</td></tr>{{% endif %}}
          {{% if s.weight_activity %}}<tr><td>Aktivquote</td><td>Anteil aller Charaktere in eurer Corp (Mitgliederzahl laut EVE), die sich in den letzten {V['act']} Tagen eingeloggt haben – Charaktere, die nicht in der Auth registriert sind, zählen als inaktiv</td><td class="text-end">{V['wa']}</td></tr>{{% endif %}}
          </tbody></table>
@@ -228,7 +228,7 @@ build("es", "Cómo funciona el reparto de lunas", "Esta página muestra siempre 
           chips="Las etiquetas junto a una luna muestran sus minerales y su porcentaje; <em>Mejor %</em> es el porcentaje del mineral más valioso de la clase de la luna.",
           rate="Se mide la actividad en el periodo indicado en la ronda (normalmente los últimos ~6 meses). Cada criterio se escala de 0 a 100 respecto a la mejor corp solicitante; la media ponderada es vuestra puntuación.",
           c_crit="Criterio", c_src="Fuente", c_w="Peso",
-          src_pvp="Naves destruidas por vuestra corp (zKillboard)", n_fleet="Flotas", src_fleet="Participación en flotas (enlaces FAT)",
+          src_pvp="Naves destruidas por vuestra corp (zKillboard)", n_fleet="Flotas", src_fleet="Participación en flotas (enlaces FAT) y PAP de las alianzas aliadas, 1:1 con FAT",
           n_mem="Miembros activos", src_mem=f"Jugadores cuyo personaje principal está en vuestra corp y que han entrado en los últimos {V['act']} días",
           n_rate="Tasa de actividad", src_rate=f"Porcentaje de todos los personajes de vuestra corp (número de miembros según EVE) que han entrado en los últimos {V['act']} días – los personajes no registrados en el Auth cuentan como inactivos",
           per_member="PvP y flotas se cuentan <strong>por miembro activo</strong>, para que las corps pequeñas pero muy activas puedan competir con las grandes.",
@@ -269,7 +269,7 @@ build("it", "Come funziona la distribuzione delle lune", "Questa pagina mostra s
           chips="Le etichette accanto a una luna mostrano i suoi minerali e la loro quota; <em>Miglior %</em> è la quota del minerale più prezioso della classe della luna.",
           rate="Viene misurata l'attività nel periodo indicato nel round (di solito gli ultimi ~6 mesi). Ogni criterio viene scalato da 0 a 100 rispetto alla migliore corp candidata; la media ponderata è il vostro punteggio.",
           c_crit="Criterio", c_src="Fonte", c_w="Peso",
-          src_pvp="Navi distrutte dalla vostra corp (zKillboard)", n_fleet="Flotte", src_fleet="Partecipazioni alle flotte (link FAT)",
+          src_pvp="Navi distrutte dalla vostra corp (zKillboard)", n_fleet="Flotte", src_fleet="Partecipazioni alle flotte (link FAT) e PAP delle alleanze alleate, 1:1 con FAT",
           n_mem="Membri attivi", src_mem=f"Giocatori il cui personaggio principale è nella vostra corp e che hanno effettuato l'accesso negli ultimi {V['act']} giorni",
           n_rate="Tasso di attività", src_rate=f"Percentuale di tutti i personaggi della vostra corp (numero di membri secondo EVE) che hanno effettuato l'accesso negli ultimi {V['act']} giorni – i personaggi non registrati nell'Auth contano come inattivi",
           per_member="PvP e flotte vengono contati <strong>per membro attivo</strong>, così le corp piccole ma molto attive possono competere con quelle grandi.",
@@ -310,7 +310,7 @@ build("fr", "Comment fonctionne la distribution des lunes", "Cette page affiche 
           chips="Les étiquettes à côté d'une lune indiquent ses minerais et leur part ; <em>Meilleur %</em> est la part du minerai le plus précieux de la classe de la lune.",
           rate="L'activité est mesurée sur la période indiquée pour le tour (généralement les ~6 derniers mois). Chaque critère est ramené sur une échelle de 0 à 100 par rapport à la meilleure corp candidate ; la moyenne pondérée donne votre score.",
           c_crit="Critère", c_src="Source", c_w="Poids",
-          src_pvp="Vaisseaux détruits par votre corp (zKillboard)", n_fleet="Flottes", src_fleet="Participations aux flottes (liens FAT)",
+          src_pvp="Vaisseaux détruits par votre corp (zKillboard)", n_fleet="Flottes", src_fleet="Participations aux flottes (liens FAT) et PAP des alliances alliées, 1:1 avec FAT",
           n_mem="Membres actifs", src_mem=f"Joueurs dont le personnage principal est dans votre corp et qui se sont connectés au cours des {V['act']} derniers jours",
           n_rate="Taux d'activité", src_rate=f"Part de tous les personnages de votre corp (nombre de membres selon EVE) qui se sont connectés au cours des {V['act']} derniers jours – les personnages non enregistrés dans l'Auth comptent comme inactifs",
           per_member="Le PvP et les flottes sont comptés <strong>par membre actif</strong>, pour que les petites corps très actives puissent rivaliser avec les grandes.",
@@ -351,7 +351,7 @@ build("nl", "Zo werkt de maanverdeling", "Deze pagina toont altijd de actuele in
           chips="De labels naast een maan tonen de ertsen en hun aandeel; <em>Beste %</em> is het aandeel van het waardevolste erts van de maanklasse.",
           rate="Gemeten wordt de activiteit in de periode die bij de ronde staat (meestal de laatste ~6 maanden). Elk criterium wordt geschaald van 0 tot 100 ten opzichte van de beste corp die zich aanmeldt; het gewogen gemiddelde is jullie score.",
           c_crit="Criterium", c_src="Bron", c_w="Gewicht",
-          src_pvp="Schepen vernietigd door jullie corp (zKillboard)", n_fleet="Fleets", src_fleet="Deelnames aan fleets (FAT-links)",
+          src_pvp="Schepen vernietigd door jullie corp (zKillboard)", n_fleet="Fleets", src_fleet="Deelnames aan fleets (FAT-links) en PAP van de bondgenoten, 1:1 met FAT",
           n_mem="Actieve leden", src_mem=f"Spelers van wie de main in jullie corp zit en die in de laatste {V['act']} dagen zijn ingelogd",
           n_rate="Activiteitsgraad", src_rate=f"Aandeel van alle characters in jullie corp (ledenaantal volgens EVE) dat in de laatste {V['act']} dagen is ingelogd – characters die niet in de Auth geregistreerd zijn, tellen als inactief",
           per_member="PvP en fleets tellen <strong>per actief lid</strong>, zodat kleine maar zeer actieve corps kunnen meekomen met grote.",
@@ -392,7 +392,7 @@ build("pl", "Jak działa podział księżyców", "Ta strona zawsze pokazuje aktu
           chips="Etykiety obok księżyca pokazują jego rudy i ich udział; <em>Najlepszy %</em> to udział najcenniejszej rudy danej klasy księżyca.",
           rate="Mierzona jest aktywność w okresie podanym przy rundzie (zwykle ostatnie ~6 miesięcy). Każde kryterium jest skalowane od 0 do 100 względem najlepszej zgłaszającej się corp; średnia ważona to wasz wynik.",
           c_crit="Kryterium", c_src="Źródło", c_w="Waga",
-          src_pvp="Statki zniszczone przez waszą corp (zKillboard)", n_fleet="Floty", src_fleet="Udział we flotach (linki FAT)",
+          src_pvp="Statki zniszczone przez waszą corp (zKillboard)", n_fleet="Floty", src_fleet="Udział we flotach (linki FAT) i PAP sojuszniczych alians, 1:1 z FAT",
           n_mem="Aktywni członkowie", src_mem=f"Gracze, których główna postać jest w waszej corp i którzy logowali się w ciągu ostatnich {V['act']} dni",
           n_rate="Wskaźnik aktywności", src_rate=f"Odsetek wszystkich postaci w waszej corp (liczba członków według EVE), które logowały się w ciągu ostatnich {V['act']} dni – postacie niezarejestrowane w Auth liczą się jako nieaktywne",
           per_member="PvP i floty liczone są <strong>na aktywnego członka</strong>, aby małe, ale bardzo aktywne korporacje mogły dorównać dużym.",
@@ -433,7 +433,7 @@ build("ru", "Как работает распределение лун", "На �
           chips="Метки рядом с луной показывают её руды и их долю; <em>Лучший %</em> – доля самой ценной руды класса луны.",
           rate="Измеряется активность за период, указанный в раунде (обычно последние ~6 месяцев). Каждый критерий масштабируется от 0 до 100 относительно лучшей корпорации-заявителя; взвешенное среднее – это ваш результат.",
           c_crit="Критерий", c_src="Источник", c_w="Вес",
-          src_pvp="Корабли, уничтоженные вашей корпорацией (zKillboard)", n_fleet="Флоты", src_fleet="Участие во флотах (ссылки FAT)",
+          src_pvp="Корабли, уничтоженные вашей корпорацией (zKillboard)", n_fleet="Флоты", src_fleet="Участие во флотах (ссылки FAT) и PAP союзных альянсов, 1:1 с FAT",
           n_mem="Активные участники", src_mem=f"Игроки, чей основной персонаж состоит в вашей корпорации и кто заходил в игру за последние {V['act']} дн.",
           n_rate="Доля активных", src_rate=f"Доля всех персонажей вашей корпорации (число участников по данным EVE), заходивших в игру за последние {V['act']} дн. – персонажи, не зарегистрированные в Auth, считаются неактивными",
           per_member="PvP и флоты считаются <strong>на одного активного участника</strong>, чтобы небольшие, но очень активные корпорации могли конкурировать с крупными.",
@@ -474,7 +474,7 @@ build("uk", "Як працює розподіл місяців", "Ця стор�
           chips="Мітки біля місяця показують його руди та їхню частку; <em>Найкращий %</em> – частка найціннішої руди класу місяця.",
           rate="Вимірюється активність за період, указаний у раунді (зазвичай останні ~6 місяців). Кожен критерій масштабується від 0 до 100 відносно найкращої корпорації-заявника; зважене середнє – це ваш результат.",
           c_crit="Критерій", c_src="Джерело", c_w="Вага",
-          src_pvp="Кораблі, знищені вашою корпорацією (zKillboard)", n_fleet="Флоти", src_fleet="Участь у флотах (посилання FAT)",
+          src_pvp="Кораблі, знищені вашою корпорацією (zKillboard)", n_fleet="Флоти", src_fleet="Участь у флотах (посилання FAT) і PAP союзних альянсів, 1:1 з FAT",
           n_mem="Активні учасники", src_mem=f"Гравці, чий основний персонаж у вашій корпорації і хто заходив у гру за останні {V['act']} дн.",
           n_rate="Частка активних", src_rate=f"Частка всіх персонажів вашої корпорації (кількість учасників за даними EVE), які заходили в гру за останні {V['act']} дн. – персонажі, не зареєстровані в Auth, вважаються неактивними",
           per_member="PvP і флоти рахуються <strong>на одного активного учасника</strong>, щоб невеликі, але дуже активні корпорації могли конкурувати з великими.",
@@ -515,7 +515,7 @@ build("ja", "ムーン分配の仕組み", "このページには常にマイニ
           chips="ムーンの横のラベルは鉱石とその割合を示します。<em>最高 %</em> はそのムーンのクラスで最も価値の高い鉱石の割合です。",
           rate="ラウンドに表示された期間（通常は直近約6か月）の活動を計測します。各基準は申請コーポの中で最も高いコーポを100として0〜100に換算され、その加重平均がスコアになります。",
           c_crit="基準", c_src="データ元", c_w="重み",
-          src_pvp="コーポが撃破した艦船（zKillboard）", n_fleet="フリート", src_fleet="フリート参加（FATリンク）",
+          src_pvp="コーポが撃破した艦船（zKillboard）", n_fleet="フリート", src_fleet="フリート参加（FATリンク）と同盟国のPAP（FATと1:1）",
           n_mem="アクティブメンバー", src_mem=f"メインキャラクターがコーポに所属し、直近{V['act']}日以内にログインしたプレイヤー",
           n_rate="アクティブ率", src_rate=f"コーポの全キャラクター（EVE上のメンバー数）のうち、直近{V['act']}日以内にログインした割合 – Authに登録されていないキャラクターは非アクティブとして扱われます",
           per_member="PvP とフリートは<strong>アクティブメンバー1人あたり</strong>で計算されるため、小規模でも活発なコーポが大規模コーポと競えます。",
@@ -556,7 +556,7 @@ build("ko", "위성 분배 방식 안내", "이 페이지에는 항상 마이닝
           chips="위성 옆의 라벨은 광석과 그 비율을 보여 줍니다. <em>최고 %</em>는 해당 위성 등급에서 가장 가치 있는 광석의 비율입니다.",
           rate="라운드에 표시된 기간(보통 최근 약 6개월)의 활동을 측정합니다. 각 기준은 신청한 코퍼레이션 중 최고를 100으로 하여 0~100으로 환산되며, 가중 평균이 점수가 됩니다.",
           c_crit="기준", c_src="데이터 출처", c_w="가중치",
-          src_pvp="코퍼레이션이 파괴한 함선(zKillboard)", n_fleet="함대", src_fleet="함대 참여(FAT 링크)",
+          src_pvp="코퍼레이션이 파괴한 함선(zKillboard)", n_fleet="함대", src_fleet="함대 참여(FAT 링크)와 동맹 연합의 PAP, FAT와 1:1",
           n_mem="활동 멤버", src_mem=f"메인 캐릭터가 코퍼레이션에 있고 최근 {V['act']}일 이내에 접속한 플레이어",
           n_rate="활동 비율", src_rate=f"코퍼레이션의 전체 캐릭터(EVE 기준 멤버 수) 중 최근 {V['act']}일 이내에 접속한 비율 – Auth에 등록되지 않은 캐릭터는 비활동으로 계산됩니다",
           per_member="PvP와 함대는 <strong>활동 멤버 1인당</strong>으로 계산되어, 작지만 매우 활발한 코퍼레이션도 큰 코퍼레이션과 경쟁할 수 있습니다.",
@@ -597,7 +597,7 @@ build("zh_hans", "卫星分配说明", "本页面始终显示 Mining Officer 的
           chips="卫星旁的标签显示其矿石及占比；<em>最高 %</em> 是该卫星等级中最有价值矿石的占比。",
           rate="统计本轮所示时间段内的活跃度（通常为最近约 6 个月）。每项指标以申请军团中的最高者为 100，换算为 0–100 分，加权平均即为你的得分。",
           c_crit="指标", c_src="数据来源", c_w="权重",
-          src_pvp="你军团击毁的舰船（zKillboard）", n_fleet="舰队", src_fleet="舰队参与（FAT 链接）",
+          src_pvp="你军团击毁的舰船（zKillboard）", n_fleet="舰队", src_fleet="舰队参与（FAT 链接）以及盟友联盟的 PAP，与 FAT 按 1:1 计算",
           n_mem="活跃成员", src_mem=f"主角色在你军团中、且在最近 {V['act']} 天内登录过的玩家",
           n_rate="活跃率", src_rate=f"你军团所有角色（EVE 成员数）中最近 {V['act']} 天内登录过的比例 – 未在 Auth 中注册的角色视为不活跃",
           per_member="PvP 和舰队按<strong>每名活跃成员</strong>计算，让规模小但非常活跃的军团也能与大军团竞争。",
