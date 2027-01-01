@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.2.3] - 2026-12-16
+
+### Added
+
+- **PAP** (fleet points of the allied alliances) count in the fleet criterion, 1:1 with FAT. Officers upload the statistics CSV (`pap` column) on the round page (**PAP (statistics CSV)**), for live and test rounds. Import once per round; the box *overwrite PAP imported before* replaces them. Live FAT and all other values are not changed. The same import is available as `import_pap_csv --round "<exact round name>"`.
+- Migration `0018` (table `PapEntry`).
+- Round page, score table: **PAP** is a separate column right next to **Fleets** (FAT only). Migration `0019` adds `pap_participations` to the scores; scores of already distributed rounds show the PAP after the next distribution.
+- Guide: the fleet criterion explains that PAP count 1:1 with FAT, in all 12 languages. The settings show the hint *FAT and PAP together.* (German translation included).
+- README: the command `import_pap_csv` for a live round is documented.
+
+### Changed
+
+- The test import `import_stats_csv` keeps FAT as fleet value and stores the PAP of the file as well (same `PapEntry`), so test rounds match live rounds.
+
+### Fixed
+
+- If the task queue (Celery broker) is unreachable when a round closes, the round is opened again and the next run of the automatic task queues the distribution (before, the round stayed closed and was never distributed).
+
 ## [0.2.2] - 2026-12-15
 
 ### Fixed

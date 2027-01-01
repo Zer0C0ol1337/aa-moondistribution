@@ -1755,3 +1755,7 @@ msgstr "aktiv"
 #: views.py:853
 msgid "inactive"
 msgstr "inaktiv"
+
+#: templates/moondistribution/settings.html:44
+msgid "FAT and PAP together."
+msgstr "FAT und PAP zusammen."

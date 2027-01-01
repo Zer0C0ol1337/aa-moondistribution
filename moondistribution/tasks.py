@@ -107,4 +107,9 @@ def process_rounds():
         # Atomic status switch: only the call that actually closes the round queues the distribution
         if Round.objects.filter(pk=round_obj.pk, status=Round.Status.OPEN).update(status=Round.Status.CLOSED):
             reset_open_rounds_count()
-            distribute_round.delay(round_obj.pk)
+            try:
+                distribute_round.delay(round_obj.pk)
+            except Exception:  # broker unreachable: the round is opened again and the next run retries it
+                logger.exception("Could not queue distribution of round %s, round is reopened", round_obj.pk)
+                Round.objects.filter(pk=round_obj.pk, status=Round.Status.CLOSED).update(status=Round.Status.OPEN)
+                reset_open_rounds_count()

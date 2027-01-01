@@ -1,5 +1,6 @@
 """Views of Moon Distribution."""
 
+import io
 from datetime import timedelta
 
 from django.apps import apps
@@ -22,6 +23,7 @@ from . import __version__
 from .decorators import check_access, officer_required
 from .distribution import application_summary
 from .excel_template import export_round, import_templates
+from .pap_import import PapImportError, import_pap
 from .forms import (
     ActivityEntryForm, ActivityTypeForm, FleetTypeFactorForm, MoonForm, RoundBonusForm, RoundForm, SettingsForm,
     parse_selection,
@@ -820,6 +822,33 @@ def round_export(request, round_id: int):
     )
     response["Content-Disposition"] = f'attachment; filename="moon-distribution-{slugify(round_obj.name) or round_obj.pk}.xlsx"'
     return response
+
+
+@officer_required
+@require_POST
+def round_pap_import(request, round_id: int):
+    """Officer upload of a statistics CSV: adds the PAP of each corp to the fleet value of the round."""
+    round_obj = get_object_or_404(Round, pk=round_id)
+    if round_obj.status == Round.Status.DONE:
+        messages.error(request, _("The round is already distributed – PAP can't be imported anymore."))
+        return redirect("moondistribution:round_detail", round_id=round_obj.pk)
+    upload = request.FILES.get("pap_file")
+    if not upload:
+        messages.error(request, _("Please choose a statistics CSV file."))
+        return redirect("moondistribution:round_detail", round_id=round_obj.pk)
+    if upload.size > 5 * 1024 * 1024:
+        messages.error(request, _("The file is larger than 5 MB."))
+        return redirect("moondistribution:round_detail", round_id=round_obj.pk)
+    try:
+        text = io.TextIOWrapper(upload.file, encoding="utf-8-sig", newline="")
+        res = import_pap(round_obj, text, replace=bool(request.POST.get("replace")))
+    except PapImportError as exc:
+        messages.error(request, _("PAP not imported: %(reason)s") % {"reason": str(exc)})
+        return redirect("moondistribution:round_detail", round_id=round_obj.pk)
+    messages.success(request, _("PAP of %(n)s corp(s) imported.") % {"n": res["saved"]})
+    if res["unmatched"]:
+        messages.warning(request, _("Not matched to a corp (check the names): %(names)s") % {"names": ", ".join(res["unmatched"])})
+    return redirect("moondistribution:round_detail", round_id=round_obj.pk)
 
 
 @officer_required

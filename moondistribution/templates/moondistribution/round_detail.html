@@ -82,6 +82,24 @@
         <div class="card mb-3"><div class="card-body py-2">{% include "moondistribution/_officer_apply.html" with round_obj=round %}</div></div>
     {% endif %}
 
+    {% if is_officer and round.status != "done" %}
+        {# PAP of the allied alliances from the statistics CSV – added to the fleet value of this round #}
+        <div class="card mb-3">
+            <div class="card-body py-2">
+                <form method="post" action="{% url 'moondistribution:round_pap_import' round.pk %}" enctype="multipart/form-data" class="d-flex flex-wrap gap-2 align-items-center">
+                    {% csrf_token %}
+                    <span class="fw-bold me-1"><i class="fas fa-plane me-1"></i>{% translate "PAP (statistics CSV)" %}</span>
+                    <input type="file" name="pap_file" accept=".csv" required class="form-control form-control-sm" style="max-width: 22rem;">
+                    <div class="form-check mb-0">
+                        <input class="form-check-input" type="checkbox" name="replace" id="pap-replace">
+                        <label class="form-check-label small" for="pap-replace">{% translate "overwrite PAP imported before" %}</label>
+                    </div>
+                    <button class="btn btn-sm btn-primary"><i class="fas fa-upload me-1"></i>{% translate "Import PAP" %}</button>
+                </form>
+                <div class="small text-muted mt-1">{% translate "Adds the PAP of each corp to its fleet value. Once per round; live FAT and all other values stay unchanged." %}</div>
+            </div>
+        </div>
+    {% endif %}
     {% if is_officer and round.status == "draft" or is_officer and round.is_open %}
         {# Excel template for corps that cannot log in (e.g. behind the Chinese firewall) #}
         <div class="card mb-3">
@@ -152,6 +170,7 @@
                         <th class="text-end" title="{% translate 'Active players / players registered in the Auth' %}">{% translate "Active / members" %}</th>
                         <th class="text-end" title="{% translate 'Active characters / EVE member count' %}">{% translate "Activity rate" %}</th>
                         <th class="text-end" title="{% translate 'FATs weighted by fleet type' %}">{% translate "Fleets" %}</th>
+                        <th class="text-end" title="{% translate 'PAP of the allied alliances, 1:1 with FAT' %}">{% translate "PAP" %}</th>
                         {% if snapshot.weights.intel %}<th class="text-end">{% translate "Intel / reports" %}</th>{% endif %}
                         {% if snapshot.weights.platforms %}<th class="text-end">{% translate "Discord / Mumble" %}</th>{% endif %}
                         <th class="text-end">{% translate "Activity" %}</th>
@@ -173,7 +192,8 @@
                                 {% if s.no_auth_data %}<span class="text-muted">–</span>{% elif s.members_ingame %}<span title="{{ s.chars_active }} / {{ s.members_ingame }}">{{ s.activity_rate|floatformat:0 }}%</span>{% else %}–{% endif %}
                                 {% if not s.no_auth_data %}<span class="text-muted small">({{ s.score_activity|floatformat:0 }})</span>{% endif %}
                             </td>
-                            <td class="text-end">{{ s.fleet_participations|floatformat:"-1" }} <span class="text-muted small">({{ s.score_fleet|floatformat:0 }})</span></td>
+                            <td class="text-end" title="{% translate 'Score of FAT and PAP together' %}">{{ s.fat_participations|floatformat:"-1" }} <span class="text-muted small">({{ s.score_fleet|floatformat:0 }})</span></td>
+                            <td class="text-end">{{ s.pap_participations|floatformat:"-1" }}</td>
                             {% if snapshot.weights.intel %}<td class="text-end">{{ s.intel_points|floatformat:"-1" }} <span class="text-muted small">({{ s.score_intel|floatformat:0 }})</span></td>{% endif %}
                             {% if snapshot.weights.platforms %}<td class="text-end">{% if s.no_auth_data %}<span class="text-muted">–</span>{% else %}{{ s.platforms_linked }} <span class="text-muted small">({{ s.score_platforms|floatformat:0 }})</span>{% endif %}</td>{% endif %}
                             <td class="text-end">{{ s.base_score|floatformat:1 }}</td>

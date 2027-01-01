@@ -1,6 +1,6 @@
 # aa-moondistribution
 
-**Version 0.2.2** – see [CHANGELOG](CHANGELOG.md)
+**Version 0.2.3** – see [CHANGELOG](CHANGELOG.md)
 
 Alliance Auth plugin for the periodic **moon distribution** of an alliance (e.g. every 6 months).
 
@@ -25,7 +25,7 @@ UI languages: English, German. The "How it works" guide for the corps is availab
 - **"How it works" guide** for the corps in all Alliance Auth languages, always showing the current settings
 - **Scoring** per corp, every criterion scaled 0–100 against the best applicant, weighted average:
   - **PvP** – ships destroyed according to zKillboard (default weight 40)
-  - **Fleets** – fleet participations from aFAT or the AA built-in fleet activity tracking (default weight 35); with aFAT every FAT counts with a **factor per fleet type** (e.g. *Mining* = 0.5), set in the settings; types without a factor use the default value (1)
+  - **Fleets** – fleet participations from aFAT or the AA built-in fleet activity tracking (default weight 35); with aFAT every FAT counts with a **factor per fleet type** (e.g. *Mining* = 0.5), set in the settings; types without a factor use the default value (1); **PAP** of the allied alliances are added 1:1 from the statistics CSV (officers upload it on the round page, once per round); PAP are shown in their own column next to Fleets
   - **Active members** – AA users whose main is in the corp and who logged in recently (default weight 10)
   - **Activity rate** – share of all characters in the corp (EVE member count) that logged in recently; unregistered characters count as inactive (default weight 15)
   - **Intel / reports** – points for wormhole reports, intel and similar work that the officers enter per corp and round; the report types and their points are set in the settings (default weight 0 = off)
@@ -208,4 +208,11 @@ GPL-3.0
 ```bash
 python manage.py import_stats_csv <file.csv> --prefix "TEST R"
 python manage.py import_stats_csv --prefix "TEST R" --clear
+```
+
+- **PAP for a live round (`import_pap_csv`):** same data as the officer upload on the round page, for the container shell. `--round` takes the exact round name, `--replace` overwrites an earlier import of that round, `--clear` removes it. PAP are imported once per round.
+
+```bash
+python manage.py import_pap_csv <file.csv> --round "<exact round name>"
+python manage.py import_pap_csv <file.csv> --round "<exact round name>" --replace
 ```
