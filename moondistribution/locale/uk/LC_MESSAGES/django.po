@@ -1,0 +1,1338 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: aa-moondistribution 0.2.4\n"
+"Report-Msgid-Bugs-To: \n"
+"Language-Team: Ukrainian\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "file larger than 5 MB"
+msgstr "файл більший за 5 МБ"
+
+msgid "not an Excel file (.xlsx)"
+msgstr "це не файл Excel (.xlsx)"
+
+msgid "not an Excel template of this app"
+msgstr "це не шаблон Excel цього застосунку"
+
+msgid "template of another round – please use the template of this round"
+msgstr "шаблон іншого раунду – використовуйте шаблон цього раунду"
+
+msgid "ticker '%(ticker)s' is not a corp of the alliance"
+msgstr "тікер '%(ticker)s' не належить до корпорації альянсу"
+
+msgid "still in its probation until %(date)s"
+msgstr "ще на випробувальному терміні до %(date)s"
+
+msgid "no moon marked with x"
+msgstr "жодну місяць не позначено x"
+
+msgid "%(n)s moons marked – at most %(max)s allowed"
+msgstr "позначено місяців: %(n)s – дозволено не більше %(max)s"
+
+msgid "%(n)s marked rows ignored (not in the pool)"
+msgstr "позначені рядки пропущено: %(n)s (немає в пулі)"
+
+msgid "Moons that are up for distribution in this round."
+msgstr "Місяці, які розподіляються в цьому раунді."
+
+msgid "Must be after the evaluation start."
+msgstr "Має бути пізніше за початок оцінювання."
+
+msgid "At least one weight must be greater than 0."
+msgstr "Принаймні одна вага має бути більшою за 0."
+
+msgid "Choose at least one moon."
+msgstr "Виберіть принаймні один місяць."
+
+msgid "You can choose at most %(n)s moons (you ticked %(count)s)."
+msgstr "Можна вибрати не більше %(n)s місяців (ви позначили %(count)s)."
+
+msgid ""
+"EVE alliance ID whose corps may apply and whose refineries are imported."
+msgstr ""
+"ID альянсу EVE, корпорації якого можуть подавати заявки і чиї рафінерії "
+"імпортуються."
+
+msgid ""
+"Activity rate: share of the corp's characters (EVE member count) that logged"
+" in within the active days."
+msgstr ""
+"Рівень активності: частка персонажів корпорації (кількість учасників у EVE),"
+" які входили в гру протягом активних днів."
+
+msgid ""
+"Divide PvP and fleet values by the active members, so small but very active "
+"corps are not outranked by size alone."
+msgstr ""
+"Ділить значення PvP і флотів на кількість активних учасників, щоб маленькі, "
+"але дуже активні корпорації не програвали лише через розмір."
+
+msgid "R64 moons are kept by the alliance and never put into a round."
+msgstr "Місяці R64 залишаються в альянсі й ніколи не потрапляють до раунду."
+
+msgid "Max. R32 moons per corp and round. Empty = no limit."
+msgstr "Макс. місяців R32 на корпорацію та раунд. Порожньо = без обмеження."
+
+msgid "Max. R16 moons per corp and round. Empty = no limit."
+msgstr "Макс. місяців R16 на корпорацію та раунд. Порожньо = без обмеження."
+
+msgid ""
+"Bonus points if the corp applied in the previous round and got no moon at "
+"all. 0 = off."
+msgstr ""
+"Бонусні очки, якщо корпорація подавала заявку в попередньому раунді і не "
+"отримала жодного місяця. 0 = вимкнено."
+
+msgid ""
+"Bonus points if the corp got moons in the previous round, but no R32. 0 = "
+"off."
+msgstr ""
+"Бонусні очки, якщо корпорація отримала місяці в попередньому раунді, але без"
+" R32. 0 = вимкнено."
+
+msgid "Maximum number of moons a single corp can receive per round."
+msgstr ""
+"Максимальна кількість місяців, яку одна корпорація може отримати за раунд."
+
+msgid "Maximum number of moons a corp can put on its wishlist."
+msgstr "Максимальна кількість місяців у списку побажань корпорації."
+
+msgid ""
+"A player counts as active if one of his characters logged in within this "
+"many days."
+msgstr ""
+"Гравець вважається активним, якщо один із його персонажів входив у гру "
+"протягом цієї кількості днів."
+
+msgid ""
+"Applications stay open this many days after a round is opened, then it is "
+"distributed once."
+msgstr ""
+"Заявки залишаються відкритими стільки днів після відкриття раунду, потім "
+"раунд розподіляється один раз."
+
+msgid ""
+"Corps may only apply after they have been in the alliance this many months "
+"(counted from their last join, EVE alliance history). 0 = off."
+msgstr ""
+"Корпорації можуть подавати заявки лише після стількох місяців у альянсі "
+"(відлік від останнього вступу, історія альянсів EVE). 0 = вимкнено."
+
+msgid ""
+"Besides the CEO, also directors (Corptools role data) may apply for their "
+"corp."
+msgstr ""
+"Окрім генерального директора, подавати заявку за свою корпорацію можуть "
+"також директори (дані ролей Corptools)."
+
+msgid "settings"
+msgstr "налаштування"
+
+msgid "unknown"
+msgstr "невідомо"
+
+msgid "Moon name, e.g. 'R-ARKN VII - Moon 3'"
+msgstr "Назва місяця, напр. 'R-ARKN VII - Moon 3'"
+
+msgid ""
+"Filled automatically from the EVE map data (SDE) – used for the region tabs."
+msgstr ""
+"Заповнюється автоматично з картографічних даних EVE (SDE) – використовується"
+" для вкладок регіонів."
+
+msgid "Refinery structure ID (set automatically by the Corptools import)."
+msgstr ""
+"ID структури рафінерії (встановлюється автоматично під час імпорту "
+"Corptools)."
+
+msgid "Corp that currently owns the moon (alliance corp known in AA)."
+msgstr ""
+"Корпорація, яка наразі володіє місяцем (корпорація альянсу, відома в AA)."
+
+msgid ""
+"Owner as written in the sheet – kept even if the corp is not known in AA."
+msgstr ""
+"Власник, як зазначено в таблиці – зберігається, навіть якщо корпорація "
+"невідома в AA."
+
+msgid ""
+"Ore composition, e.g. [{'ore': 'Zircon', 'percent': 24.5}, ...] – filled by "
+"the scan/sheet import."
+msgstr ""
+"Склад руди, напр. [{'ore': 'Zircon', 'percent': 24.5}, ...] – заповнюється "
+"під час імпорту сканування або таблиці."
+
+msgid ""
+"Monthly rental of the moon in ISK (from the owner sheet), shown with the "
+"moon."
+msgstr ""
+"Щомісячна оренда місяця в ISK (з таблиці власника), відображається разом із "
+"місяцем."
+
+msgid "Inactive moons are not added to new rounds."
+msgstr "Неактивні місяці не додаються до нових раундів."
+
+msgid "Last seen in Corptools import."
+msgstr "Востаннє зустрічався під час імпорту Corptools."
+
+msgid "Draft"
+msgstr "Чернетка"
+
+msgid "Applications open"
+msgstr "Заявки відкриті"
+
+msgid "Closed – waiting for evaluation"
+msgstr "Закрито – очікування оцінювання"
+
+msgid "Distributed"
+msgstr "Розподілено"
+
+msgid "e.g. 'Moon Distribution H1/2027'"
+msgstr "напр. 'Moon Distribution H1/2027'"
+
+msgid "Set automatically when the round is opened."
+msgstr "Встановлюється автоматично під час відкриття раунду."
+
+msgid ""
+"Set automatically when the round is opened; the round is distributed once at"
+" this time."
+msgstr ""
+"Встановлюється автоматично під час відкриття раунду; у цей час раунд "
+"розподіляється один раз."
+
+msgid "Start of the activity period that is checked."
+msgstr "Початок перевіряємого періоду активності."
+
+msgid "End of the activity period that is checked."
+msgstr "Кінець перевіряємого періоду активності."
+
+msgid ""
+"Entered by a Mining Officer (Excel template or 'apply for corp'), not by the"
+" corp itself. If the corp has no player in the Auth, it is rated by PvP and "
+"fleets only."
+msgstr ""
+"Вноситься офіцером з видобутку (шаблон Excel або «подати заявку за "
+"корпорацію»), а не самою корпорацією. Якщо в Auth немає гравців корпорації, "
+"її оцінюють лише за PvP і флотами."
+
+msgid "Member count according to EVE."
+msgstr "Кількість учасників за даними EVE."
+
+msgid "Characters in the corp that logged in within the active days."
+msgstr "Персонажі корпорації, які входили в гру протягом активних днів."
+
+msgid "Active characters / EVE member count in %."
+msgstr "Активні персонажі / кількість учасників EVE у %."
+
+msgid "Weighted activity score before bonuses."
+msgstr "Зважений бал активності до бонусів."
+
+msgid "Compensation for a bad result in the previous round."
+msgstr "Компенсація за поганий результат у попередньому раунді."
+
+msgid "Bonus set by the Mining Officer."
+msgstr "Бонус, призначений офіцером з видобутку."
+
+msgid "zKillboard could not be reached."
+msgstr "zKillboard був недоступний."
+
+msgid "No Auth access: active members and activity rate were not rated."
+msgstr ""
+"Немає доступу до Auth: активні учасники та рівень активності не оцінювалися."
+
+msgid "Which wish of the corp this was."
+msgstr "Яке це було побажання корпорації за порядком."
+
+msgid "Order in which the moon was assigned."
+msgstr "Порядок, у якому було призначено місяць."
+
+msgid "Start of the current alliance membership according to ESI."
+msgstr "Початок поточного членства в альянсі за даними ESI."
+
+msgid "Last successful ESI check."
+msgstr "Остання успішна перевірка ESI."
+
+msgid "Exception: the corp may apply although it is still in its probation."
+msgstr ""
+"Виняток: корпорація може подати заявку, хоча ще перебуває на випробувальному"
+" терміні."
+
+msgid "corp probation"
+msgstr "випробувальний термін корпорації"
+
+msgid "corp probations"
+msgstr "випробувальні терміни корпорацій"
+
+msgid "Display name, e.g. 'SIG G-4'."
+msgstr "Відображувана назва, напр. 'SIG G-4'."
+
+msgid "SIG"
+msgstr "SIG"
+
+msgid "SIGs"
+msgstr "SIG"
+
+msgid "waiting for approval"
+msgstr "очікує схвалення"
+
+msgid "approved"
+msgstr "схвалено"
+
+msgid "rejected"
+msgstr "відхилено"
+
+msgid "Why the SIG needs the moon."
+msgstr "Навіщо SIG потрібен місяць."
+
+msgid "SIG claim"
+msgstr "Заявка SIG"
+
+msgid "SIG claims"
+msgstr "Заявки SIG"
+
+msgid "Officer: apply for"
+msgstr "Офіцер: подати заявку за"
+
+msgid "Open"
+msgstr "Відкрити"
+
+msgid "No alliance corps found – check the Alliance ID in the settings."
+msgstr ""
+"Корпорацій альянсу не знайдено – перевірте ID альянсу в налаштуваннях."
+
+msgid "Open settings"
+msgstr "Відкрити налаштування"
+
+msgid "Click to sort, Shift+click to add a sort level"
+msgstr "Клацніть для сортування, Shift+клік – додати рівень сортування"
+
+msgid "Application"
+msgstr "Заявка"
+
+msgid "Applications until"
+msgstr "Заявки до"
+
+msgid "How it works"
+msgstr "Як це працює"
+
+msgid ""
+"Tick every moon your corp wants – up to %(max_wishes)s. All ticked moons "
+"count the same: when it is your corp's turn in the distribution, you get the"
+" best of your moons that is still free (rarity first, then share of the "
+"valuable ore). You can change your choice until applications close."
+msgstr ""
+"Позначте всі місяці, які потрібні вашій корпорації – до %(max_wishes)s. Усі "
+"позначені місяці рівнозначні: коли настане черга вашої корпорації в "
+"розподілі, ви отримаєте найкращий з ще вільних місяців (спочатку рідкість, "
+"потім частка цінної руди). Вибір можна змінювати до закриття заявок."
+
+msgid "moons selected"
+msgstr "місяців вибрано"
+
+msgid "Too many – untick some moons."
+msgstr "Забагато – зніміть позначки з деяких місяців."
+
+msgid "Wanted"
+msgstr "Потрібно"
+
+msgid "Moon"
+msgstr "Місяць"
+
+msgid "Rarity, then best share"
+msgstr "Рідкість, потім найкраща частка"
+
+msgid "Rarity"
+msgstr "Рідкість"
+
+msgid "Share of the valuable ore"
+msgstr "Частка цінної руди"
+
+msgid "Best %%"
+msgstr "Найкр. %%"
+
+msgid "Monthly rental (owner sheet)"
+msgstr "Щомісячна оренда (таблиця власника)"
+
+msgid "Rental / month"
+msgstr "Оренда / міс."
+
+msgid "Composition"
+msgstr "Склад"
+
+msgid "Current owner"
+msgstr "Поточний власник"
+
+msgid "Your selection counts across all region tabs."
+msgstr "Ваш вибір враховується на всіх вкладках регіонів."
+
+msgid "Comment (optional)"
+msgstr "Коментар (необов'язково)"
+
+msgid "Save application"
+msgstr "Зберегти заявку"
+
+msgid "Cancel"
+msgstr "Скасувати"
+
+msgid "Moon Distribution"
+msgstr "Розподіл місяців"
+
+msgid "Rounds"
+msgstr "Раунди"
+
+msgid "New round"
+msgstr "Новий раунд"
+
+msgid "Moons"
+msgstr "Місяці"
+
+msgid "Corps"
+msgstr "Корпорації"
+
+msgid "Settings"
+msgstr "Налаштування"
+
+msgid "Alliance corps"
+msgstr "Корпорації альянсу"
+
+msgid "Update join dates from ESI"
+msgstr "Оновити дати вступу з ESI"
+
+msgid "No alliance ID set."
+msgstr "ID альянсу не задано."
+
+msgid ""
+"Probation: corps can apply after %(months)s months in the alliance, counted "
+"from their last join (EVE alliance history)."
+msgstr ""
+"Випробувальний термін: корпорації можуть подати заявку після %(months)s "
+"місяців у альянсі, відлік від останнього вступу (історія альянсів EVE)."
+
+msgid "Probation is switched off (0 months) – every alliance corp can apply."
+msgstr ""
+"Випробувальний термін вимкнено (0 місяців) – будь-яка корпорація альянсу "
+"може подати заявку."
+
+msgid "Change"
+msgstr "Змінити"
+
+msgid ""
+"Join dates are updated automatically when a round is opened and before it is"
+" distributed."
+msgstr ""
+"Дати вступу оновлюються автоматично під час відкриття раунду і перед "
+"розподілом."
+
+msgid "Last update"
+msgstr "Останнє оновлення"
+
+msgid "Corps without Auth access"
+msgstr "Корпорації без доступу до Auth"
+
+msgid ""
+"no player of the corp is registered in the Auth. Such corps can apply via "
+"the Excel template: download it on the round page, send it to the CEO, "
+"import the returned file. They are then rated by PvP and fleets only."
+msgstr ""
+"жоден гравець корпорації не зареєстрований в Auth. Такі корпорації можуть "
+"подати заявку через шаблон Excel: завантажте його на сторінці раунду, "
+"надішліть генеральному директору і імпортуйте повернений файл. Далі їх "
+"оцінюють лише за PvP і флотами."
+
+msgid "Corporation"
+msgstr "Корпорація"
+
+msgid "Members in EVE"
+msgstr "Учасників в EVE"
+
+msgid "Players with their main in the corp registered in the Auth"
+msgstr "Гравці з основним персонажем у корпорації, зареєстровані в Auth"
+
+msgid "In the Auth"
+msgstr "В Auth"
+
+msgid "In the alliance since"
+msgstr "В альянсі з"
+
+msgid "Probation until"
+msgstr "Випробувальний термін до"
+
+msgid "Status"
+msgstr "Статус"
+
+msgid "Exception"
+msgstr "Виняток"
+
+msgid "In probation"
+msgstr "На випробувальному терміні"
+
+msgid "No join date from ESI yet – the corp is not blocked."
+msgstr "Дати вступу з ESI ще немає – корпорацію не заблоковано."
+
+msgid "Unknown"
+msgstr "Невідомо"
+
+msgid "May apply"
+msgstr "Може подати заявку"
+
+msgid "Remove exception"
+msgstr "Видалити виняток"
+
+msgid "Reason"
+msgstr "Причина"
+
+msgid "Allow"
+msgstr "Дозволити"
+
+msgid "No alliance corps known in AA."
+msgstr "Корпорацій альянсу в AA не відомо."
+
+msgid "No alliance configured yet."
+msgstr "Альянс ще не налаштовано."
+
+msgid "Open rounds"
+msgstr "Відкриті раунди"
+
+msgid "moons in the pool"
+msgstr "місяців у пулі"
+
+msgid "applications"
+msgstr "заявок"
+
+msgid "activity checked"
+msgstr "активність перевірено"
+
+msgid "Applications open on"
+msgstr "Заявки відкриті з"
+
+msgid "applied"
+msgstr "подано"
+
+msgid "Change wishlist"
+msgstr "Змінити список побажань"
+
+msgid "Apply"
+msgstr "Подати заявку"
+
+msgid "Only the CEO or a director of a corp can apply."
+msgstr "Подати заявку може лише генеральний директор або директор корпорації."
+
+msgid "There is no open round at the moment."
+msgstr "Зараз немає відкритого раунду."
+
+msgid "All rounds"
+msgstr "Усі раунди"
+
+msgid "Round"
+msgstr "Раунд"
+
+msgid "Applications"
+msgstr "Заявки"
+
+msgid "Application end"
+msgstr "Завершення заявок"
+
+msgid "No rounds yet."
+msgstr "Раундів ще немає."
+
+msgid "Add moon"
+msgstr "Додати місяць"
+
+msgid "Moon name"
+msgstr "Назва місяця"
+
+msgid "System"
+msgstr "Система"
+
+msgid "Region"
+msgstr "Регіон"
+
+msgid "Owner corp"
+msgstr "Корпорація-власник"
+
+msgid "Linked to AA corp"
+msgstr "Пов'язано з корпорацією AA"
+
+msgid "Rental / month (ISK)"
+msgstr "Оренда / міс. (ISK)"
+
+msgid "Notes (shown to applicants)"
+msgstr "Примітки (бачать подавачі заявок)"
+
+msgid "Active (added to new rounds)"
+msgstr "Активний (додається до нових раундів)"
+
+msgid "Save"
+msgstr "Зберегти"
+
+msgid "Import from Corptools"
+msgstr "Імпорт з Corptools"
+
+msgid "Add moons / rarity from scans"
+msgstr "Додати місяці / рідкість зі сканувань"
+
+msgid "Add manually"
+msgstr "Додати вручну"
+
+msgid ""
+"The import takes all Athanors and Tataras of the alliance corps from "
+"Corptools (runs daily)."
+msgstr ""
+"Імпорт бере всі Athanor і Tatara корпорацій альянсу з Corptools (виконується"
+" щодня)."
+
+msgid "Missing rarities are filled automatically from aa-moonmining."
+msgstr "Відсутня рідкість заповнюється автоматично з aa-moonmining."
+
+msgid "Paste moon scans or a moon list"
+msgstr "Вставте результати сканування місяців або список місяців"
+
+msgid ""
+"Paste the copied results of the in-game moon scan (any number of moons at "
+"once) – the rarity is taken from the best ore. A simple list with one moon "
+"per line also works:"
+msgstr ""
+"Вставте скопійовані результати внутрішньоігрового сканування місяців (будь-"
+"яку кількість одразу) – рідкість визначається за найкращою рудою. Підходить "
+"і простий список з одним місяцем у рядку:"
+
+msgid ""
+"Rows copied from your moon sheets work directly (system | planet | moon, "
+"with category and/or ores and shares, or with the owner corp, in any of the "
+"usual layouts) – ores become the moon's composition, a corp name becomes its"
+" current owner. With 'Overwrite' an owner list updates the owners."
+msgstr ""
+"Рядки, скопійовані з ваших таблиць місяців, працюють напряму (система | "
+"планета | місяць, з категорією та/або рудами й частками, або з корпорацією-"
+"власником, у будь-якому з звичних форматів) – руди стають складом місяця, "
+"назва корпорації – поточним власником. З опцією «Перезаписати» список "
+"власників оновлює власників."
+
+msgid "Create missing moons"
+msgstr "Створити відсутні місяці"
+
+msgid "Overwrite rarities that are already set"
+msgstr "Перезаписати вже задану рідкість"
+
+msgid "Apply scans"
+msgstr "Застосувати сканування"
+
+msgid "Take all from aa-moonmining"
+msgstr "Взяти все з aa-moonmining"
+
+msgid "All regions"
+msgstr "Усі регіони"
+
+msgid "Other"
+msgstr "Інше"
+
+msgid "All"
+msgstr "Усі"
+
+msgid "No rarity"
+msgstr "Без рідкості"
+
+msgid "Search moon / system"
+msgstr "Пошук місяця / системи"
+
+msgid "Selected moons"
+msgstr "Вибрані місяці"
+
+msgid "Set rarity"
+msgstr "Задати рідкість"
+
+msgid "Remove rarity"
+msgstr "Прибрати рідкість"
+
+msgid "Activate"
+msgstr "Активувати"
+
+msgid "Deactivate"
+msgstr "Деактивувати"
+
+msgid "Owner"
+msgstr "Власник"
+
+msgid "Last assigned"
+msgstr "Останнє призначення"
+
+msgid "Source"
+msgstr "Джерело"
+
+msgid "Active"
+msgstr "Активний"
+
+msgid "Sheet / manual"
+msgstr "Таблиця / вручну"
+
+msgid "Sheet"
+msgstr "Таблиця"
+
+msgid "No moons found."
+msgstr "Місяців не знайдено."
+
+msgid ""
+"Applications open for %(application_days)s days once the round is opened"
+msgstr "Заявки відкриті %(application_days)s дн. після відкриття раунду"
+
+msgid "Activity checked"
+msgstr "Перевірка активності"
+
+msgid "Edit"
+msgstr "Редагувати"
+
+msgid "Open for applications (%(application_days)s days)"
+msgstr "Відкрити для заявок (%(application_days)s дн.)"
+
+msgid "Delete this draft?"
+msgstr "Видалити цю чернетку?"
+
+msgid "Delete"
+msgstr "Видалити"
+
+msgid "Close applications now and distribute?"
+msgstr "Закрити заявки зараз і розподілити?"
+
+msgid "Close now & distribute"
+msgstr "Закрити зараз і розподілити"
+
+msgid ""
+"Re-run evaluation and distribution? The current result will be replaced."
+msgstr "Повторити оцінювання і розподіл? Поточний результат буде замінено."
+
+msgid "Re-run distribution"
+msgstr "Повторити розподіл"
+
+msgid ""
+"The distribution failed. An officer can start it again with “Re-run "
+"distribution”."
+msgstr ""
+"Розподіл не вдався. Офіцер може запустити його знову кнопкою «Повторити "
+"розподіл»."
+
+msgid "Applications are closed – the distribution is running."
+msgstr "Заявки закрито – розподіл виконується."
+
+msgid "Excel template"
+msgstr "Шаблон Excel"
+
+msgid "Download template"
+msgstr "Завантажити шаблон"
+
+msgid "Import filled templates"
+msgstr "Імпорт заповнених шаблонів"
+
+msgid ""
+"For corps that cannot log in: the CEO enters the corp ticker and an x next "
+"to the wanted moons and sends the file back. Several files can be imported "
+"at once; the corp is taken from the ticker in the file."
+msgstr ""
+"Для корпорацій без входу в систему: генеральний директор вписує тікер "
+"корпорації та x навпроти потрібних місяців і надсилає файл назад. Можна "
+"імпортувати кілька файлів одразу; корпорація визначається за тікером у "
+"файлі."
+
+msgid "Apply / change wishlist for"
+msgstr "Подати заявку / змінити список побажань для"
+
+msgid "Still in its probation – can apply later"
+msgstr "Ще на випробувальному терміні – зможе подати заявку пізніше"
+
+msgid "more…"
+msgstr "далі…"
+
+msgid "Ranking"
+msgstr "Рейтинг"
+
+msgid "Weights"
+msgstr "Ваги"
+
+msgid "Active members"
+msgstr "Активні учасники"
+
+msgid "Activity rate"
+msgstr "Рівень активності"
+
+msgid "values per active member"
+msgstr "значення на активного учасника"
+
+msgid "max. moons per corp"
+msgstr "макс. місяців на корпорацію"
+
+msgid "max. R32"
+msgstr "макс. R32"
+
+msgid "max. R16"
+msgstr "макс. R16"
+
+msgid "compensation"
+msgstr "компенсація"
+
+msgid "no moon"
+msgstr "без місяця"
+
+msgid "no R32 last round"
+msgstr "без R32 у минулому раунді"
+
+msgid "Each criterion is scaled 0–100 against the best applicant."
+msgstr "Кожен критерій масштабується від 0 до 100 відносно найкращої заявки."
+
+msgid "Not considered – still in the %(months)s-month probation:"
+msgstr "Не враховуються – ще на %(months)s-місячному випробувальному терміні:"
+
+msgid "Kills"
+msgstr "Вбивства"
+
+msgid "Active players / players registered in the Auth"
+msgstr "Активні гравці / гравці, зареєстровані в Auth"
+
+msgid "Active / members"
+msgstr "Активні / учасники"
+
+msgid "Active characters / EVE member count"
+msgstr "Активні персонажі / кількість учасників EVE"
+
+msgid "Fleets"
+msgstr "Флоти"
+
+msgid "Activity"
+msgstr "Активність"
+
+msgid "Bonus"
+msgstr "Бонус"
+
+msgid "Score"
+msgstr "Бал"
+
+msgid ""
+"No Auth access: rated by PvP and fleets only, active members and activity "
+"rate were not rated"
+msgstr ""
+"Немає доступу до Auth: оцінка лише за PvP і флотами, активні учасники та "
+"рівень активності не оцінювалися"
+
+msgid "zKillboard not reachable"
+msgstr "zKillboard недоступний"
+
+msgid "Compensation for the previous round"
+msgstr "Компенсація за попередній раунд"
+
+msgid "No applications."
+msgstr "Заявок немає."
+
+msgid "Bonus points"
+msgstr "Бонусні очки"
+
+msgid ""
+"Extra points on top of the activity score, e.g. for corps that got little "
+"last time. Corps that did badly in the previous round also get an automatic "
+"compensation bonus."
+msgstr ""
+"Додаткові очки понад бал активності, наприклад для корпорацій, які минулого "
+"разу отримали мало. Корпорації з поганим результатом у попередньому раунді "
+"також автоматично отримують компенсаційний бонус."
+
+msgid "No manual bonuses."
+msgstr "Ручних бонусів немає."
+
+msgid "Reason (visible to everyone)"
+msgstr "Причина (видно всім)"
+
+msgid "Save bonus"
+msgstr "Зберегти бонус"
+
+msgid "Reserved for SIGs"
+msgstr "Зарезервовано для SIG"
+
+msgid "%(n)s claim waiting for approval"
+msgstr "заявок на схваленні: %(n)s"
+
+msgid "SIG page"
+msgstr "Сторінка SIG"
+
+msgid "None approved yet."
+msgstr "Поки нічого не схвалено."
+
+msgid ""
+"Waiting claims count only after approval – unapproved claims are distributed"
+" normally."
+msgstr ""
+"Заявки в очікуванні враховуються лише після схвалення – несхвалені заявки "
+"розподіляються як звичайно."
+
+msgid "Number of corps that have this moon on their wishlist"
+msgstr "Кількість корпорацій, у яких цей місяць у списку побажань"
+
+msgid "Assigned to"
+msgstr "Призначено"
+
+msgid "Reserved for a SIG – not distributed"
+msgstr "Зарезервовано для SIG – не розподіляється"
+
+msgid "SIG claim waiting for approval"
+msgstr "Заявка SIG очікує схвалення"
+
+msgid "No moons in this round."
+msgstr "У цьому раунді немає місяців."
+
+msgid "Your applications"
+msgstr "Ваші заявки"
+
+msgid ""
+"Applications of corps in their probation are not considered in the "
+"distribution."
+msgstr ""
+"Заявки корпорацій на випробувальному терміні не враховуються під час "
+"розподілу."
+
+msgid "Entered by a Mining Officer (Excel template or apply for corp)"
+msgstr ""
+"Вноситься офіцером з видобутку (шаблон Excel або подача заявки за "
+"корпорацію)"
+
+msgid "entered by officer"
+msgstr "внесено офіцером"
+
+msgid "by"
+msgstr "від"
+
+msgid ""
+"%(ingame)s members in EVE · %(total)s in the Auth · %(active)s active "
+"players"
+msgstr ""
+"%(ingame)s учасників в EVE · %(total)s в Auth · %(active)s активних гравців"
+
+msgid "Withdraw this application?"
+msgstr "Відкликати цю заявку?"
+
+msgid "Withdraw"
+msgstr "Відкликати"
+
+msgid "Edit round"
+msgstr "Редагувати раунд"
+
+msgid "Name"
+msgstr "Назва"
+
+msgid "Description (shown to the corps)"
+msgstr "Опис (бачать корпорації)"
+
+msgid ""
+"The application phase starts when you open the round and lasts "
+"%(application_days)s days. Afterwards the round is evaluated and distributed"
+" automatically – exactly once."
+msgstr ""
+"Фаза заявок починається під час відкриття раунду і триває "
+"%(application_days)s дн. Після цього раунд автоматично оцінюється і "
+"розподіляється – рівно один раз."
+
+msgid "Activity period from"
+msgstr "Період активності з"
+
+msgid "Activity period to"
+msgstr "Період активності до"
+
+msgid "Moons in this round"
+msgstr "Місяці в цьому раунді"
+
+msgid "None"
+msgstr "Немає"
+
+msgid "All in %(region)s"
+msgstr "Усі в регіоні %(region)s"
+
+msgid "None in %(region)s"
+msgstr "Немає в регіоні %(region)s"
+
+msgid "No active moons yet."
+msgstr "Активних місяців поки немає."
+
+msgid "Import or add moons"
+msgstr "Імпорт або додавання місяців"
+
+msgid "Alliance"
+msgstr "Альянс"
+
+msgid "Alliance ID"
+msgstr "ID альянсу"
+
+msgid "corps known in AA"
+msgstr "корпорацій, відомих в AA"
+
+msgid "Probation (months)"
+msgstr "Випробувальний термін (місяців)"
+
+msgid "Corps, join dates and exceptions"
+msgstr "Корпорації, дати вступу та винятки"
+
+msgid ""
+"Each criterion is scaled 0–100 against the best applicant, then the weighted"
+" average gives the score. Weight 0 = criterion ignored."
+msgstr ""
+"Кожен критерій масштабується від 0 до 100 відносно найкращої заявки, потім "
+"середньозважене значення дає бал. Вага 0 = критерій не враховується."
+
+msgid ""
+"Active members = number of players (AA users with their main in the corp) "
+"who logged in recently – favours big corps. Activity rate = share of all "
+"characters in the corp (EVE member count) that logged in recently – favours "
+"corps where most members are really active, regardless of size."
+msgstr ""
+"Активні учасники = кількість гравців (користувачі AA з основним персонажем у"
+" корпорації), які нещодавно входили в гру – вигідно великим корпораціям. "
+"Рівень активності = частка всіх персонажів корпорації (кількість учасників "
+"EVE), які нещодавно входили в гру – вигідно корпораціям, де активна "
+"більшість учасників, незалежно від розміру."
+
+msgid "Per active member (helps small corps)"
+msgstr "На активного учасника (допомагає маленьким корпораціям)"
+
+msgid "Rules"
+msgstr "Правила"
+
+msgid "Application phase (days)"
+msgstr "Фаза заявок (днів)"
+
+msgid "Starts when you open a round, then it is distributed once."
+msgstr ""
+"Починається під час відкриття раунду, після чого раунд розподіляється один "
+"раз."
+
+msgid "Max. moons per corp"
+msgstr "Макс. місяців на корпорацію"
+
+msgid "Max. wishes per application"
+msgstr "Макс. побажань у заявці"
+
+msgid "Active = login within days"
+msgstr "Активний = вхід протягом днів"
+
+msgid "Directors may apply too"
+msgstr "Директори також можуть подавати заявки"
+
+msgid "Fairness"
+msgstr "Справедливість"
+
+msgid "Exclude R64 moons"
+msgstr "Виключити місяці R64"
+
+msgid "Max. R32 per corp"
+msgstr "Макс. R32 на корпорацію"
+
+msgid "Max. R16 per corp"
+msgstr "Макс. R16 на корпорацію"
+
+msgid "Bonus: no moon last round"
+msgstr "Бонус: без місяця в минулому раунді"
+
+msgid "Bonus: no R32 last round"
+msgstr "Бонус: без R32 у минулому раунді"
+
+msgid ""
+"Bonus points are added to the score (0–100). Manual bonuses per corp are set"
+" on the round page. For small corps also consider “Per active member” in the"
+" weights."
+msgstr ""
+"Бонусні очки додаються до балу (0–100). Ручні бонуси для корпорацій "
+"задаються на сторінці раунду. Для маленьких корпорацій також розгляньте «На "
+"активного учасника» у вагах."
+
+msgid "Save settings"
+msgstr "Зберегти налаштування"
+
+msgid "Claim moons for %(sig)s"
+msgstr "Заявити місяці для %(sig)s"
+
+msgid ""
+"Tick the moons the SIG needs for this round. New and changed claims wait for"
+" a Mining Officer's approval; approved moons are not distributed. Unticking "
+"a moon withdraws the claim. Moons another SIG already claimed can't be "
+"ticked."
+msgstr ""
+"Позначте місяці, які потрібні SIG в цьому раунді. Нові та змінені заявки "
+"чекають схвалення офіцера з видобутку; схвалені місяці не розподіляються. "
+"Зняття позначки відкликає заявку. Місяці, уже заявлені іншим SIG, позначити "
+"не можна."
+
+msgid "Claim"
+msgstr "Заявка"
+
+msgid "claimed by %(sig)s"
+msgstr "заявлено SIG %(sig)s"
+
+msgid "Reason (for the Mining Officers)"
+msgstr "Причина (для офіцерів з видобутку)"
+
+msgid "Save claims"
+msgstr "Зберегти заявки"
+
+msgid ""
+"SIGs (e.g. G-4) can reserve moons for a round before it is distributed. The "
+"SIG leaders tick the moons, a Mining Officer approves them. Approved moons "
+"are taken out of the distribution and can't be applied for."
+msgstr ""
+"SIG (напр. G-4) можуть резервувати місяці для раунду до його розподілу. "
+"Лідери SIG позначають місяці, офіцер з видобутку їх схвалює. Схвалені місяці"
+" вилучаються з розподілу, і на них не можна подати заявку."
+
+msgid "Decision"
+msgstr "Рішення"
+
+msgid "Note (optional)"
+msgstr "Примітка (необов'язково)"
+
+msgid "Approve"
+msgstr "Схвалити"
+
+msgid "Reject"
+msgstr "Відхилити"
+
+msgid "Approve all waiting claims of %(sig)s"
+msgstr "Схвалити всі заявки SIG %(sig)s, що очікують"
+
+msgid ""
+"No round in preparation or open for applications – SIGs can claim moons as "
+"soon as a round is created."
+msgstr ""
+"Немає раунду в підготовці або відкритого для заявок – SIG можуть заявляти "
+"місяці, щойно створено раунд."
+
+msgid "Manage SIGs"
+msgstr "Керування SIG"
+
+msgid ""
+"A SIG is an AA group. Its group leaders (Group Management → leaders) may "
+"claim moons for it."
+msgstr ""
+"SIG – це група AA. Її лідери груп (Керування групами → лідери) можуть "
+"заявляти місяці для неї."
+
+msgid "AA group"
+msgstr "Група AA"
+
+msgid "no group leader set"
+msgstr "лідера групи не призначено"
+
+msgid "No SIGs yet."
+msgstr "SIG поки немає."
+
+msgid "AA group …"
+msgstr "Група AA …"
+
+msgid "Display name, e.g. SIG G-4"
+msgstr "Відображувана назва, напр. SIG G-4"
+
+msgid "Add as SIG"
+msgstr "Додати як SIG"
+
+msgid ""
+"The task queue is not reachable right now – please try again in a few "
+"minutes."
+msgstr "Черга завдань зараз недоступна – спробуйте ще раз за кілька хвилин."
+
+msgid "Applications for this round are not open."
+msgstr "Заявки на цей раунд не відкриті."
+
+msgid ""
+"%(corp)s has been in the alliance since %(joined)s – corps can apply after "
+"%(months)s months, i.e. from %(end)s."
+msgstr ""
+"%(corp)s в альянсі з %(joined)s – корпорації можуть подати заявку через "
+"%(months)s місяців, тобто з %(end)s."
+
+msgid "Officers can make an exception on the Corps page."
+msgstr "Офіцери можуть зробити виняток на сторінці корпорацій."
+
+msgid "Application for %(corp)s saved."
+msgstr "Заявку для %(corp)s збережено."
+
+msgid "The round is no longer open."
+msgstr "Раунд більше не відкритий."
+
+msgid "Application withdrawn."
+msgstr "Заявку відкликано."
+
+msgid "Round created as draft. Open it when everything is set."
+msgstr "Раунд створено як чернетку. Відкрийте його, коли все буде готово."
+
+msgid "A distributed round can't be edited anymore."
+msgstr "Розподілений раунд більше не можна редагувати."
+
+msgid "Round saved."
+msgstr "Раунд збережено."
+
+msgid "Add at least one moon to the round first."
+msgstr "Спершу додайте до раунду принаймні один місяць."
+
+msgid ""
+"Round is open for applications until %(end)s EVE time – then it is "
+"distributed automatically."
+msgstr ""
+"Раунд відкритий для заявок до %(end)s за часом EVE – потім розподіляється "
+"автоматично."
+
+msgid "Applications closed – distribution is running, reload in a moment."
+msgstr "Заявки закрито – розподіл виконується, оновіть сторінку за хвилину."
+
+msgid ""
+"The round is closed; start the distribution with 'Re-run distribution' "
+"later."
+msgstr ""
+"Раунд закрито; запустіть розподіл пізніше кнопкою «Повторити розподіл»."
+
+msgid "Distribution restarted – reload in a moment."
+msgstr "Розподіл перезапущено – оновіть сторінку за хвилину."
+
+msgid "Draft deleted."
+msgstr "Чернетку видалено."
+
+msgid "The round is already distributed – bonuses can't be changed anymore."
+msgstr "Раунд уже розподілено – бонуси більше не можна змінити."
+
+msgid "Bonus saved."
+msgstr "Бонус збережено."
+
+msgid "Bonus removed."
+msgstr "Бонус видалено."
+
+msgid "Please choose a corp of the alliance."
+msgstr "Виберіть корпорацію альянсу."
+
+msgid "No moons selected."
+msgstr "Місяці не вибрано."
+
+msgid "Rarity set for %(n)s moons."
+msgstr "Рідкість задано для місяців: %(n)s."
+
+msgid "%(n)s moons updated."
+msgstr "Оновлено місяців: %(n)s."
+
+msgid "Unknown action."
+msgstr "Невідома дія."
+
+msgid "No moons recognised in the pasted text."
+msgstr "У вставленому тексті місяці не розпізнано."
+
+msgid "Import started – you get a notification with the result in a moment."
+msgstr "Імпорт запущено – за хвилину ви отримаєте сповіщення з результатом."
+
+msgid "Moon saved."
+msgstr "Місяць збережено."
+
+msgid ""
+"Import from Corptools started – you get a notification with the result."
+msgstr "Імпорт з Corptools запущено – ви отримаєте сповіщення з результатом."
+
+msgid "Settings saved."
+msgstr "Налаштування збережено."
+
+msgid "%(corp)s may apply despite its probation."
+msgstr "%(corp)s може подати заявку, незважаючи на випробувальний термін."
+
+msgid "Exception for %(corp)s removed."
+msgstr "Виняток для %(corp)s видалено."
+
+msgid ""
+"Join dates are being updated from ESI – you get a notification when done."
+msgstr ""
+"Дати вступу оновлюються з ESI – після завершення ви отримаєте сповіщення."
+
+msgid "Please choose at least one file."
+msgstr "Виберіть принаймні один файл."
+
+msgid "%(file)s: application of %(corp)s with %(n)s moons saved."
+msgstr "%(file)s: заявку %(corp)s з місяцями (%(n)s) збережено."
+
+msgid "%(file)s: not imported – %(reason)s"
+msgstr "%(file)s: не імпортовано – %(reason)s"
+
+msgid "You do not lead a SIG."
+msgstr "Ви не керуєте SIG."
+
+msgid "Only the leaders of %(sig)s can claim moons for it."
+msgstr "Заявляти місяці для %(sig)s можуть лише його лідери."
+
+msgid ""
+"Claims of %(sig)s saved – %(n)s new, waiting for approval by a Mining "
+"Officer."
+msgstr ""
+"Заявки %(sig)s збережено – нових: %(n)s, очікують схвалення офіцером з "
+"видобутку."
+
+msgid "The round is already closed."
+msgstr "Раунд уже закрито."
+
+msgid "Claim updated."
+msgstr "Заявку оновлено."
+
+msgid "%(n)s claims of %(sig)s approved."
+msgstr "Схвалено заявок %(sig)s: %(n)s."
+
+msgid "SIG %(sig)s saved."
+msgstr "SIG %(sig)s збережено."
+
+msgid "SIG %(sig)s is now %(state)s."
+msgstr "SIG %(sig)s тепер: %(state)s."
+
+msgid "active"
+msgstr "активний"
+
+msgid "inactive"
+msgstr "неактивний"
+
+msgid "FAT and PAP together."
+msgstr "FAT і PAP разом."
+
+msgid "The leftover window is closed."
+msgstr "Вікно залишкових місяців закрито."
+
+msgid "This moon is not available any more."
+msgstr "Цей місяць більше недоступний."
+
+msgid "This request is already waiting for approval."
+msgstr "Цей запит уже очікує схвалення."
+
+msgid "Request for %(moon)s sent for %(corp)s – an officer will approve it."
+msgstr "Запит на %(moon)s надіслано для %(corp)s – офіцер його схвалить."
+
+msgid "This moon has already been assigned."
+msgstr "Цей місяць уже призначено."
+
+msgid "moon already assigned to another corp"
+msgstr "місяць уже призначено іншій корпорації"
+
+msgid "Moon assigned to %(corp)s."
+msgstr "Місяць призначено %(corp)s."
+
+msgid "Request updated."
+msgstr "Запит оновлено."
+
+msgid "Leftover moons"
+msgstr "Залишкові місяці"
+
+msgid ""
+"Moons that were not distributed in this round. Corps can ask for them until "
+"the next round is opened; an officer approves each request."
+msgstr ""
+"Місяці, які не розподілили в цьому раунді. Корпорації можуть запросити їх до"
+" відкриття наступного раунду; офіцер схвалює кожен запит."
+
+msgid "No leftover moons."
+msgstr "Залишкових місяців немає."
+
+msgid "Assigned"
+msgstr "Призначено"
+
+msgid "Request"
+msgstr "Запросити"
+
+msgid "leftover claim"
+msgstr "запит на залишковий місяць"
+
+msgid "leftover claims"
+msgstr "запити на залишкові місяці"

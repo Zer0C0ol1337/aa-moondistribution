@@ -1,0 +1,1249 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: aa-moondistribution 0.2.4\n"
+"Report-Msgid-Bugs-To: \n"
+"Language-Team: Japanese\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "file larger than 5 MB"
+msgstr "5 MB を超えるファイル"
+
+msgid "not an Excel file (.xlsx)"
+msgstr "Excel ファイル (.xlsx) ではありません"
+
+msgid "not an Excel template of this app"
+msgstr "このアプリの Excel テンプレートではありません"
+
+msgid "template of another round – please use the template of this round"
+msgstr "別のラウンドのテンプレートです – このラウンドのテンプレートを使用してください"
+
+msgid "ticker '%(ticker)s' is not a corp of the alliance"
+msgstr "ティッカー '%(ticker)s' はアライアンスの法人ではありません"
+
+msgid "still in its probation until %(date)s"
+msgstr "%(date)s まで試用期間中です"
+
+msgid "no moon marked with x"
+msgstr "x の印が付いたムーンがありません"
+
+msgid "%(n)s moons marked – at most %(max)s allowed"
+msgstr "%(n)s 個のムーンに印 – 最大 %(max)s 個まで"
+
+msgid "%(n)s marked rows ignored (not in the pool)"
+msgstr "印の付いた %(n)s 行を無視しました（プールにありません）"
+
+msgid "Moons that are up for distribution in this round."
+msgstr "このラウンドで配分されるムーン。"
+
+msgid "Must be after the evaluation start."
+msgstr "評価の開始より後である必要があります。"
+
+msgid "At least one weight must be greater than 0."
+msgstr "少なくとも 1 つの重みは 0 より大きい必要があります。"
+
+msgid "Choose at least one moon."
+msgstr "ムーンを 1 つ以上選んでください。"
+
+msgid "You can choose at most %(n)s moons (you ticked %(count)s)."
+msgstr "選べるのは最大 %(n)s 個です（%(count)s 個にチェックされています）。"
+
+msgid ""
+"EVE alliance ID whose corps may apply and whose refineries are imported."
+msgstr "申請できる法人と、そのリファイナリーをインポートする EVE アライアンスの ID。"
+
+msgid ""
+"Activity rate: share of the corp's characters (EVE member count) that logged"
+" in within the active days."
+msgstr "アクティビティ率: 活動日内にログインした法人のキャラクターの割合（EVE のメンバー数に対して）。"
+
+msgid ""
+"Divide PvP and fleet values by the active members, so small but very active "
+"corps are not outranked by size alone."
+msgstr "PvP とフリートの値をアクティブメンバー数で割ります。小規模でも非常に活発な法人が規模だけで負けないようにするためです。"
+
+msgid "R64 moons are kept by the alliance and never put into a round."
+msgstr "R64 のムーンはアライアンスが保持し、ラウンドに入れることはありません。"
+
+msgid "Max. R32 moons per corp and round. Empty = no limit."
+msgstr "法人・ラウンドごとの R32 ムーンの上限。空欄 = 制限なし。"
+
+msgid "Max. R16 moons per corp and round. Empty = no limit."
+msgstr "法人・ラウンドごとの R16 ムーンの上限。空欄 = 制限なし。"
+
+msgid ""
+"Bonus points if the corp applied in the previous round and got no moon at "
+"all. 0 = off."
+msgstr "前回のラウンドに申請したが、ムーンを 1 つも得られなかった場合のボーナスポイント。0 = 無効。"
+
+msgid ""
+"Bonus points if the corp got moons in the previous round, but no R32. 0 = "
+"off."
+msgstr "前回のラウンドでムーンは得たが R32 はなかった場合のボーナスポイント。0 = 無効。"
+
+msgid "Maximum number of moons a single corp can receive per round."
+msgstr "1 つの法人がラウンドごとに受け取れるムーンの最大数。"
+
+msgid "Maximum number of moons a corp can put on its wishlist."
+msgstr "法人がウィッシュリストに入れられるムーンの最大数。"
+
+msgid ""
+"A player counts as active if one of his characters logged in within this "
+"many days."
+msgstr "プレイヤーは、キャラクターのいずれかがこの日数以内にログインしていればアクティブとみなされます。"
+
+msgid ""
+"Applications stay open this many days after a round is opened, then it is "
+"distributed once."
+msgstr "ラウンドを開いてからこの日数の間は申請を受け付け、その後ラウンドは一度だけ配分されます。"
+
+msgid ""
+"Corps may only apply after they have been in the alliance this many months "
+"(counted from their last join, EVE alliance history). 0 = off."
+msgstr "法人は、このヶ月数以上アライアンスに所属してから申請できます（最後の加入から数え、EVE のアライアンス履歴による）。0 = 無効。"
+
+msgid ""
+"Besides the CEO, also directors (Corptools role data) may apply for their "
+"corp."
+msgstr "CEO に加えて、役員（Corptools の役割データ）も自分の法人のために申請できます。"
+
+msgid "settings"
+msgstr "設定"
+
+msgid "unknown"
+msgstr "不明"
+
+msgid "Moon name, e.g. 'R-ARKN VII - Moon 3'"
+msgstr "ムーン名（例: 'R-ARKN VII - Moon 3'）"
+
+msgid ""
+"Filled automatically from the EVE map data (SDE) – used for the region tabs."
+msgstr "EVE のマップデータ（SDE）から自動入力されます – リージョンのタブに使われます。"
+
+msgid "Refinery structure ID (set automatically by the Corptools import)."
+msgstr "リファイナリー構造物の ID（Corptools のインポートで自動設定）。"
+
+msgid "Corp that currently owns the moon (alliance corp known in AA)."
+msgstr "現在このムーンを所有している法人（AA で把握しているアライアンスの法人）。"
+
+msgid ""
+"Owner as written in the sheet – kept even if the corp is not known in AA."
+msgstr "シートに書かれたとおりの所有者 – AA で法人が不明でもそのまま保持されます。"
+
+msgid ""
+"Ore composition, e.g. [{'ore': 'Zircon', 'percent': 24.5}, ...] – filled by "
+"the scan/sheet import."
+msgstr ""
+"鉱石の構成（例: [{'ore': 'Zircon', 'percent': 24.5}, ...]）– "
+"スキャンまたはシートのインポートで入力されます。"
+
+msgid ""
+"Monthly rental of the moon in ISK (from the owner sheet), shown with the "
+"moon."
+msgstr "ムーンの月額レンタル料（ISK、所有者シートから）。ムーンと一緒に表示されます。"
+
+msgid "Inactive moons are not added to new rounds."
+msgstr "非アクティブなムーンは新しいラウンドに追加されません。"
+
+msgid "Last seen in Corptools import."
+msgstr "Corptools のインポートで最後に確認された日時。"
+
+msgid "Draft"
+msgstr "下書き"
+
+msgid "Applications open"
+msgstr "申請受付中"
+
+msgid "Closed – waiting for evaluation"
+msgstr "締め切り – 評価待ち"
+
+msgid "Distributed"
+msgstr "配分済み"
+
+msgid "e.g. 'Moon Distribution H1/2027'"
+msgstr "例: 'Moon Distribution H1/2027'"
+
+msgid "Set automatically when the round is opened."
+msgstr "ラウンドを開くと自動で設定されます。"
+
+msgid ""
+"Set automatically when the round is opened; the round is distributed once at"
+" this time."
+msgstr "ラウンドを開くと自動で設定されます。この時刻にラウンドは一度だけ配分されます。"
+
+msgid "Start of the activity period that is checked."
+msgstr "確認するアクティビティ期間の開始。"
+
+msgid "End of the activity period that is checked."
+msgstr "確認するアクティビティ期間の終了。"
+
+msgid ""
+"Entered by a Mining Officer (Excel template or 'apply for corp'), not by the"
+" corp itself. If the corp has no player in the Auth, it is rated by PvP and "
+"fleets only."
+msgstr ""
+"マイニングオフィサーが入力します（Excel テンプレートまたは「法人のために申請」）。法人自身による入力ではありません。法人の誰も Auth "
+"に登録していない場合、PvP とフリートだけで評価されます。"
+
+msgid "Member count according to EVE."
+msgstr "EVE によるメンバー数。"
+
+msgid "Characters in the corp that logged in within the active days."
+msgstr "活動日内にログインした法人のキャラクター。"
+
+msgid "Active characters / EVE member count in %."
+msgstr "アクティブなキャラクター / EVE のメンバー数（%）。"
+
+msgid "Weighted activity score before bonuses."
+msgstr "ボーナス前の重み付けアクティビティスコア。"
+
+msgid "Compensation for a bad result in the previous round."
+msgstr "前回のラウンドで結果が悪かったことへの補償。"
+
+msgid "Bonus set by the Mining Officer."
+msgstr "マイニングオフィサーが設定したボーナス。"
+
+msgid "zKillboard could not be reached."
+msgstr "zKillboard に接続できませんでした。"
+
+msgid "No Auth access: active members and activity rate were not rated."
+msgstr "Auth へのアクセスなし: アクティブメンバーとアクティビティ率は評価されませんでした。"
+
+msgid "Which wish of the corp this was."
+msgstr "法人のどの希望だったか。"
+
+msgid "Order in which the moon was assigned."
+msgstr "ムーンが割り当てられた順番。"
+
+msgid "Start of the current alliance membership according to ESI."
+msgstr "ESI による現在のアライアンス所属の開始日。"
+
+msgid "Last successful ESI check."
+msgstr "最後に成功した ESI の確認。"
+
+msgid "Exception: the corp may apply although it is still in its probation."
+msgstr "例外: 試用期間中でも法人は申請できます。"
+
+msgid "corp probation"
+msgstr "法人の試用期間"
+
+msgid "corp probations"
+msgstr "法人の試用期間"
+
+msgid "Display name, e.g. 'SIG G-4'."
+msgstr "表示名（例: 'SIG G-4'）。"
+
+msgid "SIG"
+msgstr "SIG"
+
+msgid "SIGs"
+msgstr "SIG"
+
+msgid "waiting for approval"
+msgstr "承認待ち"
+
+msgid "approved"
+msgstr "承認済み"
+
+msgid "rejected"
+msgstr "却下"
+
+msgid "Why the SIG needs the moon."
+msgstr "SIG がそのムーンを必要とする理由。"
+
+msgid "SIG claim"
+msgstr "SIG の予約"
+
+msgid "SIG claims"
+msgstr "SIG の予約"
+
+msgid "Officer: apply for"
+msgstr "オフィサー: 次の法人のために申請"
+
+msgid "Open"
+msgstr "開く"
+
+msgid "No alliance corps found – check the Alliance ID in the settings."
+msgstr "アライアンスの法人が見つかりません – 設定のアライアンス ID を確認してください。"
+
+msgid "Open settings"
+msgstr "設定を開く"
+
+msgid "Click to sort, Shift+click to add a sort level"
+msgstr "クリックで並べ替え、Shift+クリックで並べ替えレベルを追加"
+
+msgid "Application"
+msgstr "申請"
+
+msgid "Applications until"
+msgstr "申請期限"
+
+msgid "How it works"
+msgstr "仕組み"
+
+msgid ""
+"Tick every moon your corp wants – up to %(max_wishes)s. All ticked moons "
+"count the same: when it is your corp's turn in the distribution, you get the"
+" best of your moons that is still free (rarity first, then share of the "
+"valuable ore). You can change your choice until applications close."
+msgstr ""
+"法人が欲しいムーンすべてにチェックを入れてください – 最大 %(max_wishes)s "
+"個まで。チェックしたムーンはすべて同じ扱いです。配分で法人の番が来ると、まだ空いているムーンの中から最良のものが割り当てられます（まず希少性、次に貴重な鉱石の割合）。申請が締め切られるまで選択は変更できます。"
+
+msgid "moons selected"
+msgstr "個のムーンを選択"
+
+msgid "Too many – untick some moons."
+msgstr "多すぎます – 一部のチェックを外してください。"
+
+msgid "Wanted"
+msgstr "希望"
+
+msgid "Moon"
+msgstr "ムーン"
+
+msgid "Rarity, then best share"
+msgstr "希少性、次に最良の割合"
+
+msgid "Rarity"
+msgstr "希少性"
+
+msgid "Share of the valuable ore"
+msgstr "貴重な鉱石の割合"
+
+msgid "Best %%"
+msgstr "最良 %%"
+
+msgid "Monthly rental (owner sheet)"
+msgstr "月額レンタル（所有者シート）"
+
+msgid "Rental / month"
+msgstr "レンタル / 月"
+
+msgid "Composition"
+msgstr "構成"
+
+msgid "Current owner"
+msgstr "現在の所有者"
+
+msgid "Your selection counts across all region tabs."
+msgstr "あなたの選択はすべてのリージョンのタブに反映されます。"
+
+msgid "Comment (optional)"
+msgstr "コメント（任意）"
+
+msgid "Save application"
+msgstr "申請を保存"
+
+msgid "Cancel"
+msgstr "キャンセル"
+
+msgid "Moon Distribution"
+msgstr "ムーン配分"
+
+msgid "Rounds"
+msgstr "ラウンド"
+
+msgid "New round"
+msgstr "新しいラウンド"
+
+msgid "Moons"
+msgstr "ムーン"
+
+msgid "Corps"
+msgstr "法人"
+
+msgid "Settings"
+msgstr "設定"
+
+msgid "Alliance corps"
+msgstr "アライアンスの法人"
+
+msgid "Update join dates from ESI"
+msgstr "ESI から加入日を更新"
+
+msgid "No alliance ID set."
+msgstr "アライアンス ID が設定されていません。"
+
+msgid ""
+"Probation: corps can apply after %(months)s months in the alliance, counted "
+"from their last join (EVE alliance history)."
+msgstr "試用期間: 法人は最後の加入から数えて %(months)s ヶ月アライアンスに所属すると申請できます（EVE のアライアンス履歴）。"
+
+msgid "Probation is switched off (0 months) – every alliance corp can apply."
+msgstr "試用期間は無効です（0 ヶ月）– アライアンスのすべての法人が申請できます。"
+
+msgid "Change"
+msgstr "変更"
+
+msgid ""
+"Join dates are updated automatically when a round is opened and before it is"
+" distributed."
+msgstr "加入日は、ラウンドを開いたときと配分前に自動で更新されます。"
+
+msgid "Last update"
+msgstr "最終更新"
+
+msgid "Corps without Auth access"
+msgstr "Auth にアクセスできない法人"
+
+msgid ""
+"no player of the corp is registered in the Auth. Such corps can apply via "
+"the Excel template: download it on the round page, send it to the CEO, "
+"import the returned file. They are then rated by PvP and fleets only."
+msgstr ""
+"法人のプレイヤーが Auth に登録されていません。そのような法人は Excel テンプレートで申請できます: "
+"ラウンドのページからダウンロードし、CEO に送り、返送されたファイルをインポートします。その後は PvP とフリートだけで評価されます。"
+
+msgid "Corporation"
+msgstr "法人"
+
+msgid "Members in EVE"
+msgstr "EVE のメンバー数"
+
+msgid "Players with their main in the corp registered in the Auth"
+msgstr "メインキャラクターが法人にあり、Auth に登録されたプレイヤー"
+
+msgid "In the Auth"
+msgstr "Auth 登録者"
+
+msgid "In the alliance since"
+msgstr "アライアンス加入日"
+
+msgid "Probation until"
+msgstr "試用期間の終了日"
+
+msgid "Status"
+msgstr "状態"
+
+msgid "Exception"
+msgstr "例外"
+
+msgid "In probation"
+msgstr "試用期間中"
+
+msgid "No join date from ESI yet – the corp is not blocked."
+msgstr "ESI からの加入日はまだありません – 法人はブロックされていません。"
+
+msgid "Unknown"
+msgstr "不明"
+
+msgid "May apply"
+msgstr "申請可能"
+
+msgid "Remove exception"
+msgstr "例外を削除"
+
+msgid "Reason"
+msgstr "理由"
+
+msgid "Allow"
+msgstr "許可"
+
+msgid "No alliance corps known in AA."
+msgstr "AA で把握しているアライアンスの法人はありません。"
+
+msgid "No alliance configured yet."
+msgstr "アライアンスはまだ設定されていません。"
+
+msgid "Open rounds"
+msgstr "受付中のラウンド"
+
+msgid "moons in the pool"
+msgstr "プール内のムーン"
+
+msgid "applications"
+msgstr "申請"
+
+msgid "activity checked"
+msgstr "アクティビティ確認済み"
+
+msgid "Applications open on"
+msgstr "申請受付開始日"
+
+msgid "applied"
+msgstr "申請済み"
+
+msgid "Change wishlist"
+msgstr "ウィッシュリストを変更"
+
+msgid "Apply"
+msgstr "申請する"
+
+msgid "Only the CEO or a director of a corp can apply."
+msgstr "申請できるのは法人の CEO または役員だけです。"
+
+msgid "There is no open round at the moment."
+msgstr "現在、受付中のラウンドはありません。"
+
+msgid "All rounds"
+msgstr "すべてのラウンド"
+
+msgid "Round"
+msgstr "ラウンド"
+
+msgid "Applications"
+msgstr "申請"
+
+msgid "Application end"
+msgstr "申請終了"
+
+msgid "No rounds yet."
+msgstr "まだラウンドはありません。"
+
+msgid "Add moon"
+msgstr "ムーンを追加"
+
+msgid "Moon name"
+msgstr "ムーン名"
+
+msgid "System"
+msgstr "システム"
+
+msgid "Region"
+msgstr "リージョン"
+
+msgid "Owner corp"
+msgstr "所有者法人"
+
+msgid "Linked to AA corp"
+msgstr "AA の法人と紐付け済み"
+
+msgid "Rental / month (ISK)"
+msgstr "レンタル / 月（ISK）"
+
+msgid "Notes (shown to applicants)"
+msgstr "メモ（申請者に表示）"
+
+msgid "Active (added to new rounds)"
+msgstr "アクティブ（新しいラウンドに追加）"
+
+msgid "Save"
+msgstr "保存"
+
+msgid "Import from Corptools"
+msgstr "Corptools からインポート"
+
+msgid "Add moons / rarity from scans"
+msgstr "スキャンからムーン / 希少性を追加"
+
+msgid "Add manually"
+msgstr "手動で追加"
+
+msgid ""
+"The import takes all Athanors and Tataras of the alliance corps from "
+"Corptools (runs daily)."
+msgstr "インポートは、Corptools からアライアンス法人のすべての Athanor と Tatara を取得します（毎日実行）。"
+
+msgid "Missing rarities are filled automatically from aa-moonmining."
+msgstr "不足している希少性は aa-moonmining から自動で補われます。"
+
+msgid "Paste moon scans or a moon list"
+msgstr "ムーンのスキャンまたはムーンのリストを貼り付け"
+
+msgid ""
+"Paste the copied results of the in-game moon scan (any number of moons at "
+"once) – the rarity is taken from the best ore. A simple list with one moon "
+"per line also works:"
+msgstr ""
+"ゲーム内のムーンスキャンの結果をコピーして貼り付けてください（一度に何個でも）– 希少性は最良の鉱石から取られます。1 行に 1 "
+"つのムーンを書いた単純なリストでも使えます:"
+
+msgid ""
+"Rows copied from your moon sheets work directly (system | planet | moon, "
+"with category and/or ores and shares, or with the owner corp, in any of the "
+"usual layouts) – ores become the moon's composition, a corp name becomes its"
+" current owner. With 'Overwrite' an owner list updates the owners."
+msgstr ""
+"ムーンのシートからコピーした行はそのまま使えます（システム | 惑星 | "
+"ムーン、カテゴリや鉱石と割合を含む、または所有者法人を含む、いずれの一般的な形式でも可）– "
+"鉱石はムーンの構成になり、法人名は現在の所有者になります。「上書き」を選ぶと、所有者のリストで所有者が更新されます。"
+
+msgid "Create missing moons"
+msgstr "不足しているムーンを作成"
+
+msgid "Overwrite rarities that are already set"
+msgstr "設定済みの希少性を上書き"
+
+msgid "Apply scans"
+msgstr "スキャンを適用"
+
+msgid "Take all from aa-moonmining"
+msgstr "aa-moonmining からすべて取得"
+
+msgid "All regions"
+msgstr "すべてのリージョン"
+
+msgid "Other"
+msgstr "その他"
+
+msgid "All"
+msgstr "すべて"
+
+msgid "No rarity"
+msgstr "希少性なし"
+
+msgid "Search moon / system"
+msgstr "ムーン / システムを検索"
+
+msgid "Selected moons"
+msgstr "選択したムーン"
+
+msgid "Set rarity"
+msgstr "希少性を設定"
+
+msgid "Remove rarity"
+msgstr "希少性を削除"
+
+msgid "Activate"
+msgstr "有効にする"
+
+msgid "Deactivate"
+msgstr "無効にする"
+
+msgid "Owner"
+msgstr "所有者"
+
+msgid "Last assigned"
+msgstr "最終割り当て"
+
+msgid "Source"
+msgstr "ソース"
+
+msgid "Active"
+msgstr "アクティブ"
+
+msgid "Sheet / manual"
+msgstr "シート / 手動"
+
+msgid "Sheet"
+msgstr "シート"
+
+msgid "No moons found."
+msgstr "ムーンが見つかりません。"
+
+msgid ""
+"Applications open for %(application_days)s days once the round is opened"
+msgstr "ラウンドを開いてから %(application_days)s 日間申請を受け付けます"
+
+msgid "Activity checked"
+msgstr "アクティビティ確認"
+
+msgid "Edit"
+msgstr "編集"
+
+msgid "Open for applications (%(application_days)s days)"
+msgstr "申請受付を開始（%(application_days)s 日間）"
+
+msgid "Delete this draft?"
+msgstr "この下書きを削除しますか？"
+
+msgid "Delete"
+msgstr "削除"
+
+msgid "Close applications now and distribute?"
+msgstr "今すぐ申請を締め切って配分しますか？"
+
+msgid "Close now & distribute"
+msgstr "今すぐ締め切って配分"
+
+msgid ""
+"Re-run evaluation and distribution? The current result will be replaced."
+msgstr "評価と配分をやり直しますか？ 現在の結果は置き換えられます。"
+
+msgid "Re-run distribution"
+msgstr "配分をやり直す"
+
+msgid ""
+"The distribution failed. An officer can start it again with “Re-run "
+"distribution”."
+msgstr "配分に失敗しました。オフィサーは「配分をやり直す」で再度開始できます。"
+
+msgid "Applications are closed – the distribution is running."
+msgstr "申請は締め切られました – 配分を実行中です。"
+
+msgid "Excel template"
+msgstr "Excel テンプレート"
+
+msgid "Download template"
+msgstr "テンプレートをダウンロード"
+
+msgid "Import filled templates"
+msgstr "記入済みテンプレートをインポート"
+
+msgid ""
+"For corps that cannot log in: the CEO enters the corp ticker and an x next "
+"to the wanted moons and sends the file back. Several files can be imported "
+"at once; the corp is taken from the ticker in the file."
+msgstr ""
+"ログインできない法人向け: CEO が法人のティッカーと、希望するムーンの横に x "
+"を入力し、ファイルを返送します。複数のファイルを一度にインポートでき、法人はファイル内のティッカーから判別されます。"
+
+msgid "Apply / change wishlist for"
+msgstr "申請 / ウィッシュリストの変更（対象）"
+
+msgid "Still in its probation – can apply later"
+msgstr "まだ試用期間中 – 後で申請できます"
+
+msgid "more…"
+msgstr "もっと見る…"
+
+msgid "Ranking"
+msgstr "ランキング"
+
+msgid "Weights"
+msgstr "重み"
+
+msgid "Active members"
+msgstr "アクティブメンバー"
+
+msgid "Activity rate"
+msgstr "アクティビティ率"
+
+msgid "values per active member"
+msgstr "アクティブメンバーあたりの値"
+
+msgid "max. moons per corp"
+msgstr "法人あたりの最大ムーン数"
+
+msgid "max. R32"
+msgstr "最大 R32"
+
+msgid "max. R16"
+msgstr "最大 R16"
+
+msgid "compensation"
+msgstr "補償"
+
+msgid "no moon"
+msgstr "ムーンなし"
+
+msgid "no R32 last round"
+msgstr "前回 R32 なし"
+
+msgid "Each criterion is scaled 0–100 against the best applicant."
+msgstr "各基準は、最良の申請と比べて 0～100 にスケール化されます。"
+
+msgid "Not considered – still in the %(months)s-month probation:"
+msgstr "考慮されない – まだ %(months)s ヶ月の試用期間中:"
+
+msgid "Kills"
+msgstr "キル"
+
+msgid "Active players / players registered in the Auth"
+msgstr "アクティブプレイヤー / Auth に登録されたプレイヤー"
+
+msgid "Active / members"
+msgstr "アクティブ / メンバー"
+
+msgid "Active characters / EVE member count"
+msgstr "アクティブキャラクター / EVE のメンバー数"
+
+msgid "Fleets"
+msgstr "フリート"
+
+msgid "Activity"
+msgstr "アクティビティ"
+
+msgid "Bonus"
+msgstr "ボーナス"
+
+msgid "Score"
+msgstr "スコア"
+
+msgid ""
+"No Auth access: rated by PvP and fleets only, active members and activity "
+"rate were not rated"
+msgstr "Auth へのアクセスなし: PvP とフリートだけで評価され、アクティブメンバーとアクティビティ率は評価されませんでした"
+
+msgid "zKillboard not reachable"
+msgstr "zKillboard に接続できません"
+
+msgid "Compensation for the previous round"
+msgstr "前回のラウンドへの補償"
+
+msgid "No applications."
+msgstr "申請はありません。"
+
+msgid "Bonus points"
+msgstr "ボーナスポイント"
+
+msgid ""
+"Extra points on top of the activity score, e.g. for corps that got little "
+"last time. Corps that did badly in the previous round also get an automatic "
+"compensation bonus."
+msgstr ""
+"アクティビティスコアに加算される追加ポイント。例えば前回あまり得られなかった法人向けです。前回のラウンドで結果が悪かった法人には、自動で補償ボーナスも付与されます。"
+
+msgid "No manual bonuses."
+msgstr "手動ボーナスはありません。"
+
+msgid "Reason (visible to everyone)"
+msgstr "理由（全員に表示）"
+
+msgid "Save bonus"
+msgstr "ボーナスを保存"
+
+msgid "Reserved for SIGs"
+msgstr "SIG 向けに予約済み"
+
+msgid "%(n)s claim waiting for approval"
+msgstr "%(n)s 件の予約が承認待ち"
+
+msgid "SIG page"
+msgstr "SIG ページ"
+
+msgid "None approved yet."
+msgstr "まだ承認されたものはありません。"
+
+msgid ""
+"Waiting claims count only after approval – unapproved claims are distributed"
+" normally."
+msgstr "承認待ちの予約は承認後にのみ数えられます – 未承認の予約は通常どおり配分されます。"
+
+msgid "Number of corps that have this moon on their wishlist"
+msgstr "このムーンをウィッシュリストに入れている法人の数"
+
+msgid "Assigned to"
+msgstr "割り当て先"
+
+msgid "Reserved for a SIG – not distributed"
+msgstr "SIG 向けに予約済み – 配分されません"
+
+msgid "SIG claim waiting for approval"
+msgstr "SIG の予約が承認待ち"
+
+msgid "No moons in this round."
+msgstr "このラウンドにムーンはありません。"
+
+msgid "Your applications"
+msgstr "あなたの申請"
+
+msgid ""
+"Applications of corps in their probation are not considered in the "
+"distribution."
+msgstr "試用期間中の法人の申請は配分で考慮されません。"
+
+msgid "Entered by a Mining Officer (Excel template or apply for corp)"
+msgstr "マイニングオフィサーが入力（Excel テンプレートまたは法人のために申請）"
+
+msgid "entered by officer"
+msgstr "オフィサーが入力"
+
+msgid "by"
+msgstr "入力者:"
+
+msgid ""
+"%(ingame)s members in EVE · %(total)s in the Auth · %(active)s active "
+"players"
+msgstr "EVE のメンバー %(ingame)s · Auth 登録 %(total)s · アクティブプレイヤー %(active)s"
+
+msgid "Withdraw this application?"
+msgstr "この申請を取り下げますか？"
+
+msgid "Withdraw"
+msgstr "取り下げ"
+
+msgid "Edit round"
+msgstr "ラウンドを編集"
+
+msgid "Name"
+msgstr "名前"
+
+msgid "Description (shown to the corps)"
+msgstr "説明（法人に表示）"
+
+msgid ""
+"The application phase starts when you open the round and lasts "
+"%(application_days)s days. Afterwards the round is evaluated and distributed"
+" automatically – exactly once."
+msgstr ""
+"申請期間はラウンドを開いたときに始まり、%(application_days)s "
+"日間続きます。その後、ラウンドは自動的に評価され、一度だけ配分されます。"
+
+msgid "Activity period from"
+msgstr "アクティビティ期間の開始"
+
+msgid "Activity period to"
+msgstr "アクティビティ期間の終了"
+
+msgid "Moons in this round"
+msgstr "このラウンドのムーン"
+
+msgid "None"
+msgstr "なし"
+
+msgid "All in %(region)s"
+msgstr "%(region)s のすべて"
+
+msgid "None in %(region)s"
+msgstr "%(region)s にはなし"
+
+msgid "No active moons yet."
+msgstr "アクティブなムーンはまだありません。"
+
+msgid "Import or add moons"
+msgstr "ムーンをインポートまたは追加"
+
+msgid "Alliance"
+msgstr "アライアンス"
+
+msgid "Alliance ID"
+msgstr "アライアンス ID"
+
+msgid "corps known in AA"
+msgstr "AA で把握している法人"
+
+msgid "Probation (months)"
+msgstr "試用期間（ヶ月）"
+
+msgid "Corps, join dates and exceptions"
+msgstr "法人、加入日、例外"
+
+msgid ""
+"Each criterion is scaled 0–100 against the best applicant, then the weighted"
+" average gives the score. Weight 0 = criterion ignored."
+msgstr "各基準は最良の申請と比べて 0～100 にスケール化され、その加重平均がスコアになります。重み 0 = その基準は無視されます。"
+
+msgid ""
+"Active members = number of players (AA users with their main in the corp) "
+"who logged in recently – favours big corps. Activity rate = share of all "
+"characters in the corp (EVE member count) that logged in recently – favours "
+"corps where most members are really active, regardless of size."
+msgstr ""
+"アクティブメンバー = 最近ログインしたプレイヤー数（メインキャラクターが法人にある AA ユーザー）– 大規模な法人に有利です。アクティビティ率 = "
+"最近ログインした法人の全キャラクターの割合（EVE のメンバー数）– 規模に関係なく、大半のメンバーが実際に活発な法人に有利です。"
+
+msgid "Per active member (helps small corps)"
+msgstr "アクティブメンバーあたり（小規模法人を助けます）"
+
+msgid "Rules"
+msgstr "ルール"
+
+msgid "Application phase (days)"
+msgstr "申請期間（日）"
+
+msgid "Starts when you open a round, then it is distributed once."
+msgstr "ラウンドを開いたときに始まり、その後ラウンドは一度だけ配分されます。"
+
+msgid "Max. moons per corp"
+msgstr "法人あたりの最大ムーン数"
+
+msgid "Max. wishes per application"
+msgstr "申請ごとの最大希望数"
+
+msgid "Active = login within days"
+msgstr "アクティブ = この日数以内のログイン"
+
+msgid "Directors may apply too"
+msgstr "役員も申請できる"
+
+msgid "Fairness"
+msgstr "公平性"
+
+msgid "Exclude R64 moons"
+msgstr "R64 のムーンを除外"
+
+msgid "Max. R32 per corp"
+msgstr "法人あたりの最大 R32"
+
+msgid "Max. R16 per corp"
+msgstr "法人あたりの最大 R16"
+
+msgid "Bonus: no moon last round"
+msgstr "ボーナス: 前回ムーンなし"
+
+msgid "Bonus: no R32 last round"
+msgstr "ボーナス: 前回 R32 なし"
+
+msgid ""
+"Bonus points are added to the score (0–100). Manual bonuses per corp are set"
+" on the round page. For small corps also consider “Per active member” in the"
+" weights."
+msgstr ""
+"ボーナスポイントはスコア（0～100）に加算されます。法人ごとの手動ボーナスはラウンドのページで設定します。小規模法人の場合は、重みの「アクティブメンバーあたり」も検討してください。"
+
+msgid "Save settings"
+msgstr "設定を保存"
+
+msgid "Claim moons for %(sig)s"
+msgstr "%(sig)s のためにムーンを予約"
+
+msgid ""
+"Tick the moons the SIG needs for this round. New and changed claims wait for"
+" a Mining Officer's approval; approved moons are not distributed. Unticking "
+"a moon withdraws the claim. Moons another SIG already claimed can't be "
+"ticked."
+msgstr ""
+"このラウンドで SIG "
+"が必要とするムーンにチェックを入れてください。新規および変更された予約はマイニングオフィサーの承認を待ちます。承認されたムーンは配分されません。チェックを外すと予約は取り下げられます。他の"
+" SIG がすでに予約したムーンはチェックできません。"
+
+msgid "Claim"
+msgstr "予約"
+
+msgid "claimed by %(sig)s"
+msgstr "%(sig)s が予約済み"
+
+msgid "Reason (for the Mining Officers)"
+msgstr "理由（マイニングオフィサー向け）"
+
+msgid "Save claims"
+msgstr "予約を保存"
+
+msgid ""
+"SIGs (e.g. G-4) can reserve moons for a round before it is distributed. The "
+"SIG leaders tick the moons, a Mining Officer approves them. Approved moons "
+"are taken out of the distribution and can't be applied for."
+msgstr ""
+"SIG（例: G-4）は、ラウンドが配分される前にムーンを予約できます。SIG "
+"のリーダーがムーンにチェックを入れ、マイニングオフィサーが承認します。承認されたムーンは配分から外され、申請することはできません。"
+
+msgid "Decision"
+msgstr "判断"
+
+msgid "Note (optional)"
+msgstr "メモ（任意）"
+
+msgid "Approve"
+msgstr "承認"
+
+msgid "Reject"
+msgstr "却下"
+
+msgid "Approve all waiting claims of %(sig)s"
+msgstr "%(sig)s の承認待ちの予約をすべて承認"
+
+msgid ""
+"No round in preparation or open for applications – SIGs can claim moons as "
+"soon as a round is created."
+msgstr "準備中または申請受付中のラウンドはありません – ラウンドが作成されるとすぐに SIG はムーンを予約できます。"
+
+msgid "Manage SIGs"
+msgstr "SIG を管理"
+
+msgid ""
+"A SIG is an AA group. Its group leaders (Group Management → leaders) may "
+"claim moons for it."
+msgstr "SIG は AA のグループです。そのグループリーダー（グループ管理 → リーダー）がムーンを予約できます。"
+
+msgid "AA group"
+msgstr "AA グループ"
+
+msgid "no group leader set"
+msgstr "グループリーダーが設定されていません"
+
+msgid "No SIGs yet."
+msgstr "まだ SIG はありません。"
+
+msgid "AA group …"
+msgstr "AA グループ …"
+
+msgid "Display name, e.g. SIG G-4"
+msgstr "表示名（例: SIG G-4）"
+
+msgid "Add as SIG"
+msgstr "SIG として追加"
+
+msgid ""
+"The task queue is not reachable right now – please try again in a few "
+"minutes."
+msgstr "タスクキューに現在接続できません – 数分後にもう一度お試しください。"
+
+msgid "Applications for this round are not open."
+msgstr "このラウンドの申請は受け付けていません。"
+
+msgid ""
+"%(corp)s has been in the alliance since %(joined)s – corps can apply after "
+"%(months)s months, i.e. from %(end)s."
+msgstr ""
+"%(corp)s は %(joined)s からアライアンスに所属しています – 法人は %(months)s ヶ月後、つまり %(end)s "
+"から申請できます。"
+
+msgid "Officers can make an exception on the Corps page."
+msgstr "オフィサーは法人のページで例外を設定できます。"
+
+msgid "Application for %(corp)s saved."
+msgstr "%(corp)s の申請を保存しました。"
+
+msgid "The round is no longer open."
+msgstr "このラウンドは受付を終了しています。"
+
+msgid "Application withdrawn."
+msgstr "申請を取り下げました。"
+
+msgid "Round created as draft. Open it when everything is set."
+msgstr "ラウンドを下書きとして作成しました。準備が整ったら開いてください。"
+
+msgid "A distributed round can't be edited anymore."
+msgstr "配分済みのラウンドは編集できません。"
+
+msgid "Round saved."
+msgstr "ラウンドを保存しました。"
+
+msgid "Add at least one moon to the round first."
+msgstr "まず、ラウンドにムーンを 1 つ以上追加してください。"
+
+msgid ""
+"Round is open for applications until %(end)s EVE time – then it is "
+"distributed automatically."
+msgstr "ラウンドは EVE 時間の %(end)s まで申請を受け付けます – その後自動的に配分されます。"
+
+msgid "Applications closed – distribution is running, reload in a moment."
+msgstr "申請は締め切られました – 配分を実行中です。少し後に再読み込みしてください。"
+
+msgid ""
+"The round is closed; start the distribution with 'Re-run distribution' "
+"later."
+msgstr "ラウンドは締め切られました。後で「配分をやり直す」から配分を開始してください。"
+
+msgid "Distribution restarted – reload in a moment."
+msgstr "配分を再開しました – 少し後に再読み込みしてください。"
+
+msgid "Draft deleted."
+msgstr "下書きを削除しました。"
+
+msgid "The round is already distributed – bonuses can't be changed anymore."
+msgstr "ラウンドは配分済みのため、ボーナスは変更できません。"
+
+msgid "Bonus saved."
+msgstr "ボーナスを保存しました。"
+
+msgid "Bonus removed."
+msgstr "ボーナスを削除しました。"
+
+msgid "Please choose a corp of the alliance."
+msgstr "アライアンスの法人を選んでください。"
+
+msgid "No moons selected."
+msgstr "ムーンが選択されていません。"
+
+msgid "Rarity set for %(n)s moons."
+msgstr "%(n)s 個のムーンに希少性を設定しました。"
+
+msgid "%(n)s moons updated."
+msgstr "%(n)s 個のムーンを更新しました。"
+
+msgid "Unknown action."
+msgstr "不明な操作です。"
+
+msgid "No moons recognised in the pasted text."
+msgstr "貼り付けられたテキストにムーンは認識されませんでした。"
+
+msgid "Import started – you get a notification with the result in a moment."
+msgstr "インポートを開始しました – まもなく結果の通知が届きます。"
+
+msgid "Moon saved."
+msgstr "ムーンを保存しました。"
+
+msgid ""
+"Import from Corptools started – you get a notification with the result."
+msgstr "Corptools からのインポートを開始しました – 結果の通知が届きます。"
+
+msgid "Settings saved."
+msgstr "設定を保存しました。"
+
+msgid "%(corp)s may apply despite its probation."
+msgstr "%(corp)s は試用期間中でも申請できます。"
+
+msgid "Exception for %(corp)s removed."
+msgstr "%(corp)s の例外を削除しました。"
+
+msgid ""
+"Join dates are being updated from ESI – you get a notification when done."
+msgstr "加入日を ESI から更新中です – 完了したら通知が届きます。"
+
+msgid "Please choose at least one file."
+msgstr "ファイルを 1 つ以上選んでください。"
+
+msgid "%(file)s: application of %(corp)s with %(n)s moons saved."
+msgstr "%(file)s: %(corp)s の申請（ムーン %(n)s 個）を保存しました。"
+
+msgid "%(file)s: not imported – %(reason)s"
+msgstr "%(file)s: インポートされませんでした – %(reason)s"
+
+msgid "You do not lead a SIG."
+msgstr "あなたは SIG のリーダーではありません。"
+
+msgid "Only the leaders of %(sig)s can claim moons for it."
+msgstr "%(sig)s のリーダーだけがそのためにムーンを予約できます。"
+
+msgid ""
+"Claims of %(sig)s saved – %(n)s new, waiting for approval by a Mining "
+"Officer."
+msgstr "%(sig)s の予約を保存しました – 新規 %(n)s 件、マイニングオフィサーの承認待ちです。"
+
+msgid "The round is already closed."
+msgstr "ラウンドはすでに締め切られています。"
+
+msgid "Claim updated."
+msgstr "予約を更新しました。"
+
+msgid "%(n)s claims of %(sig)s approved."
+msgstr "%(sig)s の予約 %(n)s 件を承認しました。"
+
+msgid "SIG %(sig)s saved."
+msgstr "SIG %(sig)s を保存しました。"
+
+msgid "SIG %(sig)s is now %(state)s."
+msgstr "SIG %(sig)s は今 %(state)s です。"
+
+msgid "active"
+msgstr "有効"
+
+msgid "inactive"
+msgstr "無効"
+
+msgid "FAT and PAP together."
+msgstr "FAT と PAP の合計。"
+
+msgid "The leftover window is closed."
+msgstr "残りムーンの受付期間は終了しています。"
+
+msgid "This moon is not available any more."
+msgstr "このムーンはもう利用できません。"
+
+msgid "This request is already waiting for approval."
+msgstr "この申請はすでに承認待ちです。"
+
+msgid "Request for %(moon)s sent for %(corp)s – an officer will approve it."
+msgstr "%(corp)s の %(moon)s への申請を送信しました – オフィサーが承認します。"
+
+msgid "This moon has already been assigned."
+msgstr "このムーンはすでに割り当て済みです。"
+
+msgid "moon already assigned to another corp"
+msgstr "ムーンはすでに別の法人に割り当て済み"
+
+msgid "Moon assigned to %(corp)s."
+msgstr "%(corp)s にムーンを割り当てました。"
+
+msgid "Request updated."
+msgstr "申請を更新しました。"
+
+msgid "Leftover moons"
+msgstr "残りムーン"
+
+msgid ""
+"Moons that were not distributed in this round. Corps can ask for them until "
+"the next round is opened; an officer approves each request."
+msgstr "このラウンドで配分されなかったムーン。次のラウンドが開かれるまで法人は申請でき、オフィサーが申請ごとに承認します。"
+
+msgid "No leftover moons."
+msgstr "残りムーンはありません。"
+
+msgid "Assigned"
+msgstr "割り当て済み"
+
+msgid "Request"
+msgstr "申請"
+
+msgid "leftover claim"
+msgstr "残りムーンの申請"
+
+msgid "leftover claims"
+msgstr "残りムーンの申請"

@@ -15,7 +15,7 @@
         {% csrf_token %}
         <input type="hidden" name="moon_ids" id="moon-ids">
         <p class="mb-2">
-            <span class="badge text-bg-primary" id="md-selected-count">{{ selected_count }}</span> / {{ max_wishes }}
+            <span class="badge text-bg-primary" id="md-selected-count">{{ selected_count }}</span> / {% if max_wishes >= 32767 %}∞{% else %}{{ max_wishes }}{% endif %}
             {% translate "moons selected" %}
             <span class="text-danger small ms-2 d-none" id="md-too-many">{% translate "Too many – untick some moons." %}</span>
         </p>
@@ -74,7 +74,7 @@
 {% block extra_script %}
     {{ block.super }}
     // Live counter of ticked moons (all region tabs) and warning above the limit
-    const mdMax = {{ max_wishes }};
+    const mdMax = {% if max_wishes >= 32767 %}Infinity{% else %}{{ max_wishes }}{% endif %};
     const mdCount = function () {
         const n = document.querySelectorAll(".md-wish:checked").length;
         document.getElementById("md-selected-count").textContent = n;

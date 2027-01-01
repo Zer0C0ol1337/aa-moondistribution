@@ -25,6 +25,10 @@ class General(models.Model):
         )
 
 
+# Value of max_wishes that means "no limit" (the largest PositiveSmallIntegerField value).
+WISHES_UNLIMITED = 32767
+
+
 class DistributionSettings(SingletonModel):
     """Singleton with all settings that the Mining Officer can change in the UI."""
 
@@ -102,8 +106,8 @@ class DistributionSettings(SingletonModel):
         help_text=_("Maximum number of moons a single corp can receive per round."),
     )
     max_wishes = models.PositiveSmallIntegerField(
-        default=10, validators=[MinValueValidator(1)],
-        help_text=_("Maximum number of moons a corp can put on its wishlist."),
+        default=WISHES_UNLIMITED, validators=[MinValueValidator(1)],
+        help_text=_("Maximum number of moons a corp can put on its wishlist. 32767 = no limit."),
     )
     active_days = models.PositiveSmallIntegerField(
         default=30, validators=[MinValueValidator(1)],
@@ -642,3 +646,44 @@ class SigClaim(models.Model):
     def __str__(self):
         return f"{self.sig} – {self.moon} ({self.round})"
 
+
+
+class LeftoverClaim(models.Model):
+    """A corp asks for a moon that was not distributed in the last round. An officer approves it, then the moon is assigned."""
+
+    class Status(models.TextChoices):
+        PENDING = "pending", _("waiting for approval")
+        APPROVED = "approved", _("approved")
+        REJECTED = "rejected", _("rejected")
+
+    # the distributed round the moon was left over in
+    round = models.ForeignKey(Round, on_delete=models.CASCADE, related_name="leftover_claims")
+    moon = models.ForeignKey(Moon, on_delete=models.CASCADE, related_name="+")
+    corporation = models.ForeignKey(EveCorporationInfo, on_delete=models.CASCADE, related_name="+")
+    status = models.CharField(max_length=10, choices=Status.choices, default=Status.PENDING)
+    requested_by = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True, related_name="+")
+    decided_by = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True, related_name="+")
+    decision_note = models.CharField(max_length=255, blank=True, default="")
+    created_at = models.DateTimeField(auto_now_add=True)
+    decided_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        default_permissions = ()
+        ordering = ["created_at"]
+        constraints = [
+            # a leftover moon is assigned at most once
+            models.UniqueConstraint(
+                fields=["moon"], condition=models.Q(status="approved"),
+                name="moondist_one_approved_leftover_per_moon",
+            ),
+            # a corp has at most one open request per moon
+            models.UniqueConstraint(
+                fields=["moon", "corporation"], condition=models.Q(status="pending"),
+                name="moondist_one_pending_leftover_per_corp",
+            ),
+        ]
+        verbose_name = _("leftover claim")
+        verbose_name_plural = _("leftover claims")
+
+    def __str__(self):
+        return f"{self.corporation} – {self.moon} ({self.round})"

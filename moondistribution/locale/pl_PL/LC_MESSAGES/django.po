@@ -1,0 +1,1338 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: aa-moondistribution 0.2.4\n"
+"Report-Msgid-Bugs-To: \n"
+"Language-Team: Polish\n"
+"Language: pl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "file larger than 5 MB"
+msgstr "plik większy niż 5 MB"
+
+msgid "not an Excel file (.xlsx)"
+msgstr "to nie jest plik Excel (.xlsx)"
+
+msgid "not an Excel template of this app"
+msgstr "to nie jest szablon Excel tej aplikacji"
+
+msgid "template of another round – please use the template of this round"
+msgstr "szablon z innej rundy – użyj szablonu tej rundy"
+
+msgid "ticker '%(ticker)s' is not a corp of the alliance"
+msgstr "ticker '%(ticker)s' nie należy do korporacji sojuszu"
+
+msgid "still in its probation until %(date)s"
+msgstr "nadal w okresie próbnym do %(date)s"
+
+msgid "no moon marked with x"
+msgstr "żaden księżyc nie oznaczony x"
+
+msgid "%(n)s moons marked – at most %(max)s allowed"
+msgstr "oznaczono %(n)s księżyców – dozwolone najwyżej %(max)s"
+
+msgid "%(n)s marked rows ignored (not in the pool)"
+msgstr "pominięto %(n)s oznaczonych wierszy (nie ma ich w puli)"
+
+msgid "Moons that are up for distribution in this round."
+msgstr "Księżyce przeznaczone do podziału w tej rundzie."
+
+msgid "Must be after the evaluation start."
+msgstr "Musi być późniejsza niż początek oceny."
+
+msgid "At least one weight must be greater than 0."
+msgstr "Przynajmniej jedna waga musi być większa od 0."
+
+msgid "Choose at least one moon."
+msgstr "Wybierz przynajmniej jeden księżyc."
+
+msgid "You can choose at most %(n)s moons (you ticked %(count)s)."
+msgstr "Możesz wybrać najwyżej %(n)s księżyców (zaznaczono %(count)s)."
+
+msgid ""
+"EVE alliance ID whose corps may apply and whose refineries are imported."
+msgstr ""
+"ID sojuszu EVE, którego korporacje mogą składać wnioski, a którego rafinerie"
+" są importowane."
+
+msgid ""
+"Activity rate: share of the corp's characters (EVE member count) that logged"
+" in within the active days."
+msgstr ""
+"Wskaźnik aktywności: udział postaci korporacji (liczba członków w EVE), "
+"które logowały się w dniach aktywności."
+
+msgid ""
+"Divide PvP and fleet values by the active members, so small but very active "
+"corps are not outranked by size alone."
+msgstr ""
+"Dzieli wartości PvP i floty przez liczbę aktywnych członków, aby małe, ale "
+"bardzo aktywne korporacje nie przegrywały tylko przez rozmiar."
+
+msgid "R64 moons are kept by the alliance and never put into a round."
+msgstr "Księżyce R64 zostają w sojuszu i nigdy nie trafiają do rundy."
+
+msgid "Max. R32 moons per corp and round. Empty = no limit."
+msgstr "Maks. księżyców R32 na korporację i rundę. Puste = bez limitu."
+
+msgid "Max. R16 moons per corp and round. Empty = no limit."
+msgstr "Maks. księżyców R16 na korporację i rundę. Puste = bez limitu."
+
+msgid ""
+"Bonus points if the corp applied in the previous round and got no moon at "
+"all. 0 = off."
+msgstr ""
+"Punkty bonusowe, jeśli korporacja składała wniosek w poprzedniej rundzie i "
+"nie dostała żadnego księżyca. 0 = wyłączone."
+
+msgid ""
+"Bonus points if the corp got moons in the previous round, but no R32. 0 = "
+"off."
+msgstr ""
+"Punkty bonusowe, jeśli korporacja dostała księżyce w poprzedniej rundzie, "
+"ale bez R32. 0 = wyłączone."
+
+msgid "Maximum number of moons a single corp can receive per round."
+msgstr ""
+"Maksymalna liczba księżyców, jaką jedna korporacja może otrzymać w rundzie."
+
+msgid "Maximum number of moons a corp can put on its wishlist."
+msgstr ""
+"Maksymalna liczba księżyców, jaką korporacja może umieścić na liście życzeń."
+
+msgid ""
+"A player counts as active if one of his characters logged in within this "
+"many days."
+msgstr ""
+"Gracz jest aktywny, jeśli jedna z jego postaci logowała się w ciągu tylu "
+"dni."
+
+msgid ""
+"Applications stay open this many days after a round is opened, then it is "
+"distributed once."
+msgstr ""
+"Wnioski pozostają otwarte tyle dni po otwarciu rundy, a potem runda zostaje "
+"rozdzielona jeden raz."
+
+msgid ""
+"Corps may only apply after they have been in the alliance this many months "
+"(counted from their last join, EVE alliance history). 0 = off."
+msgstr ""
+"Korporacje mogą składać wnioski dopiero po tylu miesiącach w sojuszu "
+"(liczonych od ostatniego dołączenia, historia sojuszy EVE). 0 = wyłączone."
+
+msgid ""
+"Besides the CEO, also directors (Corptools role data) may apply for their "
+"corp."
+msgstr ""
+"Oprócz prezesa wniosek za swoją korporację mogą składać także dyrektorzy "
+"(dane ról Corptools)."
+
+msgid "settings"
+msgstr "ustawienia"
+
+msgid "unknown"
+msgstr "nieznane"
+
+msgid "Moon name, e.g. 'R-ARKN VII - Moon 3'"
+msgstr "Nazwa księżyca, np. 'R-ARKN VII - Moon 3'"
+
+msgid ""
+"Filled automatically from the EVE map data (SDE) – used for the region tabs."
+msgstr ""
+"Uzupełniane automatycznie z danych mapy EVE (SDE) – używane w zakładkach "
+"regionów."
+
+msgid "Refinery structure ID (set automatically by the Corptools import)."
+msgstr ""
+"ID struktury rafinerii (ustawiane automatycznie przez import Corptools)."
+
+msgid "Corp that currently owns the moon (alliance corp known in AA)."
+msgstr ""
+"Korporacja, która obecnie posiada księżyc (korporacja sojuszu znana w AA)."
+
+msgid ""
+"Owner as written in the sheet – kept even if the corp is not known in AA."
+msgstr ""
+"Właściciel zapisany w arkuszu – zachowywany, nawet gdy korporacja nie jest "
+"znana w AA."
+
+msgid ""
+"Ore composition, e.g. [{'ore': 'Zircon', 'percent': 24.5}, ...] – filled by "
+"the scan/sheet import."
+msgstr ""
+"Skład rudy, np. [{'ore': 'Zircon', 'percent': 24.5}, ...] – uzupełniany "
+"przez import skanu lub arkusza."
+
+msgid ""
+"Monthly rental of the moon in ISK (from the owner sheet), shown with the "
+"moon."
+msgstr ""
+"Miesięczny czynsz za księżyc w ISK (z arkusza właściciela), wyświetlany przy"
+" księżycu."
+
+msgid "Inactive moons are not added to new rounds."
+msgstr "Nieaktywne księżyce nie są dodawane do nowych rund."
+
+msgid "Last seen in Corptools import."
+msgstr "Ostatnio widziany w imporcie Corptools."
+
+msgid "Draft"
+msgstr "Szkic"
+
+msgid "Applications open"
+msgstr "Wnioski otwarte"
+
+msgid "Closed – waiting for evaluation"
+msgstr "Zamknięte – oczekuje na ocenę"
+
+msgid "Distributed"
+msgstr "Rozdzielona"
+
+msgid "e.g. 'Moon Distribution H1/2027'"
+msgstr "np. 'Moon Distribution H1/2027'"
+
+msgid "Set automatically when the round is opened."
+msgstr "Ustawiane automatycznie przy otwarciu rundy."
+
+msgid ""
+"Set automatically when the round is opened; the round is distributed once at"
+" this time."
+msgstr ""
+"Ustawiane automatycznie przy otwarciu rundy; w tym czasie runda zostaje "
+"rozdzielona jeden raz."
+
+msgid "Start of the activity period that is checked."
+msgstr "Początek sprawdzanego okresu aktywności."
+
+msgid "End of the activity period that is checked."
+msgstr "Koniec sprawdzanego okresu aktywności."
+
+msgid ""
+"Entered by a Mining Officer (Excel template or 'apply for corp'), not by the"
+" corp itself. If the corp has no player in the Auth, it is rated by PvP and "
+"fleets only."
+msgstr ""
+"Wprowadzane przez oficera górniczego (szablon Excel lub „złóż wniosek za "
+"korporację”), nie przez samą korporację. Jeśli korporacja nie ma gracza w "
+"Auth, jest oceniana tylko na podstawie PvP i flot."
+
+msgid "Member count according to EVE."
+msgstr "Liczba członków według EVE."
+
+msgid "Characters in the corp that logged in within the active days."
+msgstr "Postacie korporacji, które logowały się w dniach aktywności."
+
+msgid "Active characters / EVE member count in %."
+msgstr "Aktywne postacie / liczba członków EVE w %."
+
+msgid "Weighted activity score before bonuses."
+msgstr "Ważony wynik aktywności przed bonusami."
+
+msgid "Compensation for a bad result in the previous round."
+msgstr "Rekompensata za słaby wynik w poprzedniej rundzie."
+
+msgid "Bonus set by the Mining Officer."
+msgstr "Bonus ustawiony przez oficera górniczego."
+
+msgid "zKillboard could not be reached."
+msgstr "Nie udało się połączyć z zKillboard."
+
+msgid "No Auth access: active members and activity rate were not rated."
+msgstr ""
+"Brak dostępu do Auth: aktywni członkowie i wskaźnik aktywności nie zostały "
+"ocenione."
+
+msgid "Which wish of the corp this was."
+msgstr "Które życzenie korporacji to było."
+
+msgid "Order in which the moon was assigned."
+msgstr "Kolejność, w jakiej przydzielono księżyc."
+
+msgid "Start of the current alliance membership according to ESI."
+msgstr "Początek obecnego członkostwa w sojuszu według ESI."
+
+msgid "Last successful ESI check."
+msgstr "Ostatnie udane sprawdzenie ESI."
+
+msgid "Exception: the corp may apply although it is still in its probation."
+msgstr ""
+"Wyjątek: korporacja może złożyć wniosek, mimo że nadal jest w okresie "
+"próbnym."
+
+msgid "corp probation"
+msgstr "okres próbny korporacji"
+
+msgid "corp probations"
+msgstr "okresy próbne korporacji"
+
+msgid "Display name, e.g. 'SIG G-4'."
+msgstr "Nazwa wyświetlana, np. 'SIG G-4'."
+
+msgid "SIG"
+msgstr "SIG"
+
+msgid "SIGs"
+msgstr "SIG-y"
+
+msgid "waiting for approval"
+msgstr "oczekuje na zatwierdzenie"
+
+msgid "approved"
+msgstr "zatwierdzone"
+
+msgid "rejected"
+msgstr "odrzucone"
+
+msgid "Why the SIG needs the moon."
+msgstr "Dlaczego SIG potrzebuje księżyca."
+
+msgid "SIG claim"
+msgstr "Rezerwacja SIG"
+
+msgid "SIG claims"
+msgstr "Rezerwacje SIG"
+
+msgid "Officer: apply for"
+msgstr "Oficer: złóż wniosek za"
+
+msgid "Open"
+msgstr "Otwórz"
+
+msgid "No alliance corps found – check the Alliance ID in the settings."
+msgstr ""
+"Nie znaleziono korporacji sojuszu – sprawdź ID sojuszu w ustawieniach."
+
+msgid "Open settings"
+msgstr "Otwórz ustawienia"
+
+msgid "Click to sort, Shift+click to add a sort level"
+msgstr "Kliknij, aby sortować, Shift+kliknięcie, aby dodać poziom sortowania"
+
+msgid "Application"
+msgstr "Wniosek"
+
+msgid "Applications until"
+msgstr "Wnioski do"
+
+msgid "How it works"
+msgstr "Jak to działa"
+
+msgid ""
+"Tick every moon your corp wants – up to %(max_wishes)s. All ticked moons "
+"count the same: when it is your corp's turn in the distribution, you get the"
+" best of your moons that is still free (rarity first, then share of the "
+"valuable ore). You can change your choice until applications close."
+msgstr ""
+"Zaznacz wszystkie księżyce, których potrzebuje twoja korporacja – do "
+"%(max_wishes)s. Wszystkie zaznaczone księżyce liczą się tak samo: gdy "
+"przyjdzie kolej twojej korporacji w podziale, dostaje najlepszy z jeszcze "
+"wolnych księżyców (najpierw rzadkość, potem udział cennej rudy). Wybór można"
+" zmieniać do zamknięcia wniosków."
+
+msgid "moons selected"
+msgstr "wybrane księżyce"
+
+msgid "Too many – untick some moons."
+msgstr "Za dużo – odznacz niektóre księżyce."
+
+msgid "Wanted"
+msgstr "Pożądany"
+
+msgid "Moon"
+msgstr "Księżyc"
+
+msgid "Rarity, then best share"
+msgstr "Rzadkość, potem najlepszy udział"
+
+msgid "Rarity"
+msgstr "Rzadkość"
+
+msgid "Share of the valuable ore"
+msgstr "Udział cennej rudy"
+
+msgid "Best %%"
+msgstr "Najlepszy %%"
+
+msgid "Monthly rental (owner sheet)"
+msgstr "Czynsz miesięczny (arkusz właściciela)"
+
+msgid "Rental / month"
+msgstr "Czynsz / miesiąc"
+
+msgid "Composition"
+msgstr "Skład"
+
+msgid "Current owner"
+msgstr "Obecny właściciel"
+
+msgid "Your selection counts across all region tabs."
+msgstr "Twój wybór obowiązuje we wszystkich zakładkach regionów."
+
+msgid "Comment (optional)"
+msgstr "Komentarz (opcjonalnie)"
+
+msgid "Save application"
+msgstr "Zapisz wniosek"
+
+msgid "Cancel"
+msgstr "Anuluj"
+
+msgid "Moon Distribution"
+msgstr "Podział księżyców"
+
+msgid "Rounds"
+msgstr "Rundy"
+
+msgid "New round"
+msgstr "Nowa runda"
+
+msgid "Moons"
+msgstr "Księżyce"
+
+msgid "Corps"
+msgstr "Korporacje"
+
+msgid "Settings"
+msgstr "Ustawienia"
+
+msgid "Alliance corps"
+msgstr "Korporacje sojuszu"
+
+msgid "Update join dates from ESI"
+msgstr "Aktualizuj daty dołączenia z ESI"
+
+msgid "No alliance ID set."
+msgstr "Nie ustawiono ID sojuszu."
+
+msgid ""
+"Probation: corps can apply after %(months)s months in the alliance, counted "
+"from their last join (EVE alliance history)."
+msgstr ""
+"Okres próbny: korporacje mogą składać wnioski po %(months)s miesiącach w "
+"sojuszu, liczonych od ostatniego dołączenia (historia sojuszy EVE)."
+
+msgid "Probation is switched off (0 months) – every alliance corp can apply."
+msgstr ""
+"Okres próbny wyłączony (0 miesięcy) – każda korporacja sojuszu może składać "
+"wnioski."
+
+msgid "Change"
+msgstr "Zmień"
+
+msgid ""
+"Join dates are updated automatically when a round is opened and before it is"
+" distributed."
+msgstr ""
+"Daty dołączenia są aktualizowane automatycznie przy otwarciu rundy i przed "
+"jej rozdzieleniem."
+
+msgid "Last update"
+msgstr "Ostatnia aktualizacja"
+
+msgid "Corps without Auth access"
+msgstr "Korporacje bez dostępu do Auth"
+
+msgid ""
+"no player of the corp is registered in the Auth. Such corps can apply via "
+"the Excel template: download it on the round page, send it to the CEO, "
+"import the returned file. They are then rated by PvP and fleets only."
+msgstr ""
+"żaden gracz korporacji nie jest zarejestrowany w Auth. Takie korporacje mogą"
+" składać wnioski przez szablon Excel: pobierz go na stronie rundy, wyślij do"
+" prezesa i zaimportuj zwrócony plik. Są wtedy oceniane tylko na podstawie "
+"PvP i flot."
+
+msgid "Corporation"
+msgstr "Korporacja"
+
+msgid "Members in EVE"
+msgstr "Członkowie w EVE"
+
+msgid "Players with their main in the corp registered in the Auth"
+msgstr "Gracze z główną postacią w korporacji, zarejestrowani w Auth"
+
+msgid "In the Auth"
+msgstr "W Auth"
+
+msgid "In the alliance since"
+msgstr "W sojuszu od"
+
+msgid "Probation until"
+msgstr "Okres próbny do"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Exception"
+msgstr "Wyjątek"
+
+msgid "In probation"
+msgstr "W okresie próbnym"
+
+msgid "No join date from ESI yet – the corp is not blocked."
+msgstr "Brak jeszcze daty dołączenia z ESI – korporacja nie jest zablokowana."
+
+msgid "Unknown"
+msgstr "Nieznane"
+
+msgid "May apply"
+msgstr "Może składać wnioski"
+
+msgid "Remove exception"
+msgstr "Usuń wyjątek"
+
+msgid "Reason"
+msgstr "Powód"
+
+msgid "Allow"
+msgstr "Zezwól"
+
+msgid "No alliance corps known in AA."
+msgstr "Brak korporacji sojuszu znanych w AA."
+
+msgid "No alliance configured yet."
+msgstr "Sojusz nie jest jeszcze skonfigurowany."
+
+msgid "Open rounds"
+msgstr "Otwarte rundy"
+
+msgid "moons in the pool"
+msgstr "księżyce w puli"
+
+msgid "applications"
+msgstr "wnioski"
+
+msgid "activity checked"
+msgstr "sprawdzono aktywność"
+
+msgid "Applications open on"
+msgstr "Wnioski otwarte od"
+
+msgid "applied"
+msgstr "złożono"
+
+msgid "Change wishlist"
+msgstr "Zmień listę życzeń"
+
+msgid "Apply"
+msgstr "Złóż wniosek"
+
+msgid "Only the CEO or a director of a corp can apply."
+msgstr "Wniosek może złożyć tylko prezes lub dyrektor korporacji."
+
+msgid "There is no open round at the moment."
+msgstr "Obecnie nie ma otwartej rundy."
+
+msgid "All rounds"
+msgstr "Wszystkie rundy"
+
+msgid "Round"
+msgstr "Runda"
+
+msgid "Applications"
+msgstr "Wnioski"
+
+msgid "Application end"
+msgstr "Koniec wniosków"
+
+msgid "No rounds yet."
+msgstr "Brak rund."
+
+msgid "Add moon"
+msgstr "Dodaj księżyc"
+
+msgid "Moon name"
+msgstr "Nazwa księżyca"
+
+msgid "System"
+msgstr "System"
+
+msgid "Region"
+msgstr "Region"
+
+msgid "Owner corp"
+msgstr "Korporacja właściciela"
+
+msgid "Linked to AA corp"
+msgstr "Powiązano z korporacją AA"
+
+msgid "Rental / month (ISK)"
+msgstr "Czynsz / miesiąc (ISK)"
+
+msgid "Notes (shown to applicants)"
+msgstr "Notatki (widoczne dla wnioskodawców)"
+
+msgid "Active (added to new rounds)"
+msgstr "Aktywny (dodawany do nowych rund)"
+
+msgid "Save"
+msgstr "Zapisz"
+
+msgid "Import from Corptools"
+msgstr "Importuj z Corptools"
+
+msgid "Add moons / rarity from scans"
+msgstr "Dodaj księżyce / rzadkość ze skanów"
+
+msgid "Add manually"
+msgstr "Dodaj ręcznie"
+
+msgid ""
+"The import takes all Athanors and Tataras of the alliance corps from "
+"Corptools (runs daily)."
+msgstr ""
+"Import pobiera wszystkie Athanory i Taratary korporacji sojuszu z Corptools "
+"(działa codziennie)."
+
+msgid "Missing rarities are filled automatically from aa-moonmining."
+msgstr "Brakująca rzadkość jest uzupełniana automatycznie z aa-moonmining."
+
+msgid "Paste moon scans or a moon list"
+msgstr "Wklej skany księżyców lub listę księżyców"
+
+msgid ""
+"Paste the copied results of the in-game moon scan (any number of moons at "
+"once) – the rarity is taken from the best ore. A simple list with one moon "
+"per line also works:"
+msgstr ""
+"Wklej skopiowane wyniki skanu księżyców z gry (dowolna liczba księżyców "
+"naraz) – rzadkość jest brana z najlepszej rudy. Działa też prosta lista z "
+"jednym księżycem w wierszu:"
+
+msgid ""
+"Rows copied from your moon sheets work directly (system | planet | moon, "
+"with category and/or ores and shares, or with the owner corp, in any of the "
+"usual layouts) – ores become the moon's composition, a corp name becomes its"
+" current owner. With 'Overwrite' an owner list updates the owners."
+msgstr ""
+"Wiersze skopiowane z twoich arkuszy księżyców działają bezpośrednio (system "
+"| planeta | księżyc, z kategorią i/lub rudami i udziałami, albo z korporacją"
+" właściciela, w dowolnym z typowych układów) – rudy stają się składem "
+"księżyca, nazwa korporacji – obecnym właścicielem. Przy „Nadpisz” lista "
+"właścicieli aktualizuje właścicieli."
+
+msgid "Create missing moons"
+msgstr "Utwórz brakujące księżyce"
+
+msgid "Overwrite rarities that are already set"
+msgstr "Nadpisz już ustawioną rzadkość"
+
+msgid "Apply scans"
+msgstr "Zastosuj skany"
+
+msgid "Take all from aa-moonmining"
+msgstr "Pobierz wszystko z aa-moonmining"
+
+msgid "All regions"
+msgstr "Wszystkie regiony"
+
+msgid "Other"
+msgstr "Inne"
+
+msgid "All"
+msgstr "Wszystkie"
+
+msgid "No rarity"
+msgstr "Bez rzadkości"
+
+msgid "Search moon / system"
+msgstr "Szukaj księżyca / systemu"
+
+msgid "Selected moons"
+msgstr "Wybrane księżyce"
+
+msgid "Set rarity"
+msgstr "Ustaw rzadkość"
+
+msgid "Remove rarity"
+msgstr "Usuń rzadkość"
+
+msgid "Activate"
+msgstr "Aktywuj"
+
+msgid "Deactivate"
+msgstr "Dezaktywuj"
+
+msgid "Owner"
+msgstr "Właściciel"
+
+msgid "Last assigned"
+msgstr "Ostatnio przydzielono"
+
+msgid "Source"
+msgstr "Źródło"
+
+msgid "Active"
+msgstr "Aktywny"
+
+msgid "Sheet / manual"
+msgstr "Arkusz / ręcznie"
+
+msgid "Sheet"
+msgstr "Arkusz"
+
+msgid "No moons found."
+msgstr "Nie znaleziono księżyców."
+
+msgid ""
+"Applications open for %(application_days)s days once the round is opened"
+msgstr "Wnioski otwarte przez %(application_days)s dni po otwarciu rundy"
+
+msgid "Activity checked"
+msgstr "Sprawdzono aktywność"
+
+msgid "Edit"
+msgstr "Edytuj"
+
+msgid "Open for applications (%(application_days)s days)"
+msgstr "Otwórz na wnioski (%(application_days)s dni)"
+
+msgid "Delete this draft?"
+msgstr "Usunąć ten szkic?"
+
+msgid "Delete"
+msgstr "Usuń"
+
+msgid "Close applications now and distribute?"
+msgstr "Zamknąć wnioski teraz i rozdzielić?"
+
+msgid "Close now & distribute"
+msgstr "Zamknij teraz i rozdziel"
+
+msgid ""
+"Re-run evaluation and distribution? The current result will be replaced."
+msgstr "Ponowić ocenę i podział? Obecny wynik zostanie zastąpiony."
+
+msgid "Re-run distribution"
+msgstr "Ponów podział"
+
+msgid ""
+"The distribution failed. An officer can start it again with “Re-run "
+"distribution”."
+msgstr ""
+"Podział się nie powiódł. Oficer może uruchomić go ponownie przyciskiem "
+"„Ponów podział”."
+
+msgid "Applications are closed – the distribution is running."
+msgstr "Wnioski są zamknięte – trwa podział."
+
+msgid "Excel template"
+msgstr "Szablon Excel"
+
+msgid "Download template"
+msgstr "Pobierz szablon"
+
+msgid "Import filled templates"
+msgstr "Importuj wypełnione szablony"
+
+msgid ""
+"For corps that cannot log in: the CEO enters the corp ticker and an x next "
+"to the wanted moons and sends the file back. Several files can be imported "
+"at once; the corp is taken from the ticker in the file."
+msgstr ""
+"Dla korporacji, które nie mogą się zalogować: prezes wpisuje ticker "
+"korporacji i x przy pożądanych księżycach, po czym odsyła plik. Można "
+"zaimportować kilka plików naraz; korporacja jest rozpoznawana po tickerze w "
+"pliku."
+
+msgid "Apply / change wishlist for"
+msgstr "Złóż wniosek / zmień listę życzeń dla"
+
+msgid "Still in its probation – can apply later"
+msgstr "Nadal w okresie próbnym – może złożyć wniosek później"
+
+msgid "more…"
+msgstr "więcej…"
+
+msgid "Ranking"
+msgstr "Ranking"
+
+msgid "Weights"
+msgstr "Wagi"
+
+msgid "Active members"
+msgstr "Aktywni członkowie"
+
+msgid "Activity rate"
+msgstr "Wskaźnik aktywności"
+
+msgid "values per active member"
+msgstr "wartości na aktywnego członka"
+
+msgid "max. moons per corp"
+msgstr "maks. księżyców na korporację"
+
+msgid "max. R32"
+msgstr "maks. R32"
+
+msgid "max. R16"
+msgstr "maks. R16"
+
+msgid "compensation"
+msgstr "rekompensata"
+
+msgid "no moon"
+msgstr "bez księżyca"
+
+msgid "no R32 last round"
+msgstr "bez R32 w poprzedniej rundzie"
+
+msgid "Each criterion is scaled 0–100 against the best applicant."
+msgstr "Każde kryterium jest skalowane 0–100 względem najlepszego wniosku."
+
+msgid "Not considered – still in the %(months)s-month probation:"
+msgstr "Nieuwzględnione – nadal w %(months)s-miesięcznym okresie próbnym:"
+
+msgid "Kills"
+msgstr "Zabójstwa"
+
+msgid "Active players / players registered in the Auth"
+msgstr "Aktywni gracze / gracze zarejestrowani w Auth"
+
+msgid "Active / members"
+msgstr "Aktywni / członkowie"
+
+msgid "Active characters / EVE member count"
+msgstr "Aktywne postacie / liczba członków EVE"
+
+msgid "Fleets"
+msgstr "Floty"
+
+msgid "Activity"
+msgstr "Aktywność"
+
+msgid "Bonus"
+msgstr "Bonus"
+
+msgid "Score"
+msgstr "Wynik"
+
+msgid ""
+"No Auth access: rated by PvP and fleets only, active members and activity "
+"rate were not rated"
+msgstr ""
+"Brak dostępu do Auth: oceniane tylko na podstawie PvP i flot; aktywni "
+"członkowie i wskaźnik aktywności nie zostały ocenione"
+
+msgid "zKillboard not reachable"
+msgstr "zKillboard niedostępny"
+
+msgid "Compensation for the previous round"
+msgstr "Rekompensata za poprzednią rundę"
+
+msgid "No applications."
+msgstr "Brak wniosków."
+
+msgid "Bonus points"
+msgstr "Punkty bonusowe"
+
+msgid ""
+"Extra points on top of the activity score, e.g. for corps that got little "
+"last time. Corps that did badly in the previous round also get an automatic "
+"compensation bonus."
+msgstr ""
+"Dodatkowe punkty ponad wynik aktywności, np. dla korporacji, które ostatnio "
+"dostały mało. Korporacje, którym poprzednia runda poszła słabo, dostają też "
+"automatyczny bonus rekompensacyjny."
+
+msgid "No manual bonuses."
+msgstr "Brak bonusów ręcznych."
+
+msgid "Reason (visible to everyone)"
+msgstr "Powód (widoczny dla wszystkich)"
+
+msgid "Save bonus"
+msgstr "Zapisz bonus"
+
+msgid "Reserved for SIGs"
+msgstr "Zarezerwowane dla SIG-ów"
+
+msgid "%(n)s claim waiting for approval"
+msgstr "%(n)s rezerwacji oczekuje na zatwierdzenie"
+
+msgid "SIG page"
+msgstr "Strona SIG"
+
+msgid "None approved yet."
+msgstr "Jeszcze nic nie zatwierdzono."
+
+msgid ""
+"Waiting claims count only after approval – unapproved claims are distributed"
+" normally."
+msgstr ""
+"Oczekujące rezerwacje liczą się dopiero po zatwierdzeniu – niezatwierdzone "
+"są rozdzielane normalnie."
+
+msgid "Number of corps that have this moon on their wishlist"
+msgstr "Liczba korporacji, które mają ten księżyc na liście życzeń"
+
+msgid "Assigned to"
+msgstr "Przydzielono do"
+
+msgid "Reserved for a SIG – not distributed"
+msgstr "Zarezerwowane dla SIG-a – nie jest rozdzielane"
+
+msgid "SIG claim waiting for approval"
+msgstr "Rezerwacja SIG oczekuje na zatwierdzenie"
+
+msgid "No moons in this round."
+msgstr "Brak księżyców w tej rundzie."
+
+msgid "Your applications"
+msgstr "Twoje wnioski"
+
+msgid ""
+"Applications of corps in their probation are not considered in the "
+"distribution."
+msgstr "Wnioski korporacji w okresie próbnym nie są uwzględniane w podziale."
+
+msgid "Entered by a Mining Officer (Excel template or apply for corp)"
+msgstr ""
+"Wprowadzone przez oficera górniczego (szablon Excel lub wniosek za "
+"korporację)"
+
+msgid "entered by officer"
+msgstr "wprowadzone przez oficera"
+
+msgid "by"
+msgstr "przez"
+
+msgid ""
+"%(ingame)s members in EVE · %(total)s in the Auth · %(active)s active "
+"players"
+msgstr ""
+"%(ingame)s członków w EVE · %(total)s w Auth · %(active)s aktywnych graczy"
+
+msgid "Withdraw this application?"
+msgstr "Wycofać ten wniosek?"
+
+msgid "Withdraw"
+msgstr "Wycofaj"
+
+msgid "Edit round"
+msgstr "Edytuj rundę"
+
+msgid "Name"
+msgstr "Nazwa"
+
+msgid "Description (shown to the corps)"
+msgstr "Opis (widoczny dla korporacji)"
+
+msgid ""
+"The application phase starts when you open the round and lasts "
+"%(application_days)s days. Afterwards the round is evaluated and distributed"
+" automatically – exactly once."
+msgstr ""
+"Faza wniosków zaczyna się po otwarciu rundy i trwa %(application_days)s dni."
+" Potem runda jest automatycznie oceniana i rozdzielana – dokładnie raz."
+
+msgid "Activity period from"
+msgstr "Okres aktywności od"
+
+msgid "Activity period to"
+msgstr "Okres aktywności do"
+
+msgid "Moons in this round"
+msgstr "Księżyce w tej rundzie"
+
+msgid "None"
+msgstr "Brak"
+
+msgid "All in %(region)s"
+msgstr "Wszystkie w %(region)s"
+
+msgid "None in %(region)s"
+msgstr "Brak w %(region)s"
+
+msgid "No active moons yet."
+msgstr "Brak jeszcze aktywnych księżyców."
+
+msgid "Import or add moons"
+msgstr "Importuj lub dodaj księżyce"
+
+msgid "Alliance"
+msgstr "Sojusz"
+
+msgid "Alliance ID"
+msgstr "ID sojuszu"
+
+msgid "corps known in AA"
+msgstr "korporacje znane w AA"
+
+msgid "Probation (months)"
+msgstr "Okres próbny (miesiące)"
+
+msgid "Corps, join dates and exceptions"
+msgstr "Korporacje, daty dołączenia i wyjątki"
+
+msgid ""
+"Each criterion is scaled 0–100 against the best applicant, then the weighted"
+" average gives the score. Weight 0 = criterion ignored."
+msgstr ""
+"Każde kryterium jest skalowane 0–100 względem najlepszego wniosku, a średnia"
+" ważona daje wynik. Waga 0 = kryterium pominięte."
+
+msgid ""
+"Active members = number of players (AA users with their main in the corp) "
+"who logged in recently – favours big corps. Activity rate = share of all "
+"characters in the corp (EVE member count) that logged in recently – favours "
+"corps where most members are really active, regardless of size."
+msgstr ""
+"Aktywni członkowie = liczba graczy (użytkowników AA z główną postacią w "
+"korporacji), którzy niedawno się logowali – sprzyja dużym korporacjom. "
+"Wskaźnik aktywności = udział wszystkich postaci korporacji (liczba członków "
+"EVE), które niedawno się logowały – sprzyja korporacjom, w których większość"
+" członków jest naprawdę aktywna, niezależnie od rozmiaru."
+
+msgid "Per active member (helps small corps)"
+msgstr "Na aktywnego członka (pomaga małym korporacjom)"
+
+msgid "Rules"
+msgstr "Zasady"
+
+msgid "Application phase (days)"
+msgstr "Faza wniosków (dni)"
+
+msgid "Starts when you open a round, then it is distributed once."
+msgstr ""
+"Zaczyna się po otwarciu rundy, potem runda jest rozdzielana jeden raz."
+
+msgid "Max. moons per corp"
+msgstr "Maks. księżyców na korporację"
+
+msgid "Max. wishes per application"
+msgstr "Maks. życzeń w jednym wniosku"
+
+msgid "Active = login within days"
+msgstr "Aktywny = logowanie w ciągu dni"
+
+msgid "Directors may apply too"
+msgstr "Dyrektorzy też mogą składać wnioski"
+
+msgid "Fairness"
+msgstr "Uczciwość"
+
+msgid "Exclude R64 moons"
+msgstr "Wyklucz księżyce R64"
+
+msgid "Max. R32 per corp"
+msgstr "Maks. R32 na korporację"
+
+msgid "Max. R16 per corp"
+msgstr "Maks. R16 na korporację"
+
+msgid "Bonus: no moon last round"
+msgstr "Bonus: bez księżyca w poprzedniej rundzie"
+
+msgid "Bonus: no R32 last round"
+msgstr "Bonus: bez R32 w poprzedniej rundzie"
+
+msgid ""
+"Bonus points are added to the score (0–100). Manual bonuses per corp are set"
+" on the round page. For small corps also consider “Per active member” in the"
+" weights."
+msgstr ""
+"Punkty bonusowe są dodawane do wyniku (0–100). Ręczne bonusy dla korporacji "
+"ustawia się na stronie rundy. Dla małych korporacji rozważ też „Na aktywnego"
+" członka” w wagach."
+
+msgid "Save settings"
+msgstr "Zapisz ustawienia"
+
+msgid "Claim moons for %(sig)s"
+msgstr "Zarezerwuj księżyce dla %(sig)s"
+
+msgid ""
+"Tick the moons the SIG needs for this round. New and changed claims wait for"
+" a Mining Officer's approval; approved moons are not distributed. Unticking "
+"a moon withdraws the claim. Moons another SIG already claimed can't be "
+"ticked."
+msgstr ""
+"Zaznacz księżyce, których SIG potrzebuje w tej rundzie. Nowe i zmienione "
+"rezerwacje czekają na zatwierdzenie przez oficera górniczego; zatwierdzone "
+"księżyce nie są rozdzielane. Odznaczenie księżyca wycofuje rezerwację. "
+"Księżyców zarezerwowanych już przez inny SIG nie można zaznaczyć."
+
+msgid "Claim"
+msgstr "Rezerwuj"
+
+msgid "claimed by %(sig)s"
+msgstr "zarezerwowane przez %(sig)s"
+
+msgid "Reason (for the Mining Officers)"
+msgstr "Powód (dla oficerów górniczych)"
+
+msgid "Save claims"
+msgstr "Zapisz rezerwacje"
+
+msgid ""
+"SIGs (e.g. G-4) can reserve moons for a round before it is distributed. The "
+"SIG leaders tick the moons, a Mining Officer approves them. Approved moons "
+"are taken out of the distribution and can't be applied for."
+msgstr ""
+"SIG-i (np. G-4) mogą rezerwować księżyce dla rundy przed jej rozdzieleniem. "
+"Liderzy SIG zaznaczają księżyce, oficer górniczy je zatwierdza. Zatwierdzone"
+" księżyce są wyjmowane z podziału i nie można na nie składać wniosków."
+
+msgid "Decision"
+msgstr "Decyzja"
+
+msgid "Note (optional)"
+msgstr "Notatka (opcjonalnie)"
+
+msgid "Approve"
+msgstr "Zatwierdź"
+
+msgid "Reject"
+msgstr "Odrzuć"
+
+msgid "Approve all waiting claims of %(sig)s"
+msgstr "Zatwierdź wszystkie oczekujące rezerwacje %(sig)s"
+
+msgid ""
+"No round in preparation or open for applications – SIGs can claim moons as "
+"soon as a round is created."
+msgstr ""
+"Brak rundy w przygotowaniu lub otwartej na wnioski – SIG-i mogą rezerwować "
+"księżyce, gdy tylko zostanie utworzona runda."
+
+msgid "Manage SIGs"
+msgstr "Zarządzaj SIG-ami"
+
+msgid ""
+"A SIG is an AA group. Its group leaders (Group Management → leaders) may "
+"claim moons for it."
+msgstr ""
+"SIG to grupa AA. Jej liderzy grup (Zarządzanie grupami → liderzy) mogą "
+"rezerwować dla niej księżyce."
+
+msgid "AA group"
+msgstr "Grupa AA"
+
+msgid "no group leader set"
+msgstr "nie ustawiono lidera grupy"
+
+msgid "No SIGs yet."
+msgstr "Brak SIG-ów."
+
+msgid "AA group …"
+msgstr "Grupa AA …"
+
+msgid "Display name, e.g. SIG G-4"
+msgstr "Nazwa wyświetlana, np. SIG G-4"
+
+msgid "Add as SIG"
+msgstr "Dodaj jako SIG"
+
+msgid ""
+"The task queue is not reachable right now – please try again in a few "
+"minutes."
+msgstr ""
+"Kolejka zadań jest teraz niedostępna – spróbuj ponownie za kilka minut."
+
+msgid "Applications for this round are not open."
+msgstr "Wnioski do tej rundy nie są otwarte."
+
+msgid ""
+"%(corp)s has been in the alliance since %(joined)s – corps can apply after "
+"%(months)s months, i.e. from %(end)s."
+msgstr ""
+"%(corp)s jest w sojuszu od %(joined)s – korporacje mogą składać wnioski po "
+"%(months)s miesiącach, czyli od %(end)s."
+
+msgid "Officers can make an exception on the Corps page."
+msgstr "Oficerowie mogą zrobić wyjątek na stronie korporacji."
+
+msgid "Application for %(corp)s saved."
+msgstr "Wniosek dla %(corp)s zapisany."
+
+msgid "The round is no longer open."
+msgstr "Runda nie jest już otwarta."
+
+msgid "Application withdrawn."
+msgstr "Wniosek wycofany."
+
+msgid "Round created as draft. Open it when everything is set."
+msgstr "Runda utworzona jako szkic. Otwórz ją, gdy wszystko będzie gotowe."
+
+msgid "A distributed round can't be edited anymore."
+msgstr "Rozdzielonej rundy nie można już edytować."
+
+msgid "Round saved."
+msgstr "Runda zapisana."
+
+msgid "Add at least one moon to the round first."
+msgstr "Najpierw dodaj do rundy przynajmniej jeden księżyc."
+
+msgid ""
+"Round is open for applications until %(end)s EVE time – then it is "
+"distributed automatically."
+msgstr ""
+"Runda jest otwarta na wnioski do %(end)s czasu EVE – potem zostanie "
+"automatycznie rozdzielona."
+
+msgid "Applications closed – distribution is running, reload in a moment."
+msgstr "Wnioski zamknięte – trwa podział, odśwież stronę za chwilę."
+
+msgid ""
+"The round is closed; start the distribution with 'Re-run distribution' "
+"later."
+msgstr ""
+"Runda jest zamknięta; uruchom podział później przyciskiem „Ponów podział”."
+
+msgid "Distribution restarted – reload in a moment."
+msgstr "Podział uruchomiony ponownie – odśwież stronę za chwilę."
+
+msgid "Draft deleted."
+msgstr "Szkic usunięty."
+
+msgid "The round is already distributed – bonuses can't be changed anymore."
+msgstr "Runda jest już rozdzielona – bonusów nie można już zmieniać."
+
+msgid "Bonus saved."
+msgstr "Bonus zapisany."
+
+msgid "Bonus removed."
+msgstr "Bonus usunięty."
+
+msgid "Please choose a corp of the alliance."
+msgstr "Wybierz korporację sojuszu."
+
+msgid "No moons selected."
+msgstr "Nie wybrano księżyców."
+
+msgid "Rarity set for %(n)s moons."
+msgstr "Ustawiono rzadkość dla %(n)s księżyców."
+
+msgid "%(n)s moons updated."
+msgstr "Zaktualizowano %(n)s księżyców."
+
+msgid "Unknown action."
+msgstr "Nieznana akcja."
+
+msgid "No moons recognised in the pasted text."
+msgstr "W wklejonym tekście nie rozpoznano księżyców."
+
+msgid "Import started – you get a notification with the result in a moment."
+msgstr "Import rozpoczęty – za chwilę dostaniesz powiadomienie z wynikiem."
+
+msgid "Moon saved."
+msgstr "Księżyc zapisany."
+
+msgid ""
+"Import from Corptools started – you get a notification with the result."
+msgstr "Import z Corptools rozpoczęty – dostaniesz powiadomienie z wynikiem."
+
+msgid "Settings saved."
+msgstr "Ustawienia zapisane."
+
+msgid "%(corp)s may apply despite its probation."
+msgstr "%(corp)s może składać wnioski mimo okresu próbnego."
+
+msgid "Exception for %(corp)s removed."
+msgstr "Usunięto wyjątek dla %(corp)s."
+
+msgid ""
+"Join dates are being updated from ESI – you get a notification when done."
+msgstr ""
+"Daty dołączenia są aktualizowane z ESI – po zakończeniu dostaniesz "
+"powiadomienie."
+
+msgid "Please choose at least one file."
+msgstr "Wybierz przynajmniej jeden plik."
+
+msgid "%(file)s: application of %(corp)s with %(n)s moons saved."
+msgstr "%(file)s: wniosek %(corp)s z %(n)s księżycami zapisany."
+
+msgid "%(file)s: not imported – %(reason)s"
+msgstr "%(file)s: nie zaimportowano – %(reason)s"
+
+msgid "You do not lead a SIG."
+msgstr "Nie prowadzisz żadnego SIG-a."
+
+msgid "Only the leaders of %(sig)s can claim moons for it."
+msgstr "Tylko liderzy %(sig)s mogą dla niego rezerwować księżyce."
+
+msgid ""
+"Claims of %(sig)s saved – %(n)s new, waiting for approval by a Mining "
+"Officer."
+msgstr ""
+"Rezerwacje %(sig)s zapisane – %(n)s nowych, czekają na zatwierdzenie przez "
+"oficera górniczego."
+
+msgid "The round is already closed."
+msgstr "Runda jest już zamknięta."
+
+msgid "Claim updated."
+msgstr "Rezerwacja zaktualizowana."
+
+msgid "%(n)s claims of %(sig)s approved."
+msgstr "Zatwierdzono %(n)s rezerwacji %(sig)s."
+
+msgid "SIG %(sig)s saved."
+msgstr "SIG %(sig)s zapisany."
+
+msgid "SIG %(sig)s is now %(state)s."
+msgstr "SIG %(sig)s jest teraz %(state)s."
+
+msgid "active"
+msgstr "aktywny"
+
+msgid "inactive"
+msgstr "nieaktywny"
+
+msgid "FAT and PAP together."
+msgstr "FAT i PAP razem."
+
+msgid "The leftover window is closed."
+msgstr "Okno pozostałych księżyców jest zamknięte."
+
+msgid "This moon is not available any more."
+msgstr "Ten księżyc nie jest już dostępny."
+
+msgid "This request is already waiting for approval."
+msgstr "Ten wniosek już czeka na zatwierdzenie."
+
+msgid "Request for %(moon)s sent for %(corp)s – an officer will approve it."
+msgstr "Wniosek o %(moon)s wysłany dla %(corp)s – oficer go zatwierdzi."
+
+msgid "This moon has already been assigned."
+msgstr "Ten księżyc został już przydzielony."
+
+msgid "moon already assigned to another corp"
+msgstr "księżyc już przydzielony innej korporacji"
+
+msgid "Moon assigned to %(corp)s."
+msgstr "Księżyc przydzielony do %(corp)s."
+
+msgid "Request updated."
+msgstr "Wniosek zaktualizowano."
+
+msgid "Leftover moons"
+msgstr "Pozostałe księżyce"
+
+msgid ""
+"Moons that were not distributed in this round. Corps can ask for them until "
+"the next round is opened; an officer approves each request."
+msgstr ""
+"Księżyce, które nie zostały rozdzielone w tej rundzie. Korporacje mogą o nie"
+" wnioskować do otwarcia następnej rundy; oficer zatwierdza każdy wniosek."
+
+msgid "No leftover moons."
+msgstr "Brak pozostałych księżyców."
+
+msgid "Assigned"
+msgstr "Przydzielono"
+
+msgid "Request"
+msgstr "Wnioskuj"
+
+msgid "leftover claim"
+msgstr "wniosek o pozostały księżyc"
+
+msgid "leftover claims"
+msgstr "wnioski o pozostałe księżyce"

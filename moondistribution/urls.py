@@ -61,6 +61,9 @@ urlpatterns = [
     path("sigs/claim/<int:claim_id>/decide/", views.sig_claim_decide, name="sig_claim_decide"),
     path("round/<int:round_id>/sig/<int:sig_id>/", views.sig_claim, name="sig_claim"),
     path("round/<int:round_id>/sig/<int:sig_id>/approve-all/", views.sig_claims_approve_all, name="sig_claims_approve_all"),
+    # Leftover moons: corps ask for moons a round did not distribute, officers approve or reject
+    path("round/<int:round_id>/leftover/<int:moon_id>/request/", views.leftover_request, name="leftover_request"),
+    path("leftover/<int:claim_id>/decide/", views.leftover_decide, name="leftover_decide"),
     path("corps/", views.corps, name="corps"),
     path("corps/refresh/", views.corps_refresh, name="corps_refresh"),
     path("corps/<int:corporation_id>/exempt/", views.corp_exempt, name="corp_exempt"),

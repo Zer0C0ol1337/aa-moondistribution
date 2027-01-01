@@ -6,7 +6,7 @@ from datetime import timedelta
 from django.apps import apps
 from django.contrib import messages
 from django.contrib.auth.models import Group, User
-from django.db import transaction
+from django.db import IntegrityError, transaction
 from django.db.models import Count, Prefetch, Q
 from django.http import HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
@@ -30,8 +30,9 @@ from .forms import (
 )
 from .models import (
     ActivityEntry, ActivityType, Allocation, Application, ApplicationWish, CorporationProbation, DistributionSettings,
-    FleetTypeFactor, Moon, Round, RoundBonus, Sig, SigClaim,
+    FleetTypeFactor, LeftoverClaim, Moon, Round, RoundBonus, Sig, SigClaim,
 )
+from .leftovers import LeftoverError, approve_leftover, leftover_context, leftover_moons, leftover_round
 from .probation import blocked_corporation_ids, probation_status
 from .sigs import claimed_moon_ids, notify_officers, notify_user, reserved_moon_ids, sigs_led_by
 from .providers import alliance_corporations, collect_members, eligible_corporations_for
@@ -229,6 +230,8 @@ def round_detail(request, round_id: int):
         alliance_corps=alliance_corporations() if is_officer else [],
         own_corps=own_corps,
         probation_blocked=probation_blocked,
+        # leftover moons: only while the window is open (after the distribution, until the next round opens)
+        leftover=leftover_context(request.user, round_obj, eligible, probation_blocked, is_officer),
     ))
 
 
@@ -415,6 +418,11 @@ def round_open(request, round_id: int):
         round_obj.status = Round.Status.OPEN
         round_obj.save(update_fields=["application_start", "application_end", "status"])
         reset_open_rounds_count()
+        # the leftover window closes with the new round: open leftover requests are rejected
+        LeftoverClaim.objects.filter(status=LeftoverClaim.Status.PENDING).update(
+            status=LeftoverClaim.Status.REJECTED, decided_at=timezone.now(),
+            decision_note="leftover window closed – new round opened",
+        )
         if DistributionSettings.get_solo().probation_months:
             _queue(request, update_join_dates)  # fresh join dates for the probation check
         messages.success(request, _("Round is open for applications until %(end)s EVE time – then it is distributed automatically.") % {
@@ -1035,3 +1043,108 @@ def sig_toggle(request, sig_id: int):
     })
     return redirect("moondistribution:sigs")
 
+
+
+@check_access()
+@require_POST
+def leftover_request(request, round_id: int, moon_id: int):
+    """A corp asks for one leftover moon of a distributed round; an officer approves or rejects it afterwards."""
+    round_obj = get_object_or_404(Round, pk=round_id, status=Round.Status.DONE)
+    window_round = leftover_round()
+    if window_round is None or window_round.pk != round_obj.pk:
+        messages.error(request, _("The leftover window is closed."))
+        return redirect("moondistribution:round_detail", round_id=round_obj.pk)
+    moon = get_object_or_404(Moon, pk=moon_id, rounds=round_obj)
+    corp_id = request.POST.get("corporation_id", "")
+    if not corp_id.isdigit():
+        messages.error(request, _("Please choose a corp of the alliance."))
+        return redirect("moondistribution:round_detail", round_id=round_obj.pk)
+    corporation = get_object_or_404(eligible_corporations_for(request.user), corporation_id=int(corp_id))
+    if moon.pk not in {m.pk for m in leftover_moons(round_obj)}:
+        messages.error(request, _("This moon is not available any more."))
+        return redirect("moondistribution:round_detail", round_id=round_obj.pk)
+
+    settings = DistributionSettings.get_solo()
+    status = probation_status(corporation, months=settings.probation_months)
+    if status["blocked"]:
+        messages.error(request, _(
+            "%(corp)s has been in the alliance since %(joined)s – corps can apply after %(months)s months, "
+            "i.e. from %(end)s."
+        ) % {
+            "corp": corporation.corporation_name, "joined": status["joined_at"].strftime("%Y-%m-%d"),
+            "months": settings.probation_months, "end": status["ends_at"].strftime("%Y-%m-%d"),
+        })
+        return redirect("moondistribution:round_detail", round_id=round_obj.pk)
+
+    try:
+        with transaction.atomic():
+            # lock the moon row, so two requests for it at the same time are handled one after the other
+            # (MariaDB cannot enforce the partial unique constraints, so the checks below do it)
+            locked_moon = Moon.objects.select_for_update().get(pk=moon.pk)
+            if LeftoverClaim.objects.filter(
+                moon=locked_moon, corporation=corporation, status=LeftoverClaim.Status.PENDING,
+            ).exists():
+                messages.info(request, _("This request is already waiting for approval."))
+                return redirect("moondistribution:round_detail", round_id=round_obj.pk)
+            if LeftoverClaim.objects.filter(moon=locked_moon, status=LeftoverClaim.Status.APPROVED).exists():
+                messages.error(request, _("This moon has already been assigned."))
+                return redirect("moondistribution:round_detail", round_id=round_obj.pk)
+            LeftoverClaim.objects.create(
+                round=round_obj, moon=locked_moon, corporation=corporation, requested_by=request.user,
+            )
+    except IntegrityError:
+        # the same corp already asked for this moon and is still waiting
+        messages.info(request, _("This request is already waiting for approval."))
+        return redirect("moondistribution:round_detail", round_id=round_obj.pk)
+    notify_officers(
+        "Moon Distribution: leftover moon requested",
+        f"{corporation.corporation_name} asks for {moon.name} ({round_obj.name}) – please approve or reject it.",
+    )
+    messages.success(request, _("Request for %(moon)s sent for %(corp)s – an officer will approve it.") % {
+        "moon": moon.name, "corp": corporation.corporation_name,
+    })
+    return redirect("moondistribution:round_detail", round_id=round_obj.pk)
+
+
+@officer_required
+@require_POST
+def leftover_decide(request, claim_id: int):
+    """Officer approves or rejects one leftover request; approved moons are assigned to the corp at once."""
+    claim = get_object_or_404(
+        LeftoverClaim.objects.select_related("moon", "corporation", "round", "requested_by"),
+        pk=claim_id, status=LeftoverClaim.Status.PENDING,
+    )
+    window_round = leftover_round()
+    if window_round is None or window_round.pk != claim.round_id:
+        messages.error(request, _("The leftover window is closed."))
+        return redirect("moondistribution:round_detail", round_id=claim.round_id)
+    note = (request.POST.get("note") or "").strip()[:255]
+    if request.POST.get("decision") == "approve":
+        try:
+            others = approve_leftover(claim, request.user, note)
+        except LeftoverError as exc:
+            messages.error(request, str(exc))
+            return redirect("moondistribution:round_detail", round_id=claim.round_id)
+        notify_user(
+            claim.requested_by, "Moon Distribution: leftover moon approved",
+            f"{claim.moon.name} is assigned to {claim.corporation.corporation_name} ({claim.round.name}).",
+            "success",
+        )
+        for other in others:
+            notify_user(
+                other.requested_by, "Moon Distribution: leftover moon not assigned",
+                f"{other.moon.name} was assigned to another corp ({claim.round.name}).", "warning",
+            )
+        messages.success(request, _("Moon assigned to %(corp)s.") % {"corp": claim.corporation.corporation_name})
+    else:
+        claim.status = LeftoverClaim.Status.REJECTED
+        claim.decided_by, claim.decided_at, claim.decision_note = request.user, timezone.now(), note
+        claim.save()
+        notify_user(
+            claim.requested_by, "Moon Distribution: leftover moon rejected",
+            f"{claim.moon.name} for {claim.corporation.corporation_name} ({claim.round.name}): rejected"
+            + (f" – {note}" if note else ""),
+            "warning",
+        )
+        messages.success(request, _("Request updated."))
+    return redirect("moondistribution:round_detail", round_id=claim.round_id)

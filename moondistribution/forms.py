@@ -3,7 +3,7 @@
 from django import forms
 from django.utils.translation import gettext_lazy as _
 
-from .models import ActivityEntry, ActivityType, DistributionSettings, FleetTypeFactor, Moon, Round, RoundBonus
+from .models import WISHES_UNLIMITED, ActivityEntry, ActivityType, DistributionSettings, FleetTypeFactor, Moon, Round, RoundBonus
 
 
 def distributable_moons():
@@ -195,7 +195,7 @@ def parse_selection(selected_ids, moons, max_wishes: int):
     errors = []
     if not chosen:
         errors.append(_("Choose at least one moon."))
-    elif len(chosen) > max_wishes:
+    elif max_wishes < WISHES_UNLIMITED and len(chosen) > max_wishes:  # no check when the limit is off
         errors.append(_("You can choose at most %(n)s moons (you ticked %(count)s).") % {
             "n": max_wishes, "count": len(chosen),
         })

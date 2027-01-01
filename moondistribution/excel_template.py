@@ -17,7 +17,7 @@ from django.utils.translation import gettext as _
 
 from allianceauth.services.hooks import get_extension_logger
 
-from .models import Application, ApplicationWish, DistributionSettings, Moon
+from .models import WISHES_UNLIMITED, Application, ApplicationWish, DistributionSettings, Moon
 from .probation import probation_status
 from .providers import alliance_corporations
 
@@ -67,10 +67,14 @@ def export_round(round_obj) -> bytes:
     ws["A3"] = "Corp ticker / 军团代号:"
     ws["A3"].font = bold
     ws[TICKER_CELL].fill = yellow
+    # Hint with the limit, or without it when the limit is off
+    unlimited = settings.max_wishes >= WISHES_UNLIMITED
+    limit_en = "" if unlimited else f" (max. {settings.max_wishes})"
+    limit_zh = "" if unlimited else f"（最多 {settings.max_wishes} 个）"
     ws["A4"] = (
         f"Enter your corp ticker in the yellow cell and put an x in column A for every moon your corp wants "
-        f"(max. {settings.max_wishes}). Send the file back to your Mining Officer. / "
-        f"在黄色单元格中填写军团代号，并在 A 列为你的军团想要的每个卫星填写 x（最多 {settings.max_wishes} 个），"
+        f"{limit_en}. Send the file back to your Mining Officer. / "
+        f"在黄色单元格中填写军团代号，并在 A 列为你的军团想要的每个卫星填写 x{limit_zh}，"
         f"然后把文件发回给你的 Mining Officer。"
     )
     ws["A4"].alignment = Alignment(wrap_text=True, vertical="top")
@@ -196,7 +200,7 @@ def import_templates(round_obj, files, user) -> list:
             res["message"] = _("no moon marked with x")
             results.append(res)
             continue
-        if len(chosen) > settings.max_wishes:
+        if settings.max_wishes < WISHES_UNLIMITED and len(chosen) > settings.max_wishes:
             res["message"] = _("%(n)s moons marked – at most %(max)s allowed") % {"n": len(chosen), "max": settings.max_wishes}
             results.append(res)
             continue

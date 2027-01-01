@@ -1,6 +1,6 @@
 # aa-moondistribution
 
-**Version 0.2.3** – see [CHANGELOG](CHANGELOG.md)
+**Version 0.2.4** – see [CHANGELOG](CHANGELOG.md)
 
 Alliance Auth plugin for the periodic **moon distribution** of an alliance (e.g. every 6 months).
 
@@ -120,6 +120,7 @@ Members do not get access to Moon Distribution. Give `basic_access` only to the 
    **SIGs** → add the AA groups that are SIGs; their **group leaders** (AA Group Management) can then claim moons for each round
 3. **New round** → activity period + moon pool (per region) → optional manual bonus points → *Open for applications*
 4. When the week is over, `process_rounds` closes the round and distributes it once
+5. **Leftover moons** → after the distribution, moons that were not handed out stay on the round page under *Leftover moons*. Corps eligible for the application can request one of them; an officer approves or rejects each request there. An approved moon is assigned to the corp at once. The window stays open until the next round is opened; requests still pending then are rejected.
 
 ## Upgrade
 

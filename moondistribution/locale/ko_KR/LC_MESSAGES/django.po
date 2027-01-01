@@ -1,0 +1,1252 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: aa-moondistribution 0.2.4\n"
+"Report-Msgid-Bugs-To: \n"
+"Language-Team: Korean\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "file larger than 5 MB"
+msgstr "5 MB보다 큰 파일"
+
+msgid "not an Excel file (.xlsx)"
+msgstr "Excel 파일(.xlsx)이 아닙니다"
+
+msgid "not an Excel template of this app"
+msgstr "이 앱의 Excel 템플릿이 아닙니다"
+
+msgid "template of another round – please use the template of this round"
+msgstr "다른 라운드의 템플릿입니다 – 이 라운드의 템플릿을 사용하세요"
+
+msgid "ticker '%(ticker)s' is not a corp of the alliance"
+msgstr "티커 '%(ticker)s'는 얼라이언스의 법인이 아닙니다"
+
+msgid "still in its probation until %(date)s"
+msgstr "%(date)s까지 아직 수습 기간입니다"
+
+msgid "no moon marked with x"
+msgstr "x로 표시된 문(moon)이 없습니다"
+
+msgid "%(n)s moons marked – at most %(max)s allowed"
+msgstr "%(n)s개의 문에 표시 – 최대 %(max)s개까지 허용됩니다"
+
+msgid "%(n)s marked rows ignored (not in the pool)"
+msgstr "표시된 행 %(n)s개를 무시했습니다(풀에 없음)"
+
+msgid "Moons that are up for distribution in this round."
+msgstr "이번 라운드에서 배분할 문(moon)입니다."
+
+msgid "Must be after the evaluation start."
+msgstr "평가 시작 이후여야 합니다."
+
+msgid "At least one weight must be greater than 0."
+msgstr "적어도 하나의 가중치는 0보다 커야 합니다."
+
+msgid "Choose at least one moon."
+msgstr "문을 하나 이상 선택하세요."
+
+msgid "You can choose at most %(n)s moons (you ticked %(count)s)."
+msgstr "최대 %(n)s개의 문을 선택할 수 있습니다(%(count)s개를 체크함)."
+
+msgid ""
+"EVE alliance ID whose corps may apply and whose refineries are imported."
+msgstr "신청할 수 있는 법인과 정련소를 가져올 EVE 얼라이언스 ID입니다."
+
+msgid ""
+"Activity rate: share of the corp's characters (EVE member count) that logged"
+" in within the active days."
+msgstr "활동률: 활동 기간 내에 로그인한 법인 캐릭터의 비율(EVE 구성원 수 기준)."
+
+msgid ""
+"Divide PvP and fleet values by the active members, so small but very active "
+"corps are not outranked by size alone."
+msgstr "PvP와 함대 값을 활성 구성원 수로 나눠, 규모는 작지만 매우 활발한 법인이 규모만으로 밀리지 않게 합니다."
+
+msgid "R64 moons are kept by the alliance and never put into a round."
+msgstr "R64 문은 얼라이언스가 보유하며 라운드에 넣지 않습니다."
+
+msgid "Max. R32 moons per corp and round. Empty = no limit."
+msgstr "법인당, 라운드당 최대 R32 문 수. 비우면 제한 없음."
+
+msgid "Max. R16 moons per corp and round. Empty = no limit."
+msgstr "법인당, 라운드당 최대 R16 문 수. 비우면 제한 없음."
+
+msgid ""
+"Bonus points if the corp applied in the previous round and got no moon at "
+"all. 0 = off."
+msgstr "법인이 이전 라운드에 신청했지만 문을 전혀 받지 못한 경우의 보너스 점수. 0 = 끔."
+
+msgid ""
+"Bonus points if the corp got moons in the previous round, but no R32. 0 = "
+"off."
+msgstr "법인이 이전 라운드에 문을 받았지만 R32는 없었던 경우의 보너스 점수. 0 = 끔."
+
+msgid "Maximum number of moons a single corp can receive per round."
+msgstr "한 법인이 라운드마다 받을 수 있는 문의 최대 개수."
+
+msgid "Maximum number of moons a corp can put on its wishlist."
+msgstr "법인이 희망 목록에 넣을 수 있는 문의 최대 개수."
+
+msgid ""
+"A player counts as active if one of his characters logged in within this "
+"many days."
+msgstr "플레이어는 캐릭터 중 하나가 이 일수 안에 로그인했다면 활성으로 간주됩니다."
+
+msgid ""
+"Applications stay open this many days after a round is opened, then it is "
+"distributed once."
+msgstr "라운드를 연 뒤 이 일수 동안 신청을 받고, 이후 라운드를 한 번 배분합니다."
+
+msgid ""
+"Corps may only apply after they have been in the alliance this many months "
+"(counted from their last join, EVE alliance history). 0 = off."
+msgstr ""
+"법인은 얼라이언스에 이 개월 수 이상 속해 있어야 신청할 수 있습니다(마지막 가입일 기준, EVE 얼라이언스 기록). 0 = 끔."
+
+msgid ""
+"Besides the CEO, also directors (Corptools role data) may apply for their "
+"corp."
+msgstr "CEO 외에 이사(Corptools 역할 데이터)도 자신의 법인을 위해 신청할 수 있습니다."
+
+msgid "settings"
+msgstr "설정"
+
+msgid "unknown"
+msgstr "알 수 없음"
+
+msgid "Moon name, e.g. 'R-ARKN VII - Moon 3'"
+msgstr "문 이름, 예: 'R-ARKN VII - Moon 3'"
+
+msgid ""
+"Filled automatically from the EVE map data (SDE) – used for the region tabs."
+msgstr "EVE 지도 데이터(SDE)에서 자동으로 채워집니다 – 지역 탭에 사용됩니다."
+
+msgid "Refinery structure ID (set automatically by the Corptools import)."
+msgstr "정련소 구조물 ID(Corptools 가져오기에서 자동 설정)."
+
+msgid "Corp that currently owns the moon (alliance corp known in AA)."
+msgstr "현재 이 문을 소유한 법인(AA에 알려진 얼라이언스 법인)."
+
+msgid ""
+"Owner as written in the sheet – kept even if the corp is not known in AA."
+msgstr "시트에 적힌 대로의 소유자 – AA에서 법인을 알 수 없어도 그대로 유지됩니다."
+
+msgid ""
+"Ore composition, e.g. [{'ore': 'Zircon', 'percent': 24.5}, ...] – filled by "
+"the scan/sheet import."
+msgstr ""
+"광석 구성, 예: [{'ore': 'Zircon', 'percent': 24.5}, ...] – 스캔/시트 가져오기로 채워집니다."
+
+msgid ""
+"Monthly rental of the moon in ISK (from the owner sheet), shown with the "
+"moon."
+msgstr "문의 월 임대료(ISK, 소유자 시트 기준), 문과 함께 표시됩니다."
+
+msgid "Inactive moons are not added to new rounds."
+msgstr "비활성 문은 새 라운드에 추가되지 않습니다."
+
+msgid "Last seen in Corptools import."
+msgstr "Corptools 가져오기에서 마지막으로 확인됨."
+
+msgid "Draft"
+msgstr "초안"
+
+msgid "Applications open"
+msgstr "신청 접수 중"
+
+msgid "Closed – waiting for evaluation"
+msgstr "마감 – 평가 대기 중"
+
+msgid "Distributed"
+msgstr "배분 완료"
+
+msgid "e.g. 'Moon Distribution H1/2027'"
+msgstr "예: 'Moon Distribution H1/2027'"
+
+msgid "Set automatically when the round is opened."
+msgstr "라운드를 열 때 자동으로 설정됩니다."
+
+msgid ""
+"Set automatically when the round is opened; the round is distributed once at"
+" this time."
+msgstr "라운드를 열 때 자동으로 설정됩니다. 이 시각에 라운드를 한 번 배분합니다."
+
+msgid "Start of the activity period that is checked."
+msgstr "확인할 활동 기간의 시작."
+
+msgid "End of the activity period that is checked."
+msgstr "확인할 활동 기간의 끝."
+
+msgid ""
+"Entered by a Mining Officer (Excel template or 'apply for corp'), not by the"
+" corp itself. If the corp has no player in the Auth, it is rated by PvP and "
+"fleets only."
+msgstr ""
+"마이닝 오피서가 입력합니다(Excel 템플릿 또는 '법인 대신 신청'), 법인 자체가 입력하지 않습니다. 법인에 Auth에 등록된 "
+"플레이어가 없으면 PvP와 함대로만 평가됩니다."
+
+msgid "Member count according to EVE."
+msgstr "EVE 기준 구성원 수."
+
+msgid "Characters in the corp that logged in within the active days."
+msgstr "활동 기간 내에 로그인한 법인 캐릭터."
+
+msgid "Active characters / EVE member count in %."
+msgstr "활성 캐릭터 / EVE 구성원 수(%)."
+
+msgid "Weighted activity score before bonuses."
+msgstr "보너스 전 가중 활동 점수."
+
+msgid "Compensation for a bad result in the previous round."
+msgstr "이전 라운드에서 나쁜 결과에 대한 보상."
+
+msgid "Bonus set by the Mining Officer."
+msgstr "마이닝 오피서가 설정한 보너스."
+
+msgid "zKillboard could not be reached."
+msgstr "zKillboard에 연결할 수 없습니다."
+
+msgid "No Auth access: active members and activity rate were not rated."
+msgstr "Auth 접근 권한 없음: 활성 구성원과 활동률은 평가되지 않았습니다."
+
+msgid "Which wish of the corp this was."
+msgstr "법인의 어떤 희망 사항이었는지."
+
+msgid "Order in which the moon was assigned."
+msgstr "문이 배정된 순서."
+
+msgid "Start of the current alliance membership according to ESI."
+msgstr "ESI 기준 현재 얼라이언스 가입의 시작일."
+
+msgid "Last successful ESI check."
+msgstr "마지막으로 성공한 ESI 확인."
+
+msgid "Exception: the corp may apply although it is still in its probation."
+msgstr "예외: 아직 수습 기간이어도 법인이 신청할 수 있습니다."
+
+msgid "corp probation"
+msgstr "법인 수습 기간"
+
+msgid "corp probations"
+msgstr "법인 수습 기간"
+
+msgid "Display name, e.g. 'SIG G-4'."
+msgstr "표시 이름, 예: 'SIG G-4'."
+
+msgid "SIG"
+msgstr "SIG"
+
+msgid "SIGs"
+msgstr "SIG"
+
+msgid "waiting for approval"
+msgstr "승인 대기 중"
+
+msgid "approved"
+msgstr "승인됨"
+
+msgid "rejected"
+msgstr "거부됨"
+
+msgid "Why the SIG needs the moon."
+msgstr "SIG가 이 문이 필요한 이유."
+
+msgid "SIG claim"
+msgstr "SIG 예약"
+
+msgid "SIG claims"
+msgstr "SIG 예약"
+
+msgid "Officer: apply for"
+msgstr "오피서: 다음 법인을 위해 신청"
+
+msgid "Open"
+msgstr "열기"
+
+msgid "No alliance corps found – check the Alliance ID in the settings."
+msgstr "얼라이언스 법인을 찾을 수 없습니다 – 설정의 얼라이언스 ID를 확인하세요."
+
+msgid "Open settings"
+msgstr "설정 열기"
+
+msgid "Click to sort, Shift+click to add a sort level"
+msgstr "클릭하여 정렬, Shift+클릭으로 정렬 단계 추가"
+
+msgid "Application"
+msgstr "신청"
+
+msgid "Applications until"
+msgstr "신청 마감"
+
+msgid "How it works"
+msgstr "작동 방식"
+
+msgid ""
+"Tick every moon your corp wants – up to %(max_wishes)s. All ticked moons "
+"count the same: when it is your corp's turn in the distribution, you get the"
+" best of your moons that is still free (rarity first, then share of the "
+"valuable ore). You can change your choice until applications close."
+msgstr ""
+"법인이 원하는 문을 모두 체크하세요 – 최대 %(max_wishes)s개까지. 체크한 문은 모두 같은 가치를 가집니다: 배분에서 법인의 "
+"차례가 되면, 아직 비어 있는 문 중 가장 좋은 문을 받습니다(먼저 희귀도, 그다음 귀중한 광석의 비율). 신청이 마감될 때까지 선택을 "
+"바꿀 수 있습니다."
+
+msgid "moons selected"
+msgstr "개의 문 선택됨"
+
+msgid "Too many – untick some moons."
+msgstr "너무 많습니다 – 일부 문의 체크를 해제하세요."
+
+msgid "Wanted"
+msgstr "희망"
+
+msgid "Moon"
+msgstr "문"
+
+msgid "Rarity, then best share"
+msgstr "희귀도, 그다음 최고 비율"
+
+msgid "Rarity"
+msgstr "희귀도"
+
+msgid "Share of the valuable ore"
+msgstr "귀중한 광석의 비율"
+
+msgid "Best %%"
+msgstr "최고 %%"
+
+msgid "Monthly rental (owner sheet)"
+msgstr "월 임대료(소유자 시트)"
+
+msgid "Rental / month"
+msgstr "임대료 / 월"
+
+msgid "Composition"
+msgstr "구성"
+
+msgid "Current owner"
+msgstr "현재 소유자"
+
+msgid "Your selection counts across all region tabs."
+msgstr "선택은 모든 지역 탭에 적용됩니다."
+
+msgid "Comment (optional)"
+msgstr "댓글(선택)"
+
+msgid "Save application"
+msgstr "신청 저장"
+
+msgid "Cancel"
+msgstr "취소"
+
+msgid "Moon Distribution"
+msgstr "문 배분"
+
+msgid "Rounds"
+msgstr "라운드"
+
+msgid "New round"
+msgstr "새 라운드"
+
+msgid "Moons"
+msgstr "문"
+
+msgid "Corps"
+msgstr "법인"
+
+msgid "Settings"
+msgstr "설정"
+
+msgid "Alliance corps"
+msgstr "얼라이언스 법인"
+
+msgid "Update join dates from ESI"
+msgstr "ESI에서 가입일 업데이트"
+
+msgid "No alliance ID set."
+msgstr "얼라이언스 ID가 설정되지 않았습니다."
+
+msgid ""
+"Probation: corps can apply after %(months)s months in the alliance, counted "
+"from their last join (EVE alliance history)."
+msgstr ""
+"수습 기간: 법인은 마지막 가입일부터 얼라이언스에 %(months)s개월 있은 뒤 신청할 수 있습니다(EVE 얼라이언스 기록)."
+
+msgid "Probation is switched off (0 months) – every alliance corp can apply."
+msgstr "수습 기간이 꺼져 있습니다(0개월) – 얼라이언스의 모든 법인이 신청할 수 있습니다."
+
+msgid "Change"
+msgstr "변경"
+
+msgid ""
+"Join dates are updated automatically when a round is opened and before it is"
+" distributed."
+msgstr "가입일은 라운드를 열 때와 배분하기 전에 자동으로 업데이트됩니다."
+
+msgid "Last update"
+msgstr "마지막 업데이트"
+
+msgid "Corps without Auth access"
+msgstr "Auth 접근 권한이 없는 법인"
+
+msgid ""
+"no player of the corp is registered in the Auth. Such corps can apply via "
+"the Excel template: download it on the round page, send it to the CEO, "
+"import the returned file. They are then rated by PvP and fleets only."
+msgstr ""
+"법인의 플레이어가 Auth에 등록되어 있지 않습니다. 이런 법인은 Excel 템플릿으로 신청할 수 있습니다: 라운드 페이지에서 내려받아 "
+"CEO에게 보내고, 돌아온 파일을 가져오세요. 이후에는 PvP와 함대로만 평가됩니다."
+
+msgid "Corporation"
+msgstr "법인"
+
+msgid "Members in EVE"
+msgstr "EVE 구성원 수"
+
+msgid "Players with their main in the corp registered in the Auth"
+msgstr "메인 캐릭터가 법인에 있고 Auth에 등록된 플레이어"
+
+msgid "In the Auth"
+msgstr "Auth 등록"
+
+msgid "In the alliance since"
+msgstr "얼라이언스 가입일"
+
+msgid "Probation until"
+msgstr "수습 기간 종료일"
+
+msgid "Status"
+msgstr "상태"
+
+msgid "Exception"
+msgstr "예외"
+
+msgid "In probation"
+msgstr "수습 기간 중"
+
+msgid "No join date from ESI yet – the corp is not blocked."
+msgstr "ESI에서 아직 가입일을 받지 못했습니다 – 법인은 차단되지 않았습니다."
+
+msgid "Unknown"
+msgstr "알 수 없음"
+
+msgid "May apply"
+msgstr "신청 가능"
+
+msgid "Remove exception"
+msgstr "예외 삭제"
+
+msgid "Reason"
+msgstr "사유"
+
+msgid "Allow"
+msgstr "허용"
+
+msgid "No alliance corps known in AA."
+msgstr "AA에 알려진 얼라이언스 법인이 없습니다."
+
+msgid "No alliance configured yet."
+msgstr "아직 얼라이언스가 설정되지 않았습니다."
+
+msgid "Open rounds"
+msgstr "진행 중인 라운드"
+
+msgid "moons in the pool"
+msgstr "풀에 있는 문"
+
+msgid "applications"
+msgstr "신청"
+
+msgid "activity checked"
+msgstr "활동 확인됨"
+
+msgid "Applications open on"
+msgstr "신청 접수 시작일"
+
+msgid "applied"
+msgstr "신청함"
+
+msgid "Change wishlist"
+msgstr "희망 목록 변경"
+
+msgid "Apply"
+msgstr "신청"
+
+msgid "Only the CEO or a director of a corp can apply."
+msgstr "법인의 CEO 또는 이사만 신청할 수 있습니다."
+
+msgid "There is no open round at the moment."
+msgstr "현재 진행 중인 라운드가 없습니다."
+
+msgid "All rounds"
+msgstr "모든 라운드"
+
+msgid "Round"
+msgstr "라운드"
+
+msgid "Applications"
+msgstr "신청"
+
+msgid "Application end"
+msgstr "신청 마감"
+
+msgid "No rounds yet."
+msgstr "아직 라운드가 없습니다."
+
+msgid "Add moon"
+msgstr "문 추가"
+
+msgid "Moon name"
+msgstr "문 이름"
+
+msgid "System"
+msgstr "시스템"
+
+msgid "Region"
+msgstr "지역"
+
+msgid "Owner corp"
+msgstr "소유 법인"
+
+msgid "Linked to AA corp"
+msgstr "AA 법인과 연결됨"
+
+msgid "Rental / month (ISK)"
+msgstr "임대료 / 월(ISK)"
+
+msgid "Notes (shown to applicants)"
+msgstr "메모(신청자에게 표시)"
+
+msgid "Active (added to new rounds)"
+msgstr "활성(새 라운드에 추가)"
+
+msgid "Save"
+msgstr "저장"
+
+msgid "Import from Corptools"
+msgstr "Corptools에서 가져오기"
+
+msgid "Add moons / rarity from scans"
+msgstr "스캔에서 문 / 희귀도 추가"
+
+msgid "Add manually"
+msgstr "수동으로 추가"
+
+msgid ""
+"The import takes all Athanors and Tataras of the alliance corps from "
+"Corptools (runs daily)."
+msgstr "가져오기는 Corptools에서 얼라이언스 법인의 모든 Athanor와 Tatara를 가져옵니다(매일 실행)."
+
+msgid "Missing rarities are filled automatically from aa-moonmining."
+msgstr "누락된 희귀도는 aa-moonmining에서 자동으로 채워집니다."
+
+msgid "Paste moon scans or a moon list"
+msgstr "문 스캔 또는 문 목록 붙여넣기"
+
+msgid ""
+"Paste the copied results of the in-game moon scan (any number of moons at "
+"once) – the rarity is taken from the best ore. A simple list with one moon "
+"per line also works:"
+msgstr ""
+"게임 내 문 스캔 결과를 복사해 붙여넣으세요(한 번에 원하는 만큼) – 희귀도는 가장 좋은 광석에서 가져옵니다. 한 줄에 문 하나씩 적은"
+" 간단한 목록도 작동합니다:"
+
+msgid ""
+"Rows copied from your moon sheets work directly (system | planet | moon, "
+"with category and/or ores and shares, or with the owner corp, in any of the "
+"usual layouts) – ores become the moon's composition, a corp name becomes its"
+" current owner. With 'Overwrite' an owner list updates the owners."
+msgstr ""
+"문 시트에서 복사한 행은 바로 작동합니다(시스템 | 행성 | 문, 카테고리 및/또는 광석과 비율, 또는 소유 법인 포함, 일반적인 형식 "
+"중 무엇이든) – 광석은 문의 구성이 되고, 법인 이름은 현재 소유자가 됩니다. '덮어쓰기'를 선택하면 소유자 목록으로 소유자가 "
+"업데이트됩니다."
+
+msgid "Create missing moons"
+msgstr "누락된 문 생성"
+
+msgid "Overwrite rarities that are already set"
+msgstr "이미 설정된 희귀도 덮어쓰기"
+
+msgid "Apply scans"
+msgstr "스캔 적용"
+
+msgid "Take all from aa-moonmining"
+msgstr "aa-moonmining에서 모두 가져오기"
+
+msgid "All regions"
+msgstr "모든 지역"
+
+msgid "Other"
+msgstr "기타"
+
+msgid "All"
+msgstr "전체"
+
+msgid "No rarity"
+msgstr "희귀도 없음"
+
+msgid "Search moon / system"
+msgstr "문 / 시스템 검색"
+
+msgid "Selected moons"
+msgstr "선택한 문"
+
+msgid "Set rarity"
+msgstr "희귀도 설정"
+
+msgid "Remove rarity"
+msgstr "희귀도 제거"
+
+msgid "Activate"
+msgstr "활성화"
+
+msgid "Deactivate"
+msgstr "비활성화"
+
+msgid "Owner"
+msgstr "소유자"
+
+msgid "Last assigned"
+msgstr "마지막 배정"
+
+msgid "Source"
+msgstr "출처"
+
+msgid "Active"
+msgstr "활성"
+
+msgid "Sheet / manual"
+msgstr "시트 / 수동"
+
+msgid "Sheet"
+msgstr "시트"
+
+msgid "No moons found."
+msgstr "문을 찾을 수 없습니다."
+
+msgid ""
+"Applications open for %(application_days)s days once the round is opened"
+msgstr "라운드를 연 뒤 %(application_days)s일 동안 신청 접수"
+
+msgid "Activity checked"
+msgstr "활동 확인"
+
+msgid "Edit"
+msgstr "편집"
+
+msgid "Open for applications (%(application_days)s days)"
+msgstr "신청 접수 열기(%(application_days)s일)"
+
+msgid "Delete this draft?"
+msgstr "이 초안을 삭제할까요?"
+
+msgid "Delete"
+msgstr "삭제"
+
+msgid "Close applications now and distribute?"
+msgstr "지금 신청을 마감하고 배분할까요?"
+
+msgid "Close now & distribute"
+msgstr "지금 마감하고 배분"
+
+msgid ""
+"Re-run evaluation and distribution? The current result will be replaced."
+msgstr "평가와 배분을 다시 실행할까요? 현재 결과는 교체됩니다."
+
+msgid "Re-run distribution"
+msgstr "배분 다시 실행"
+
+msgid ""
+"The distribution failed. An officer can start it again with “Re-run "
+"distribution”."
+msgstr "배분에 실패했습니다. 오피서는 “배분 다시 실행”으로 다시 시작할 수 있습니다."
+
+msgid "Applications are closed – the distribution is running."
+msgstr "신청이 마감되었습니다 – 배분이 진행 중입니다."
+
+msgid "Excel template"
+msgstr "Excel 템플릿"
+
+msgid "Download template"
+msgstr "템플릿 다운로드"
+
+msgid "Import filled templates"
+msgstr "작성된 템플릿 가져오기"
+
+msgid ""
+"For corps that cannot log in: the CEO enters the corp ticker and an x next "
+"to the wanted moons and sends the file back. Several files can be imported "
+"at once; the corp is taken from the ticker in the file."
+msgstr ""
+"로그인할 수 없는 법인의 경우: CEO가 법인 티커와 원하는 문 옆에 x를 입력하고 파일을 돌려보냅니다. 여러 파일을 한 번에 가져올 수"
+" 있으며, 법인은 파일의 티커로 판별됩니다."
+
+msgid "Apply / change wishlist for"
+msgstr "다음 대상의 신청 / 희망 목록 변경"
+
+msgid "Still in its probation – can apply later"
+msgstr "아직 수습 기간 중 – 나중에 신청할 수 있습니다"
+
+msgid "more…"
+msgstr "더 보기…"
+
+msgid "Ranking"
+msgstr "순위"
+
+msgid "Weights"
+msgstr "가중치"
+
+msgid "Active members"
+msgstr "활성 구성원"
+
+msgid "Activity rate"
+msgstr "활동률"
+
+msgid "values per active member"
+msgstr "활성 구성원당 값"
+
+msgid "max. moons per corp"
+msgstr "법인당 최대 문"
+
+msgid "max. R32"
+msgstr "최대 R32"
+
+msgid "max. R16"
+msgstr "최대 R16"
+
+msgid "compensation"
+msgstr "보상"
+
+msgid "no moon"
+msgstr "문 없음"
+
+msgid "no R32 last round"
+msgstr "지난 라운드 R32 없음"
+
+msgid "Each criterion is scaled 0–100 against the best applicant."
+msgstr "각 기준은 최고 신청과 비교해 0–100으로 환산됩니다."
+
+msgid "Not considered – still in the %(months)s-month probation:"
+msgstr "고려되지 않음 – 아직 %(months)s개월 수습 기간 중:"
+
+msgid "Kills"
+msgstr "킬"
+
+msgid "Active players / players registered in the Auth"
+msgstr "활성 플레이어 / Auth에 등록된 플레이어"
+
+msgid "Active / members"
+msgstr "활성 / 구성원"
+
+msgid "Active characters / EVE member count"
+msgstr "활성 캐릭터 / EVE 구성원 수"
+
+msgid "Fleets"
+msgstr "함대"
+
+msgid "Activity"
+msgstr "활동"
+
+msgid "Bonus"
+msgstr "보너스"
+
+msgid "Score"
+msgstr "점수"
+
+msgid ""
+"No Auth access: rated by PvP and fleets only, active members and activity "
+"rate were not rated"
+msgstr "Auth 접근 권한 없음: PvP와 함대로만 평가, 활성 구성원과 활동률은 평가되지 않음"
+
+msgid "zKillboard not reachable"
+msgstr "zKillboard에 연결할 수 없음"
+
+msgid "Compensation for the previous round"
+msgstr "이전 라운드 보상"
+
+msgid "No applications."
+msgstr "신청이 없습니다."
+
+msgid "Bonus points"
+msgstr "보너스 점수"
+
+msgid ""
+"Extra points on top of the activity score, e.g. for corps that got little "
+"last time. Corps that did badly in the previous round also get an automatic "
+"compensation bonus."
+msgstr ""
+"활동 점수에 더해지는 추가 점수입니다. 예: 지난번에 적게 받은 법인. 이전 라운드에서 결과가 나빴던 법인에는 자동 보상 보너스도 "
+"주어집니다."
+
+msgid "No manual bonuses."
+msgstr "수동 보너스가 없습니다."
+
+msgid "Reason (visible to everyone)"
+msgstr "사유(모두에게 표시)"
+
+msgid "Save bonus"
+msgstr "보너스 저장"
+
+msgid "Reserved for SIGs"
+msgstr "SIG용으로 예약됨"
+
+msgid "%(n)s claim waiting for approval"
+msgstr "승인 대기 중인 예약 %(n)s건"
+
+msgid "SIG page"
+msgstr "SIG 페이지"
+
+msgid "None approved yet."
+msgstr "아직 승인된 것이 없습니다."
+
+msgid ""
+"Waiting claims count only after approval – unapproved claims are distributed"
+" normally."
+msgstr "대기 중인 예약은 승인 후에만 반영됩니다 – 승인되지 않은 예약은 정상적으로 배분됩니다."
+
+msgid "Number of corps that have this moon on their wishlist"
+msgstr "이 문을 희망 목록에 넣은 법인 수"
+
+msgid "Assigned to"
+msgstr "배정 대상"
+
+msgid "Reserved for a SIG – not distributed"
+msgstr "SIG용으로 예약됨 – 배분되지 않음"
+
+msgid "SIG claim waiting for approval"
+msgstr "승인 대기 중인 SIG 예약"
+
+msgid "No moons in this round."
+msgstr "이번 라운드에 문이 없습니다."
+
+msgid "Your applications"
+msgstr "내 신청"
+
+msgid ""
+"Applications of corps in their probation are not considered in the "
+"distribution."
+msgstr "수습 기간 중인 법인의 신청은 배분에서 고려되지 않습니다."
+
+msgid "Entered by a Mining Officer (Excel template or apply for corp)"
+msgstr "마이닝 오피서가 입력(Excel 템플릿 또는 법인 대신 신청)"
+
+msgid "entered by officer"
+msgstr "오피서가 입력"
+
+msgid "by"
+msgstr "입력자"
+
+msgid ""
+"%(ingame)s members in EVE · %(total)s in the Auth · %(active)s active "
+"players"
+msgstr "EVE 구성원 %(ingame)s명 · Auth 등록 %(total)s명 · 활성 플레이어 %(active)s명"
+
+msgid "Withdraw this application?"
+msgstr "이 신청을 철회할까요?"
+
+msgid "Withdraw"
+msgstr "철회"
+
+msgid "Edit round"
+msgstr "라운드 편집"
+
+msgid "Name"
+msgstr "이름"
+
+msgid "Description (shown to the corps)"
+msgstr "설명(법인에 표시)"
+
+msgid ""
+"The application phase starts when you open the round and lasts "
+"%(application_days)s days. Afterwards the round is evaluated and distributed"
+" automatically – exactly once."
+msgstr ""
+"신청 기간은 라운드를 여는 순간 시작되어 %(application_days)s일 동안 지속됩니다. 이후 라운드는 자동으로 평가되고 정확히"
+" 한 번 배분됩니다."
+
+msgid "Activity period from"
+msgstr "활동 기간 시작"
+
+msgid "Activity period to"
+msgstr "활동 기간 종료"
+
+msgid "Moons in this round"
+msgstr "이번 라운드의 문"
+
+msgid "None"
+msgstr "없음"
+
+msgid "All in %(region)s"
+msgstr "%(region)s의 모두"
+
+msgid "None in %(region)s"
+msgstr "%(region)s에 없음"
+
+msgid "No active moons yet."
+msgstr "아직 활성 문이 없습니다."
+
+msgid "Import or add moons"
+msgstr "문 가져오기 또는 추가"
+
+msgid "Alliance"
+msgstr "얼라이언스"
+
+msgid "Alliance ID"
+msgstr "얼라이언스 ID"
+
+msgid "corps known in AA"
+msgstr "AA에 알려진 법인"
+
+msgid "Probation (months)"
+msgstr "수습 기간(개월)"
+
+msgid "Corps, join dates and exceptions"
+msgstr "법인, 가입일 및 예외"
+
+msgid ""
+"Each criterion is scaled 0–100 against the best applicant, then the weighted"
+" average gives the score. Weight 0 = criterion ignored."
+msgstr "각 기준은 최고 신청과 비교해 0–100으로 환산되고, 가중 평균이 점수가 됩니다. 가중치 0 = 해당 기준 무시."
+
+msgid ""
+"Active members = number of players (AA users with their main in the corp) "
+"who logged in recently – favours big corps. Activity rate = share of all "
+"characters in the corp (EVE member count) that logged in recently – favours "
+"corps where most members are really active, regardless of size."
+msgstr ""
+"활성 구성원 = 최근 로그인한 플레이어 수(메인 캐릭터가 법인에 있는 AA 사용자) – 큰 법인에 유리합니다. 활동률 = 최근 로그인한 "
+"법인 전체 캐릭터의 비율(EVE 구성원 수 기준) – 규모와 상관없이 대부분의 구성원이 실제로 활발한 법인에 유리합니다."
+
+msgid "Per active member (helps small corps)"
+msgstr "활성 구성원당(작은 법인에 도움)"
+
+msgid "Rules"
+msgstr "규칙"
+
+msgid "Application phase (days)"
+msgstr "신청 기간(일)"
+
+msgid "Starts when you open a round, then it is distributed once."
+msgstr "라운드를 열 때 시작되며, 이후 라운드를 한 번 배분합니다."
+
+msgid "Max. moons per corp"
+msgstr "법인당 최대 문 수"
+
+msgid "Max. wishes per application"
+msgstr "신청당 최대 희망 수"
+
+msgid "Active = login within days"
+msgstr "활성 = 일수 내 로그인"
+
+msgid "Directors may apply too"
+msgstr "이사도 신청 가능"
+
+msgid "Fairness"
+msgstr "공정성"
+
+msgid "Exclude R64 moons"
+msgstr "R64 문 제외"
+
+msgid "Max. R32 per corp"
+msgstr "법인당 최대 R32"
+
+msgid "Max. R16 per corp"
+msgstr "법인당 최대 R16"
+
+msgid "Bonus: no moon last round"
+msgstr "보너스: 지난 라운드 문 없음"
+
+msgid "Bonus: no R32 last round"
+msgstr "보너스: 지난 라운드 R32 없음"
+
+msgid ""
+"Bonus points are added to the score (0–100). Manual bonuses per corp are set"
+" on the round page. For small corps also consider “Per active member” in the"
+" weights."
+msgstr ""
+"보너스 점수는 점수(0–100)에 더해집니다. 법인별 수동 보너스는 라운드 페이지에서 설정합니다. 작은 법인의 경우 가중치의 “활성 "
+"구성원당”도 고려하세요."
+
+msgid "Save settings"
+msgstr "설정 저장"
+
+msgid "Claim moons for %(sig)s"
+msgstr "%(sig)s용 문 예약"
+
+msgid ""
+"Tick the moons the SIG needs for this round. New and changed claims wait for"
+" a Mining Officer's approval; approved moons are not distributed. Unticking "
+"a moon withdraws the claim. Moons another SIG already claimed can't be "
+"ticked."
+msgstr ""
+"이번 라운드에 SIG가 필요한 문을 체크하세요. 새로 추가하거나 변경한 예약은 마이닝 오피서의 승인을 기다립니다. 승인된 문은 배분되지 "
+"않습니다. 문의 체크를 해제하면 예약이 철회됩니다. 다른 SIG가 이미 예약한 문은 체크할 수 없습니다."
+
+msgid "Claim"
+msgstr "예약"
+
+msgid "claimed by %(sig)s"
+msgstr "%(sig)s이(가) 예약함"
+
+msgid "Reason (for the Mining Officers)"
+msgstr "사유(마이닝 오피서용)"
+
+msgid "Save claims"
+msgstr "예약 저장"
+
+msgid ""
+"SIGs (e.g. G-4) can reserve moons for a round before it is distributed. The "
+"SIG leaders tick the moons, a Mining Officer approves them. Approved moons "
+"are taken out of the distribution and can't be applied for."
+msgstr ""
+"SIG(예: G-4)는 라운드가 배분되기 전에 문을 예약할 수 있습니다. SIG 리더가 문을 체크하면 마이닝 오피서가 승인합니다. 승인된"
+" 문은 배분에서 빠지며 신청할 수 없습니다."
+
+msgid "Decision"
+msgstr "결정"
+
+msgid "Note (optional)"
+msgstr "메모(선택)"
+
+msgid "Approve"
+msgstr "승인"
+
+msgid "Reject"
+msgstr "거부"
+
+msgid "Approve all waiting claims of %(sig)s"
+msgstr "%(sig)s의 대기 중인 예약 모두 승인"
+
+msgid ""
+"No round in preparation or open for applications – SIGs can claim moons as "
+"soon as a round is created."
+msgstr "준비 중이거나 신청 접수 중인 라운드가 없습니다 – 라운드가 만들어지면 SIG가 바로 문을 예약할 수 있습니다."
+
+msgid "Manage SIGs"
+msgstr "SIG 관리"
+
+msgid ""
+"A SIG is an AA group. Its group leaders (Group Management → leaders) may "
+"claim moons for it."
+msgstr "SIG는 AA 그룹입니다. 그룹 리더(그룹 관리 → 리더)가 SIG를 위해 문을 예약할 수 있습니다."
+
+msgid "AA group"
+msgstr "AA 그룹"
+
+msgid "no group leader set"
+msgstr "그룹 리더가 설정되지 않음"
+
+msgid "No SIGs yet."
+msgstr "아직 SIG가 없습니다."
+
+msgid "AA group …"
+msgstr "AA 그룹 …"
+
+msgid "Display name, e.g. SIG G-4"
+msgstr "표시 이름, 예: SIG G-4"
+
+msgid "Add as SIG"
+msgstr "SIG로 추가"
+
+msgid ""
+"The task queue is not reachable right now – please try again in a few "
+"minutes."
+msgstr "작업 큐에 지금 연결할 수 없습니다 – 몇 분 후에 다시 시도하세요."
+
+msgid "Applications for this round are not open."
+msgstr "이 라운드의 신청은 열려 있지 않습니다."
+
+msgid ""
+"%(corp)s has been in the alliance since %(joined)s – corps can apply after "
+"%(months)s months, i.e. from %(end)s."
+msgstr ""
+"%(corp)s은(는) %(joined)s부터 얼라이언스에 있었습니다 – 법인은 %(months)s개월 후, 즉 %(end)s부터 신청할"
+" 수 있습니다."
+
+msgid "Officers can make an exception on the Corps page."
+msgstr "오피서는 법인 페이지에서 예외를 둘 수 있습니다."
+
+msgid "Application for %(corp)s saved."
+msgstr "%(corp)s의 신청을 저장했습니다."
+
+msgid "The round is no longer open."
+msgstr "이 라운드는 더 이상 열려 있지 않습니다."
+
+msgid "Application withdrawn."
+msgstr "신청을 철회했습니다."
+
+msgid "Round created as draft. Open it when everything is set."
+msgstr "라운드를 초안으로 만들었습니다. 모두 준비되면 여세요."
+
+msgid "A distributed round can't be edited anymore."
+msgstr "배분된 라운드는 더 이상 편집할 수 없습니다."
+
+msgid "Round saved."
+msgstr "라운드를 저장했습니다."
+
+msgid "Add at least one moon to the round first."
+msgstr "먼저 라운드에 문을 하나 이상 추가하세요."
+
+msgid ""
+"Round is open for applications until %(end)s EVE time – then it is "
+"distributed automatically."
+msgstr "라운드는 EVE 시간 %(end)s까지 신청을 받으며, 이후 자동으로 배분됩니다."
+
+msgid "Applications closed – distribution is running, reload in a moment."
+msgstr "신청 마감 – 배분이 진행 중입니다. 잠시 후 새로고침하세요."
+
+msgid ""
+"The round is closed; start the distribution with 'Re-run distribution' "
+"later."
+msgstr "라운드가 마감되었습니다. 나중에 “배분 다시 실행”으로 배분을 시작하세요."
+
+msgid "Distribution restarted – reload in a moment."
+msgstr "배분을 다시 시작했습니다 – 잠시 후 새로고침하세요."
+
+msgid "Draft deleted."
+msgstr "초안을 삭제했습니다."
+
+msgid "The round is already distributed – bonuses can't be changed anymore."
+msgstr "라운드가 이미 배분되어 보너스를 더 이상 바꿀 수 없습니다."
+
+msgid "Bonus saved."
+msgstr "보너스를 저장했습니다."
+
+msgid "Bonus removed."
+msgstr "보너스를 삭제했습니다."
+
+msgid "Please choose a corp of the alliance."
+msgstr "얼라이언스의 법인을 선택하세요."
+
+msgid "No moons selected."
+msgstr "선택된 문이 없습니다."
+
+msgid "Rarity set for %(n)s moons."
+msgstr "%(n)s개 문의 희귀도를 설정했습니다."
+
+msgid "%(n)s moons updated."
+msgstr "%(n)s개 문을 업데이트했습니다."
+
+msgid "Unknown action."
+msgstr "알 수 없는 작업입니다."
+
+msgid "No moons recognised in the pasted text."
+msgstr "붙여넣은 텍스트에서 문을 인식하지 못했습니다."
+
+msgid "Import started – you get a notification with the result in a moment."
+msgstr "가져오기를 시작했습니다 – 곧 결과 알림을 받게 됩니다."
+
+msgid "Moon saved."
+msgstr "문을 저장했습니다."
+
+msgid ""
+"Import from Corptools started – you get a notification with the result."
+msgstr "Corptools 가져오기를 시작했습니다 – 결과 알림을 받게 됩니다."
+
+msgid "Settings saved."
+msgstr "설정을 저장했습니다."
+
+msgid "%(corp)s may apply despite its probation."
+msgstr "%(corp)s은(는) 수습 기간에도 신청할 수 있습니다."
+
+msgid "Exception for %(corp)s removed."
+msgstr "%(corp)s의 예외를 삭제했습니다."
+
+msgid ""
+"Join dates are being updated from ESI – you get a notification when done."
+msgstr "ESI에서 가입일을 업데이트하는 중입니다 – 완료되면 알림을 받게 됩니다."
+
+msgid "Please choose at least one file."
+msgstr "파일을 하나 이상 선택하세요."
+
+msgid "%(file)s: application of %(corp)s with %(n)s moons saved."
+msgstr "%(file)s: %(corp)s의 신청(문 %(n)s개)을 저장했습니다."
+
+msgid "%(file)s: not imported – %(reason)s"
+msgstr "%(file)s: 가져오지 않음 – %(reason)s"
+
+msgid "You do not lead a SIG."
+msgstr "당신은 SIG를 이끌고 있지 않습니다."
+
+msgid "Only the leaders of %(sig)s can claim moons for it."
+msgstr "%(sig)s의 리더만 이 SIG를 위해 문을 예약할 수 있습니다."
+
+msgid ""
+"Claims of %(sig)s saved – %(n)s new, waiting for approval by a Mining "
+"Officer."
+msgstr "%(sig)s의 예약을 저장했습니다 – 새로 %(n)s건, 마이닝 오피서의 승인을 기다립니다."
+
+msgid "The round is already closed."
+msgstr "라운드가 이미 마감되었습니다."
+
+msgid "Claim updated."
+msgstr "예약을 업데이트했습니다."
+
+msgid "%(n)s claims of %(sig)s approved."
+msgstr "%(sig)s의 예약 %(n)s건을 승인했습니다."
+
+msgid "SIG %(sig)s saved."
+msgstr "SIG %(sig)s을(를) 저장했습니다."
+
+msgid "SIG %(sig)s is now %(state)s."
+msgstr "SIG %(sig)s의 상태가 이제 %(state)s입니다."
+
+msgid "active"
+msgstr "활성"
+
+msgid "inactive"
+msgstr "비활성"
+
+msgid "FAT and PAP together."
+msgstr "FAT와 PAP를 합산."
+
+msgid "The leftover window is closed."
+msgstr "남은 문 신청 기간이 마감되었습니다."
+
+msgid "This moon is not available any more."
+msgstr "이 문은 더 이상 사용할 수 없습니다."
+
+msgid "This request is already waiting for approval."
+msgstr "이 신청은 이미 승인 대기 중입니다."
+
+msgid "Request for %(moon)s sent for %(corp)s – an officer will approve it."
+msgstr "%(corp)s의 %(moon)s 신청을 보냈습니다 – 오피서가 승인합니다."
+
+msgid "This moon has already been assigned."
+msgstr "이 문은 이미 배정되었습니다."
+
+msgid "moon already assigned to another corp"
+msgstr "문이 이미 다른 법인에 배정됨"
+
+msgid "Moon assigned to %(corp)s."
+msgstr "%(corp)s에 문을 배정했습니다."
+
+msgid "Request updated."
+msgstr "신청을 업데이트했습니다."
+
+msgid "Leftover moons"
+msgstr "남은 문"
+
+msgid ""
+"Moons that were not distributed in this round. Corps can ask for them until "
+"the next round is opened; an officer approves each request."
+msgstr "이번 라운드에서 배분되지 않은 문입니다. 다음 라운드가 열릴 때까지 법인이 신청할 수 있으며, 오피서가 신청마다 승인합니다."
+
+msgid "No leftover moons."
+msgstr "남은 문이 없습니다."
+
+msgid "Assigned"
+msgstr "배정됨"
+
+msgid "Request"
+msgstr "신청"
+
+msgid "leftover claim"
+msgstr "남은 문 신청"
+
+msgid "leftover claims"
+msgstr "남은 문 신청"
