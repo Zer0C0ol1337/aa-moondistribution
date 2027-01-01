@@ -119,6 +119,15 @@ def _ticker(value) -> str:
     return str(value or "").strip().strip("[]").strip().upper()
 
 
+def _same_round(value, round_pk) -> bool:
+    """True if the round ID stored in the template equals the round. Google Sheets saves 109 as 109.0, so the
+    value is compared as a number, not as text."""
+    try:
+        return int(float(value)) == int(round_pk)
+    except (TypeError, ValueError):
+        return False
+
+
 def read_template(uploaded, round_obj) -> dict:
     """Read one returned template. Returns {"ticker", "moon_ids"} or {"error"} – nothing is saved here."""
     if uploaded.size > MAX_FILE_SIZE:
@@ -130,7 +139,7 @@ def read_template(uploaded, round_obj) -> dict:
     if META_SHEET not in wb.sheetnames:
         return {"error": _("not an Excel template of this app")}
     meta = {row[0]: row[1] for row in wb[META_SHEET].iter_rows(min_row=1, max_row=5, values_only=True) if row}
-    if str(meta.get("round")) != str(round_obj.pk):
+    if not _same_round(meta.get("round"), round_obj.pk):
         return {"error": _("template of another round – please use the template of this round")}
     ws = wb.worksheets[0]
     ticker = _ticker(ws[TICKER_CELL].value)

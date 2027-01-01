@@ -73,7 +73,6 @@
 
 {% block extra_script %}
     {{ block.super }}
-    <script>
     // Live counter of ticked moons (all region tabs) and warning above the limit
     const mdMax = {{ max_wishes }};
     const mdCount = function () {
@@ -88,5 +87,4 @@
         const ids = Array.from(document.querySelectorAll(".md-wish:checked")).map(function (c) { return c.value; });
         document.getElementById("moon-ids").value = ids.join(",");
     });
-    </script>
 {% endblock extra_script %}

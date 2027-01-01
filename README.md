@@ -16,6 +16,7 @@ UI languages: English, German. The "How it works" guide for the corps is availab
   - optional import of alliance refineries (Athanor/Tatara) from Corptools and of rarities from [aa-moonmining](https://gitlab.com/ErikKalkoken/aa-moonmining)
   - **region tabs** everywhere moons are listed – the region comes from the EVE map data (Corptools' eve_sde, eveuniverse as fallback)
   - filter, search, bulk edit; pools with thousands of moons are supported
+  - single moons can be deleted (officers, after a confirmation); their allocations, wishes and SIG claims are removed with them
 - **Probation**: corps can only apply after N months in the alliance (setting, default 3, 0 = off), counted from their last join according to the EVE alliance history; officers can make an exception per corp (page *Corps*)
 - **SIG reservations**: SIGs (AA groups, e.g. G-4) claim moons for a round, a Mining Officer approves them; approved moons are not distributed (tab *SIGs*)
 - **Monthly rental** per moon from the owner sheet (`… | Corp | Tax Rate 20 %`), shown next to the moons

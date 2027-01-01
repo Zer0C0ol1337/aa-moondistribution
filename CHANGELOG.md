@@ -4,8 +4,11 @@
 
 ### Fixed
 
-- Moon list, round form, application form and SIG claim: the JavaScript that sends the selection was written into the template without `<script>` tags, so the browser never ran it. Rounds were created without moons and the bulk actions reported "No moons selected".
+- Round form, moon list, application form and SIG claim: the templates put their own `<script>` tags inside the `extra_script` block. Alliance Auth already wraps that block in `<script>`, and the base template added a third one. The browser stopped at the nested tag ("Unexpected token '<'"), so the moon selection was never sent and rounds were created without moons. The nested tags are removed; a test prevents them from coming back.
 - Moon list: the delete button was placed inside the bulk form (nested forms), so it submitted the bulk form instead of deleting the moon.
+- Moon list: deactivating many moons at once returned "Bad Request" (too many form fields). Each checkbox no longer carries its own field name; the selection is sent as one field.
+- Excel import: the round ID in the hidden `meta` sheet is compared as a number. Google Sheets saves 109 as `109.0`, which was rejected as "template of another round".
+- Moon list: Shift+click on sortable column headers (several sort levels) no longer selects the header text.
 
 ## [0.2.1] - 2026-12-15
 

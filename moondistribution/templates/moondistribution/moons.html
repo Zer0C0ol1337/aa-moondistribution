@@ -161,11 +161,9 @@ R-ARKN I - Moon 1
 
 {% block extra_script %}
     {{ block.super }}
-    <script>
     // Ticked moons are sent as one comma-separated field (Django's field limit)
     document.getElementById("bulk-form").addEventListener("submit", function () {
         const ids = Array.from(document.querySelectorAll(".md-bulk:checked")).map(c => c.value);
         document.getElementById("moon-ids-csv").value = ids.join(",");
     });
-    </script>
 {% endblock extra_script %}
