@@ -43,6 +43,11 @@
         </a>
     </li>
     <li class="nav-item">
+        <a class="nav-link {% if request.resolver_match.url_name == 'my_moons' %}active{% endif %}" href="{% url 'moondistribution:my_moons' %}">
+            {% translate "My Moons" %}
+        </a>
+    </li>
+    <li class="nav-item">
         <a class="nav-link {% if request.resolver_match.url_name == 'guide' %}active{% endif %}" href="{% url 'moondistribution:guide' %}">
             <i class="fas fa-circle-info me-1"></i>{% translate "How it works" %}
         </a>

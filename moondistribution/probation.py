@@ -7,7 +7,7 @@ and right before a round is distributed).
 """
 
 import calendar
-from datetime import datetime, timezone as dt_timezone
+from datetime import date, datetime, timedelta, timezone as dt_timezone
 
 from django.utils import timezone
 from django.utils.dateparse import parse_datetime
@@ -25,7 +25,7 @@ _LOOKUP = object()  # "record not passed – look it up"
 
 
 def _esi_client():
-    """ESI client limited to the one public operation we need (created on first use, not at import)."""
+    """ESI client limited to the public operations we need (created on first use, not at import)."""
     global _esi
     if _esi is None:
         from esi.openapi_clients import ESIClientProvider
@@ -35,7 +35,7 @@ def _esi_client():
             ua_appname="aa-moondistribution",
             ua_version=__version__,
             ua_url="https://github.com/Zer0C0ol1337/aa-moondistribution",
-            operations=["GetCorporationsCorporationIdAlliancehistory"],
+            operations=["GetCorporationsCorporationIdAlliancehistory", "GetCharactersCharacterId"],
         )
     return _esi.client
 
@@ -164,3 +164,34 @@ def blocked_corporation_ids(corporations) -> set:
         c.corporation_id for c in corps
         if probation_status(c, records.get(c.pk), months, now)["blocked"]
     }
+
+
+def _as_date(value):
+    """The date part of a datetime (join dates are stored as datetimes)."""
+    return value.date() if isinstance(value, datetime) else value
+
+
+def join_dates(corp_ids) -> dict:
+    """Stored alliance join dates as {corporation_id: date or None}. Corps without a stored date get None."""
+    result = {cid: None for cid in corp_ids}
+    records = CorporationProbation.objects.filter(
+        corporation__corporation_id__in=list(corp_ids),
+    ).select_related("corporation")
+    for record in records:
+        if record.joined_at:
+            result[record.corporation.corporation_id] = _as_date(record.joined_at)
+    return result
+
+
+def counting_start(joined, window_start: date, monthly: bool = False) -> date:
+    """First day whose data counts for a corp: nothing from before it joined the alliance.
+
+    Monthly data (zKillboard) counts from the first full month after the join, so a month in which the corp
+    joined is not counted. A join date that is unknown (None) keeps the whole window.
+    """
+    if joined is None:
+        return window_start
+    day = _as_date(joined)
+    if monthly and day.day != 1:
+        day = (day.replace(day=1) + timedelta(days=32)).replace(day=1)
+    return max(day, window_start)

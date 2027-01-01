@@ -11,9 +11,12 @@ urlpatterns = [
     path("", views.index, name="index"),
     # "How it works" guide for the corps (all AA languages)
     path("guide/", views.guide, name="guide"),
+    path("my-moons/", views.my_moons, name="my_moons"),
+    path("round/<int:round_id>/handover/<int:moon_id>/confirm/", views.handover_confirm, name="handover_confirm"),
     # Round details, results and applications
     path("round/<int:round_id>/", views.round_detail, name="round_detail"),
     path("round/<int:round_id>/progress/", views.round_progress, name="round_progress"),
+    path("round/<int:round_id>/approve/", views.round_approve, name="round_approve"),
     # Apply / change wishlist for a corp
     path("round/<int:round_id>/apply/<int:corporation_id>/", views.apply, name="apply"),
     # Withdraw an application

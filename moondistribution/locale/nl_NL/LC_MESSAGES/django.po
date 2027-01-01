@@ -1,14 +1,28 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: aa-moondistribution 0.2.4\n"
+"Project-Id-Version: aa-moondistribution 0.2.5\n"
 "Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 23:49+0000\n"
 "Language-Team: Dutch\n"
 "Language: nl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "not in this round's moon list"
+msgstr "niet op de maanlijst van deze ronde"
+
+msgid "R64 excluded by setting"
+msgstr "R64 uitgesloten door instelling"
+
+msgid "reserved for a SIG"
+msgstr "gereserveerd voor een SIG"
+
+msgid "not granted – another corp got it or a limit was reached"
+msgstr ""
+"niet toegekend – een andere corp heeft hem gekregen of een limiet is bereikt"
 
 msgid "file larger than 5 MB"
 msgstr "bestand groter dan 5 MB"
@@ -22,26 +36,36 @@ msgstr "geen Excel-sjabloon van deze app"
 msgid "template of another round – please use the template of this round"
 msgstr "sjabloon van een andere ronde – gebruik het sjabloon van deze ronde"
 
+#, python-format
 msgid "ticker '%(ticker)s' is not a corp of the alliance"
 msgstr "ticker '%(ticker)s' is geen corp van de alliantie"
 
+#, python-format
 msgid "still in its probation until %(date)s"
 msgstr "nog in de proefperiode tot %(date)s"
 
 msgid "no moon marked with x"
 msgstr "geen maan met x gemarkeerd"
 
+#, python-format
 msgid "%(n)s moons marked – at most %(max)s allowed"
 msgstr "%(n)s manen gemarkeerd – maximaal %(max)s toegestaan"
 
+#, python-format
 msgid "%(n)s marked rows ignored (not in the pool)"
 msgstr "%(n)s gemarkeerde rijen genegeerd (niet in de pool)"
 
+msgid "Activity period (months)"
+msgstr "Activiteitsperiode (maanden)"
+
+msgid ""
+"Months of activity data counted back from the end of the application phase."
+msgstr ""
+"Maanden aan activiteitsgegevens, geteld vanaf het einde van de "
+"aanmeldingsperiode."
+
 msgid "Moons that are up for distribution in this round."
 msgstr "Manen die in deze ronde worden verdeeld."
-
-msgid "Must be after the evaluation start."
-msgstr "Moet na het begin van de evaluatie liggen."
 
 msgid "At least one weight must be greater than 0."
 msgstr "Minstens één gewicht moet groter zijn dan 0."
@@ -49,8 +73,27 @@ msgstr "Minstens één gewicht moet groter zijn dan 0."
 msgid "Choose at least one moon."
 msgstr "Kies minstens één maan."
 
+#, python-format
 msgid "You can choose at most %(n)s moons (you ticked %(count)s)."
 msgstr "Je kunt maximaal %(n)s manen kiezen (je hebt %(count)s aangevinkt)."
+
+msgid "stays with us"
+msgstr "blijft bij ons"
+
+msgid "handed over"
+msgstr "overgedragen"
+
+msgid "new, must be transferred to us"
+msgstr "nieuw, moet naar ons worden overgedragen"
+
+msgid "must be given up"
+msgstr "moet worden afgestaan"
+
+msgid "This moon has already been assigned."
+msgstr "Deze maan is al toegewezen."
+
+msgid "moon already assigned to another corp"
+msgstr "maan al toegewezen aan een andere corp"
 
 msgid ""
 "EVE alliance ID whose corps may apply and whose refineries are imported."
@@ -66,11 +109,33 @@ msgstr ""
 "in EVE) dat binnen de actieve dagen heeft ingelogd."
 
 msgid ""
-"Divide PvP and fleet values by the active members, so small but very active "
-"corps are not outranked by size alone."
+"Discord / Mumble linked: players whose Alliance Auth account has a linked "
+"Discord or Mumble account. Only the registration counts, not the activity."
 msgstr ""
-"Deelt de PvP- en vlootwaarden door de actieve leden, zodat kleine maar zeer "
-"actieve corps niet alleen door omvang worden overtroffen."
+"Discord / Mumble gekoppeld: spelers van wie het Alliance Auth-account een "
+"gekoppeld Discord- of Mumble-account heeft. Telt alleen de registratie, niet"
+" de activiteit."
+
+msgid ""
+"Intel and wormhole reports: points entered by the Mining Officers per corp "
+"and round (value per report type is set below). 0 = off."
+msgstr ""
+"Intel- en wormhole-rapporten: punten die de Mining Officers per corp en "
+"ronde invoeren (waarde per rapporttype hieronder). 0 = uit."
+
+msgid ""
+"Value of one FAT for every fleet type that has no factor of its own (1 = "
+"full value, 0.5 = half)."
+msgstr ""
+"Waarde van één FAT voor elk vlootype zonder eigen factor (1 = volledig, 0,5 "
+"= half)."
+
+msgid ""
+"Divide PvP, fleet and intel values by the active members, so small but very "
+"active corps are not outranked by size alone."
+msgstr ""
+"PvP-, vloot- en intelwaarden delen door de actieve leden, zodat kleine maar "
+"zeer actieve corps niet alleen door omvang worden overtroffen."
 
 msgid "R64 moons are kept by the alliance and never put into a round."
 msgstr ""
@@ -99,8 +164,11 @@ msgstr ""
 msgid "Maximum number of moons a single corp can receive per round."
 msgstr "Maximaal aantal manen dat één corp per ronde kan ontvangen."
 
-msgid "Maximum number of moons a corp can put on its wishlist."
-msgstr "Maximaal aantal manen dat een corp op zijn verlanglijst kan zetten."
+msgid ""
+"Maximum number of moons a corp can put on its wishlist. 32767 = no limit."
+msgstr ""
+"Maximaal aantal manen dat een corp op zijn verlanglijst kan zetten. 32767 = "
+"geen limiet."
 
 msgid ""
 "A player counts as active if one of his characters logged in within this "
@@ -210,6 +278,14 @@ msgstr "Begin van de gecontroleerde activiteitsperiode."
 msgid "End of the activity period that is checked."
 msgstr "Einde van de gecontroleerde activiteitsperiode."
 
+msgid "Set by an officer. The round is distributed only after this approval."
+msgstr ""
+"Ingesteld door een officier. De ronde wordt pas verdeeld na deze "
+"goedkeuring."
+
+msgid "Progress of the running distribution in percent."
+msgstr "Voortgang van de lopende verdeling in procent."
+
 msgid ""
 "Entered by a Mining Officer (Excel template or 'apply for corp'), not by the"
 " corp itself. If the corp has no player in the Auth, it is rated by PvP and "
@@ -219,6 +295,19 @@ msgstr ""
 "corp'), niet door de corp zelf. Als de corp geen speler in de Auth heeft, "
 "wordt ze alleen op PvP en vloten beoordeeld."
 
+msgid "Fleet type exactly as in aFAT (case is ignored)."
+msgstr "Vlootype precies zoals in aFAT (hoofdletters maken niet uit)."
+
+msgid ""
+"Value of one FAT of this type: 1 = full, 0.5 = half, 2 = double, 0 = does "
+"not count."
+msgstr ""
+"Waarde van één FAT van dit type: 1 = volledig, 0,5 = half, 2 = dubbel, 0 = "
+"telt niet mee."
+
+msgid "Points for one entry of this type."
+msgstr "Punten per invoer van dit type."
+
 msgid "Member count according to EVE."
 msgstr "Aantal leden volgens EVE."
 
@@ -227,6 +316,20 @@ msgstr "Personages van de corp die binnen de actieve dagen hebben ingelogd."
 
 msgid "Active characters / EVE member count in %."
 msgstr "Actieve personages / aantal EVE-leden in %."
+
+msgid ""
+"Fleet participations, each FAT weighted with the factor of its fleet type."
+msgstr "Vlootdeelnames, elke FAT gewogen met de factor van zijn vlootype."
+
+msgid ""
+"PAP of the allied alliances, already included in the fleet participations."
+msgstr "PAP van de bondgenootschappen, al opgenomen in de vlootdeelnames."
+
+msgid "Intel / wormhole report points entered for the round."
+msgstr "Intel-/wormhole-rapportpunten die voor de ronde zijn ingevoerd."
+
+msgid "Players with a linked Discord or Mumble account."
+msgstr "Spelers met een gekoppeld Discord- of Mumble-account."
 
 msgid "Weighted activity score before bonuses."
 msgstr "Gewogen activiteitsscore vóór bonussen."
@@ -295,6 +398,15 @@ msgstr "SIG-claim"
 msgid "SIG claims"
 msgstr "SIG-claims"
 
+msgid "leftover claim"
+msgstr "verzoek voor restmaan"
+
+msgid "leftover claims"
+msgstr "verzoeken voor restmanen"
+
+msgid "moon handover"
+msgstr "maanoverdracht"
+
 msgid "Officer: apply for"
 msgstr "Officer: solliciteer voor"
 
@@ -321,6 +433,7 @@ msgstr "Aanvragen tot"
 msgid "How it works"
 msgstr "Hoe het werkt"
 
+#, python-format
 msgid ""
 "Tick every moon your corp wants – up to %(max_wishes)s. All ticked moons "
 "count the same: when it is your corp's turn in the distribution, you get the"
@@ -354,6 +467,7 @@ msgstr "Zeldzaamheid"
 msgid "Share of the valuable ore"
 msgstr "Aandeel van het waardevolle erts"
 
+#, python-format
 msgid "Best %%"
 msgstr "Beste %%"
 
@@ -387,6 +501,9 @@ msgstr "Maanverdeling"
 msgid "Rounds"
 msgstr "Ronden"
 
+msgid "My Moons"
+msgstr "Mijn manen"
+
 msgid "New round"
 msgstr "Nieuwe ronde"
 
@@ -408,6 +525,7 @@ msgstr "Toetredingsdatums bijwerken vanuit ESI"
 msgid "No alliance ID set."
 msgstr "Geen alliantie-ID ingesteld."
 
+#, python-format
 msgid ""
 "Probation: corps can apply after %(months)s months in the alliance, counted "
 "from their last join (EVE alliance history)."
@@ -521,8 +639,11 @@ msgstr "Verlanglijst wijzigen"
 msgid "Apply"
 msgstr "Solliciteren"
 
-msgid "Only the CEO or a director of a corp can apply."
-msgstr "Alleen de CEO of een directeur van een corp kan solliciteren."
+msgid ""
+"Only the CEO of a corp can apply (directors only if the alliance allows it)."
+msgstr ""
+"Alleen de CEO van een corp kan zich aanmelden (directeuren alleen als de "
+"alliantie dat toestaat)."
 
 msgid "There is no open round at the moment."
 msgstr "Er is op dit moment geen open ronde."
@@ -676,9 +797,40 @@ msgstr "Werkblad / handmatig"
 msgid "Sheet"
 msgstr "Werkblad"
 
+msgid "Delete"
+msgstr "Verwijderen"
+
 msgid "No moons found."
 msgstr "Geen manen gevonden."
 
+msgid "Delete this moon? Its allocations are removed too."
+msgstr "Deze maan verwijderen? De toewijzingen worden ook verwijderd."
+
+msgid "No round has been distributed yet."
+msgstr "Er is nog geen ronde verdeeld."
+
+msgid "You are not CEO or director of an alliance corporation."
+msgstr "Je bent geen CEO of directeur van een alliantiecorporatie."
+
+msgid "All alliance corporations (officer view)"
+msgstr "Alle alliantiecorporaties (officierweergave)"
+
+msgid "Other corporation"
+msgstr "Andere corp"
+
+msgid "CEO"
+msgstr "CEO"
+
+msgid "Copy"
+msgstr "Kopiëren"
+
+msgid "Done"
+msgstr "Klaar"
+
+msgid "Nothing to do for your corporations in this round."
+msgstr "Er is in deze ronde niets te doen voor je corps."
+
+#, python-format
 msgid ""
 "Applications open for %(application_days)s days once the round is opened"
 msgstr "Aanvragen %(application_days)s dagen open na het openen van de ronde"
@@ -689,20 +841,44 @@ msgstr "Activiteitscontrole"
 msgid "Edit"
 msgstr "Bewerken"
 
+msgid "Change activity period"
+msgstr "Activiteitsperiode wijzigen"
+
+msgid "Applications end (optional)"
+msgstr "Einde aanmeldingen (optioneel)"
+
+#, python-format
 msgid "Open for applications (%(application_days)s days)"
 msgstr "Openen voor aanvragen (%(application_days)s dagen)"
+
+msgid ""
+"Leave the date empty to use the configured days. With a date, applications "
+"end exactly then."
+msgstr ""
+"Leeg laten om de ingestelde dagen te gebruiken. Met een datum eindigen de "
+"aanmeldingen precies op dat moment."
 
 msgid "Delete this draft?"
 msgstr "Dit concept verwijderen?"
 
-msgid "Delete"
-msgstr "Verwijderen"
+msgid "Close applications now? The distribution waits for your approval."
+msgstr "Aanmeldingen nu sluiten? De verdeling wacht op je goedkeuring."
 
-msgid "Close applications now and distribute?"
-msgstr "Aanvragen nu sluiten en verdelen?"
+msgid "Close applications now"
+msgstr "Aanmeldingen nu sluiten"
 
-msgid "Close now & distribute"
-msgstr "Nu sluiten en verdelen"
+msgid ""
+"Applications closed – waiting for your approval. Import the data first if "
+"needed."
+msgstr ""
+"Aanmeldingen gesloten – wacht op je goedkeuring. Importeer eerst de gegevens"
+" als dat nodig is."
+
+msgid "Approve and distribute now? This cannot be undone."
+msgstr "Nu goedkeuren en verdelen? Dit kan niet ongedaan worden gemaakt."
+
+msgid "Approve and distribute"
+msgstr "Goedkeuren en verdelen"
 
 msgid ""
 "Re-run evaluation and distribution? The current result will be replaced."
@@ -722,6 +898,22 @@ msgstr ""
 
 msgid "Applications are closed – the distribution is running."
 msgstr "Aanvragen zijn gesloten – de verdeling loopt."
+
+msgid "PAP (statistics CSV)"
+msgstr "PAP (statistiek-CSV)"
+
+msgid "overwrite PAP imported before"
+msgstr "eerder geïmporteerde PAP overschrijven"
+
+msgid "Import PAP"
+msgstr "PAP importeren"
+
+msgid ""
+"Adds the PAP of each corp to its fleet value. Once per round; live FAT and "
+"all other values stay unchanged."
+msgstr ""
+"Telt het PAP van elke corp op bij de vlootwaarde. Eén keer per ronde; live "
+"FAT en alle andere waarden blijven gelijk."
 
 msgid "Excel template"
 msgstr "Excel-sjabloon"
@@ -763,6 +955,9 @@ msgstr "Actieve leden"
 msgid "Activity rate"
 msgstr "Activiteitspercentage"
 
+msgid "Intel / reports"
+msgstr "Intel / rapporten"
+
 msgid "values per active member"
 msgstr "waarden per actief lid"
 
@@ -789,6 +984,7 @@ msgstr ""
 "Elk criterium wordt geschaald van 0 tot 100 ten opzichte van de beste "
 "aanvraag."
 
+#, python-format
 msgid "Not considered – still in the %(months)s-month probation:"
 msgstr "Niet meegeteld – nog in de proefperiode van %(months)s maanden:"
 
@@ -804,8 +1000,20 @@ msgstr "Actief / leden"
 msgid "Active characters / EVE member count"
 msgstr "Actieve personages / aantal EVE-leden"
 
+msgid "FATs weighted by fleet type"
+msgstr "FAT's gewogen naar vlootype"
+
 msgid "Fleets"
 msgstr "Vloten"
+
+msgid "PAP of the allied alliances, 1:1 with FAT"
+msgstr "PAP van de bondgenootschappen, 1:1 met FAT"
+
+msgid "PAP"
+msgstr "PAP"
+
+msgid "Discord / Mumble"
+msgstr "Discord / Mumble"
 
 msgid "Activity"
 msgstr "Activiteit"
@@ -825,6 +1033,9 @@ msgstr ""
 
 msgid "zKillboard not reachable"
 msgstr "zKillboard niet bereikbaar"
+
+msgid "Score of FAT and PAP together"
+msgstr "Score van FAT en PAP samen"
 
 msgid "Compensation for the previous round"
 msgstr "Compensatie voor de vorige ronde"
@@ -853,11 +1064,51 @@ msgstr "Reden (zichtbaar voor iedereen)"
 msgid "Save bonus"
 msgstr "Bonus opslaan"
 
+msgid "Intel and wormhole reports"
+msgstr "Intel- en wormhole-rapporten"
+
+msgid ""
+"Points for reports that the Mining Officers entered for this round. One "
+"entry = number of reports x points of the report type."
+msgstr ""
+"Punten voor rapporten die de Mining Officers voor deze ronde hebben "
+"ingevoerd. Eén invoer = aantal rapporten × punten van het rapporttype."
+
+msgid ""
+"The criterion is switched off in the settings (weight 0) – these entries are"
+" not counted."
+msgstr ""
+"Het criterium staat uit in de instellingen (gewicht 0) – deze invoeren "
+"tellen niet mee."
+
+msgid "Remove"
+msgstr "Verwijderen"
+
+msgid "No entries yet."
+msgstr "Nog geen invoeren."
+
+msgid "Save entry"
+msgstr "Invoer opslaan"
+
+msgid "An entry for the same corp and report type replaces the existing one."
+msgstr ""
+"Een invoer voor dezelfde corp en hetzelfde rapporttype vervangt de "
+"bestaande."
+
+msgid ""
+"Create report types (e.g. wormhole report, intel) with their points first:"
+msgstr ""
+"Maak eerst rapporttypes aan (bijv. wormhole-rapport, intel) met hun punten:"
+
 msgid "Reserved for SIGs"
 msgstr "Gereserveerd voor SIG's"
 
+#, fuzzy, python-format
+#| msgid "%(n)s claim waiting for approval"
 msgid "%(n)s claim waiting for approval"
-msgstr "%(n)s claims wachten op goedkeuring"
+msgid_plural "%(n)s claims waiting for approval"
+msgstr[0] "%(n)s claims wachten op goedkeuring"
+msgstr[1] "%(n)s claims wachten op goedkeuring"
 
 msgid "SIG page"
 msgstr "SIG-pagina"
@@ -871,6 +1122,40 @@ msgid ""
 msgstr ""
 "Wachtende claims tellen pas mee na goedkeuring – niet-goedgekeurde claims "
 "worden gewoon verdeeld."
+
+msgid "Requested but not granted"
+msgstr "Aangevraagd maar niet toegekend"
+
+msgid "Priority"
+msgstr "Prioriteit"
+
+msgid "Every requested moon was granted."
+msgstr "Elke aangevraagde maan is toegekend."
+
+msgid "Leftover moons"
+msgstr "Restmanen"
+
+msgid ""
+"Moons that were not distributed in this round. Corps can ask for them until "
+"the next round is opened; an officer approves each request."
+msgstr ""
+"Manen die in deze ronde niet zijn verdeeld. Corps kunnen ze aanvragen tot de"
+" volgende ronde wordt geopend; een officer keurt elk verzoek goed."
+
+msgid "Approve"
+msgstr "Goedkeuren"
+
+msgid "Reject"
+msgstr "Afwijzen"
+
+msgid "Request"
+msgstr "Aanvragen"
+
+msgid "No leftover moons."
+msgstr "Geen restmanen."
+
+msgid "Assigned"
+msgstr "Toegewezen"
 
 msgid "Number of corps that have this moon on their wishlist"
 msgstr "Aantal corps die deze maan op hun verlanglijst hebben"
@@ -907,6 +1192,7 @@ msgstr "ingevoerd door officer"
 msgid "by"
 msgstr "door"
 
+#, python-format
 msgid ""
 "%(ingame)s members in EVE · %(total)s in the Auth · %(active)s active "
 "players"
@@ -919,6 +1205,9 @@ msgstr "Deze aanvraag intrekken?"
 msgid "Withdraw"
 msgstr "Intrekken"
 
+msgid "Click to fold"
+msgstr "Klik om in te klappen"
+
 msgid "Edit round"
 msgstr "Ronde bewerken"
 
@@ -928,6 +1217,7 @@ msgstr "Naam"
 msgid "Description (shown to the corps)"
 msgstr "Beschrijving (getoond aan de corps)"
 
+#, python-format
 msgid ""
 "The application phase starts when you open the round and lasts "
 "%(application_days)s days. Afterwards the round is evaluated and distributed"
@@ -937,11 +1227,9 @@ msgstr ""
 "%(application_days)s dagen. Daarna wordt de ronde automatisch geëvalueerd en"
 " verdeeld – precies één keer."
 
-msgid "Activity period from"
-msgstr "Activiteitsperiode van"
-
-msgid "Activity period to"
-msgstr "Activiteitsperiode tot"
+msgid "Activity data is counted back from the end of the application phase."
+msgstr ""
+"Activiteitsgegevens worden geteld vanaf het einde van de aanmeldingsperiode."
 
 msgid "Moons in this round"
 msgstr "Manen in deze ronde"
@@ -949,9 +1237,11 @@ msgstr "Manen in deze ronde"
 msgid "None"
 msgstr "Geen"
 
+#, python-format
 msgid "All in %(region)s"
 msgstr "Alle in %(region)s"
 
+#, python-format
 msgid "None in %(region)s"
 msgstr "Geen in %(region)s"
 
@@ -960,6 +1250,16 @@ msgstr "Nog geen actieve manen."
 
 msgid "Import or add moons"
 msgstr "Manen importeren of toevoegen"
+
+msgid "Activity period"
+msgstr "Activiteitsperiode"
+
+msgid ""
+"This round is already distributed. Only the activity period can be changed. "
+"Redistribute the round afterwards to apply it."
+msgstr ""
+"Deze ronde is al verdeeld. Alleen de activiteitsperiode kan worden "
+"gewijzigd. Verdeel de ronde daarna opnieuw om het toe te passen."
 
 msgid "Alliance"
 msgstr "Alliantie"
@@ -984,17 +1284,37 @@ msgstr ""
 "aanvraag; het gewogen gemiddelde geeft de score. Gewicht 0 = criterium "
 "genegeerd."
 
+msgid "FAT and PAP together."
+msgstr "FAT en PAP samen."
+
+msgid "Discord / Mumble linked"
+msgstr "Discord / Mumble gekoppeld"
+
+msgid ""
+"Discord / Mumble linked = players with a linked Discord or Mumble account in"
+" Alliance Auth (registration only, not activity)."
+msgstr ""
+"Discord / Mumble gekoppeld = spelers met een gekoppeld Discord- of Mumble-"
+"account in Alliance Auth (alleen registratie, geen activiteit)."
+
 msgid ""
 "Active members = number of players (AA users with their main in the corp) "
 "who logged in recently – favours big corps. Activity rate = share of all "
 "characters in the corp (EVE member count) that logged in recently – favours "
-"corps where most members are really active, regardless of size."
+"corps where most members are really active, regardless of size. Intel / "
+"reports = points for wormhole reports, intel etc. that the Mining Officers "
+"enter on the round page (value per report type below)."
 msgstr ""
-"Actieve leden = aantal spelers (AA-gebruikers met hun hoofdpersonage in de "
-"corp) die recent hebben ingelogd – bevoordeelt grote corps. "
-"Activiteitspercentage = aandeel van alle personages van de corp (aantal EVE-"
-"leden) dat recent heeft ingelogd – bevoordeelt corps waarin de meeste leden "
-"echt actief zijn, ongeacht de grootte."
+"Actieve leden = aantal spelers (AA-gebruikers met hun main in de corp) die "
+"recent zijn ingelogd; bevoordeelt grote corps. Activiteitspercentage = "
+"aandeel van alle personages van de corp (EVE-ledenaantal) dat recent is "
+"ingelogd; bevoordeelt corps waarin de meeste leden echt actief zijn, "
+"ongeacht de omvang. Intel / rapporten = punten voor wormhole-rapporten, "
+"intel enz. die de Mining Officers op de rondepagina invoeren (waarde per "
+"rapporttype hieronder)."
+
+msgid "Default value of one FAT"
+msgstr "Standaardwaarde van één FAT"
 
 msgid "Per active member (helps small corps)"
 msgstr "Per actief lid (helpt kleine corps)"
@@ -1051,6 +1371,43 @@ msgstr ""
 msgid "Save settings"
 msgstr "Instellingen opslaan"
 
+msgid "Value of one FAT per fleet type"
+msgstr "Waarde van één FAT per vlootype"
+
+msgid ""
+"Enter the fleet type exactly as it is set in aFAT (case is ignored). 1 = "
+"full value, 0.5 = half, 2 = double, 0 = does not count. Fleet types that are"
+" not listed use the default value above."
+msgstr ""
+"Voer het vlootype precies in zoals het in aFAT staat (hoofdletters maken "
+"niet uit). 1 = volledig, 0,5 = half, 2 = dubbel, 0 = telt niet mee. "
+"Vlootypes die niet zijn vermeld gebruiken de standaardwaarde hierboven."
+
+msgid "No fleet type factors yet – every FAT uses the default value."
+msgstr "Nog geen vlootype-factoren – elke FAT gebruikt de standaardwaarde."
+
+msgid "Intel and wormhole reports – points per report"
+msgstr "Intel- en wormhole-rapporten – punten per rapport"
+
+msgid ""
+"Define what kind of reports count and how many points one report is worth. "
+"The Mining Officers enter the number of reports per corp on the round page; "
+"the weight above decides how much this criterion counts."
+msgstr ""
+"Bepaal welke rapporten meetellen en hoeveel punten één rapport waard is. De "
+"Mining Officers voeren het aantal rapporten per corp in op de rondepagina; "
+"het gewicht hierboven bepaalt hoeveel dit criterium telt."
+
+msgid "Remove this report type and all entries made with it?"
+msgstr "Dit rapporttype en alle invoeren ermee verwijderen?"
+
+msgid "points"
+msgstr "punten"
+
+msgid "No report types yet."
+msgstr "Nog geen rapporttypes."
+
+#, python-format
 msgid "Claim moons for %(sig)s"
 msgstr "Manen claimen voor %(sig)s"
 
@@ -1069,6 +1426,7 @@ msgstr ""
 msgid "Claim"
 msgstr "Claimen"
 
+#, python-format
 msgid "claimed by %(sig)s"
 msgstr "geclaimd door %(sig)s"
 
@@ -1094,12 +1452,7 @@ msgstr "Besluit"
 msgid "Note (optional)"
 msgstr "Notitie (optioneel)"
 
-msgid "Approve"
-msgstr "Goedkeuren"
-
-msgid "Reject"
-msgstr "Afwijzen"
-
+#, python-format
 msgid "Approve all waiting claims of %(sig)s"
 msgstr "Alle wachtende claims van %(sig)s goedkeuren"
 
@@ -1148,6 +1501,7 @@ msgstr ""
 msgid "Applications for this round are not open."
 msgstr "Aanvragen voor deze ronde zijn niet open."
 
+#, python-format
 msgid ""
 "%(corp)s has been in the alliance since %(joined)s – corps can apply after "
 "%(months)s months, i.e. from %(end)s."
@@ -1158,6 +1512,7 @@ msgstr ""
 msgid "Officers can make an exception on the Corps page."
 msgstr "Officers kunnen een uitzondering maken op de Corps-pagina."
 
+#, python-format
 msgid "Application for %(corp)s saved."
 msgstr "Aanvraag voor %(corp)s opgeslagen."
 
@@ -1170,8 +1525,18 @@ msgstr "Aanvraag ingetrokken."
 msgid "Round created as draft. Open it when everything is set."
 msgstr "Ronde aangemaakt als concept. Open hem wanneer alles klaar is."
 
-msgid "A distributed round can't be edited anymore."
-msgstr "Een verdeelde ronde kan niet meer worden bewerkt."
+msgid "Activity period saved. Redistribute the round to apply it."
+msgstr ""
+"Activiteitsperiode opgeslagen. Verdeel de ronde opnieuw om hem toe te "
+"passen."
+
+#, python-format
+msgid ""
+"These moons were removed from the round, so your wishes for them were "
+"dropped: %(moons)s"
+msgstr ""
+"Deze manen zijn uit de ronde verwijderd, dus je wensen ervoor zijn "
+"vervallen: %(moons)s"
 
 msgid "Round saved."
 msgstr "Ronde opgeslagen."
@@ -1179,23 +1544,22 @@ msgstr "Ronde opgeslagen."
 msgid "Add at least one moon to the round first."
 msgstr "Voeg eerst minstens één maan aan de ronde toe."
 
+#, python-format
 msgid ""
-"Round is open for applications until %(end)s EVE time – then it is "
-"distributed automatically."
+"Round is open for applications until %(end)s EVE time – then it waits for "
+"your approval."
 msgstr ""
-"De ronde staat open voor aanvragen tot %(end)s EVE-tijd – daarna wordt hij "
-"automatisch verdeeld."
+"De ronde staat open voor aanmeldingen tot %(end)s EVE-tijd – daarna wacht ze"
+" op je goedkeuring."
 
-msgid "Applications closed – distribution is running, reload in a moment."
-msgstr ""
-"Aanvragen gesloten – de verdeling loopt, herlaad de pagina zo dadelijk."
+msgid "Applications closed. The distribution starts after your approval."
+msgstr "Aanmeldingen gesloten. De verdeling begint na je goedkeuring."
 
-msgid ""
-"The round is closed; start the distribution with 'Re-run distribution' "
-"later."
-msgstr ""
-"De ronde is gesloten; start de verdeling later met «Verdeling opnieuw "
-"uitvoeren»."
+msgid "Approved – distribution is running, reload in a moment."
+msgstr "Goedgekeurd – de verdeling loopt, laad zo opnieuw."
+
+msgid "Approve the round first – the distribution starts only after approval."
+msgstr "Keur de ronde eerst goed – de verdeling begint pas na goedkeuring."
 
 msgid "Distribution restarted – reload in a moment."
 msgstr "Verdeling opnieuw gestart – herlaad de pagina zo dadelijk."
@@ -1218,9 +1582,11 @@ msgstr "Kies een corp van de alliantie."
 msgid "No moons selected."
 msgstr "Geen manen geselecteerd."
 
+#, python-format
 msgid "Rarity set for %(n)s moons."
 msgstr "Zeldzaamheid ingesteld voor %(n)s manen."
 
+#, python-format
 msgid "%(n)s moons updated."
 msgstr "%(n)s manen bijgewerkt."
 
@@ -1236,6 +1602,10 @@ msgstr "Import gestart – je krijgt zo dadelijk een melding met het resultaat."
 msgid "Moon saved."
 msgstr "Maan opgeslagen."
 
+#, python-format
+msgid "Moon %(name)s deleted (%(count)s allocations removed)."
+msgstr "Maan %(name)s verwijderd (%(count)s toewijzingen verwijderd)."
+
 msgid ""
 "Import from Corptools started – you get a notification with the result."
 msgstr ""
@@ -1244,9 +1614,32 @@ msgstr ""
 msgid "Settings saved."
 msgstr "Instellingen opgeslagen."
 
+msgid "Fleet type factor saved."
+msgstr "Vlootype-factor opgeslagen."
+
+msgid "Fleet type factor removed."
+msgstr "Vlootype-factor verwijderd."
+
+msgid "Report type saved."
+msgstr "Rapporttype opgeslagen."
+
+msgid "Report type removed."
+msgstr "Rapporttype verwijderd."
+
+msgid "The round is already distributed – entries can't be changed anymore."
+msgstr "De ronde is al verdeeld – invoeren kunnen niet meer worden gewijzigd."
+
+msgid "Entry saved."
+msgstr "Invoer opgeslagen."
+
+msgid "Entry removed."
+msgstr "Invoer verwijderd."
+
+#, python-format
 msgid "%(corp)s may apply despite its probation."
 msgstr "%(corp)s mag solliciteren ondanks de proefperiode."
 
+#, python-format
 msgid "Exception for %(corp)s removed."
 msgstr "Uitzondering voor %(corp)s verwijderd."
 
@@ -1256,21 +1649,53 @@ msgstr ""
 "Toetredingsdatums worden bijgewerkt vanuit ESI – je krijgt een melding als "
 "het klaar is."
 
+msgid "Please choose a statistics CSV file."
+msgstr "Kies een statistiek-CSV-bestand."
+
+msgid "The file is larger than 5 MB."
+msgstr "Het bestand is groter dan 5 MB."
+
+#, python-format
+msgid "PAP not imported: %(reason)s"
+msgstr "PAP niet geïmporteerd: %(reason)s"
+
+#, python-format
+msgid "PAP of %(n)s corp(s) imported."
+msgstr "PAP van %(n)s corp(s) geïmporteerd."
+
+msgid ""
+"The round is already distributed – redistribute it to apply the new PAP."
+msgstr ""
+"De ronde is al verdeeld – verdeel opnieuw om de nieuwe PAP toe te passen."
+
+#, python-format
+msgid "Not matched to a corp (check the names): %(names)s"
+msgstr "Niet gekoppeld aan een corp (controleer de namen): %(names)s"
+
+#, python-format
+msgid "No join date known – all months were counted for: %(names)s"
+msgstr ""
+"Geen toetredingsdatum bekend – alle maanden zijn geteld voor: %(names)s"
+
 msgid "Please choose at least one file."
 msgstr "Kies minstens één bestand."
 
+#, python-format
 msgid "%(file)s: application of %(corp)s with %(n)s moons saved."
 msgstr "%(file)s: aanvraag van %(corp)s met %(n)s manen opgeslagen."
 
+#, python-format
 msgid "%(file)s: not imported – %(reason)s"
 msgstr "%(file)s: niet geïmporteerd – %(reason)s"
 
 msgid "You do not lead a SIG."
 msgstr "Je leidt geen SIG."
 
+#, python-format
 msgid "Only the leaders of %(sig)s can claim moons for it."
 msgstr "Alleen de leiders van %(sig)s kunnen er manen voor claimen."
 
+#, python-format
 msgid ""
 "Claims of %(sig)s saved – %(n)s new, waiting for approval by a Mining "
 "Officer."
@@ -1284,12 +1709,15 @@ msgstr "De ronde is al gesloten."
 msgid "Claim updated."
 msgstr "Claim bijgewerkt."
 
+#, python-format
 msgid "%(n)s claims of %(sig)s approved."
 msgstr "%(n)s claims van %(sig)s goedgekeurd."
 
+#, python-format
 msgid "SIG %(sig)s saved."
 msgstr "SIG %(sig)s opgeslagen."
 
+#, python-format
 msgid "SIG %(sig)s is now %(state)s."
 msgstr "SIG %(sig)s is nu %(state)s."
 
@@ -1298,9 +1726,6 @@ msgstr "actief"
 
 msgid "inactive"
 msgstr "inactief"
-
-msgid "FAT and PAP together."
-msgstr "FAT en PAP samen."
 
 msgid "The leftover window is closed."
 msgstr "Het venster voor restmanen is gesloten."
@@ -1311,43 +1736,39 @@ msgstr "Deze maan is niet meer beschikbaar."
 msgid "This request is already waiting for approval."
 msgstr "Dit verzoek wacht al op goedkeuring."
 
+#, python-format
 msgid "Request for %(moon)s sent for %(corp)s – an officer will approve it."
 msgstr ""
 "Verzoek voor %(moon)s verstuurd voor %(corp)s – een officer keurt het goed."
 
-msgid "This moon has already been assigned."
-msgstr "Deze maan is al toegewezen."
-
-msgid "moon already assigned to another corp"
-msgstr "maan al toegewezen aan een andere corp"
-
+#, python-format
 msgid "Moon assigned to %(corp)s."
 msgstr "Maan toegewezen aan %(corp)s."
 
 msgid "Request updated."
 msgstr "Verzoek bijgewerkt."
 
-msgid "Leftover moons"
-msgstr "Restmanen"
+msgid "Only the receiving corporation can confirm this handover."
+msgstr "Alleen de ontvangende corp kan deze overdracht bevestigen."
 
-msgid ""
-"Moons that were not distributed in this round. Corps can ask for them until "
-"the next round is opened; an officer approves each request."
-msgstr ""
-"Manen die in deze ronde niet zijn verdeeld. Corps kunnen ze aanvragen tot de"
-" volgende ronde wordt geopend; een officer keurt elk verzoek goed."
+msgid "Handover confirmed."
+msgstr "Overdracht bevestigd."
 
-msgid "No leftover moons."
-msgstr "Geen restmanen."
+msgid "This handover was already confirmed."
+msgstr "Deze overdracht was al bevestigd."
 
-msgid "Assigned"
-msgstr "Toegewezen"
+#~ msgid "Must be after the evaluation start."
+#~ msgstr "Moet na het begin van de evaluatie liggen."
 
-msgid "Request"
-msgstr "Aanvragen"
+#~ msgid "Activity period from"
+#~ msgstr "Activiteitsperiode van"
 
-msgid "leftover claim"
-msgstr "verzoek voor restmaan"
+#~ msgid "A distributed round can't be edited anymore."
+#~ msgstr "Een verdeelde ronde kan niet meer worden bewerkt."
 
-msgid "leftover claims"
-msgstr "verzoeken voor restmanen"
+#~ msgid ""
+#~ "The round is closed; start the distribution with 'Re-run distribution' "
+#~ "later."
+#~ msgstr ""
+#~ "De ronde is gesloten; start de verdeling later met «Verdeling opnieuw "
+#~ "uitvoeren»."

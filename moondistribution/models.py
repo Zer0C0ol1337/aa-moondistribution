@@ -283,6 +283,10 @@ class Round(models.Model):
     evaluation_start = models.DateField(help_text=_("Start of the activity period that is checked."))
     evaluation_end = models.DateField(help_text=_("End of the activity period that is checked."))
     status = models.CharField(max_length=10, choices=Status.choices, default=Status.DRAFT)
+    # set by an officer: a closed round is distributed only after this approval (data import first)
+    distribution_approved = models.BooleanField(
+        default=False, help_text=_("Set by an officer. The round is distributed only after this approval."),
+    )
     moons = models.ManyToManyField(Moon, related_name="rounds", blank=True)
     progress_percent = models.PositiveSmallIntegerField(
         default=0, help_text=_("Progress of the running distribution in percent."),
@@ -687,3 +691,22 @@ class LeftoverClaim(models.Model):
 
     def __str__(self):
         return f"{self.corporation} – {self.moon} ({self.round})"
+
+
+class MoonHandover(models.Model):
+    """A receiving corp confirmed that a moon was handed over to it (the new owner)."""
+
+    round = models.ForeignKey(Round, on_delete=models.CASCADE, related_name="handovers")
+    moon = models.ForeignKey(Moon, on_delete=models.CASCADE, related_name="+")
+    corporation = models.ForeignKey(EveCorporationInfo, on_delete=models.CASCADE, related_name="+")
+    confirmed_at = models.DateTimeField(default=timezone.now)
+    confirmed_by = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True, related_name="+")
+
+    class Meta:
+        verbose_name = _("moon handover")
+        constraints = [
+            models.UniqueConstraint(fields=["round", "moon"], name="moondist_handover_once_per_moon"),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.moon} → {self.corporation} ({self.round})"

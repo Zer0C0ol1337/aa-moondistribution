@@ -114,6 +114,7 @@ class IntegrationBase(TestCase):
         r = Round.objects.create(
             name="H1", application_start=now - timedelta(days=7), application_end=end,
             evaluation_start=date.today() - timedelta(days=182), evaluation_end=date.today(), status=status,
+            distribution_approved=True,  # the tests run the whole flow; approval is tested separately
         )
         r.moons.set([self.moon1, self.moon2])
         return r

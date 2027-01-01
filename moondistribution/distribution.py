@@ -8,13 +8,15 @@ with the data providers and stores the result.
 
 from django.db import transaction
 from django.utils import timezone
+from django.utils.translation import gettext
 
 from allianceauth.services.hooks import get_extension_logger
 from allianceauth.notifications import notify
 
 from . import probation, providers, sigs
 from .models import (
-    ActivityType, Allocation, Application, CorporationScore, DistributionSettings, FleetTypeFactor, Moon, Round,
+    ActivityType, Allocation, Application, ApplicationWish, CorporationScore, DistributionSettings, FleetTypeFactor,
+    Moon, Round,
 )
 
 logger = get_extension_logger(__name__)
@@ -197,6 +199,35 @@ def _progress(round_obj: Round, percent: float, label: str) -> None:
 
 
 
+def _collect_per_start(corp_ids, starts, collect):
+    """Call collect(corp_ids, start) once per distinct start day and merge the results."""
+    groups = {}
+    for cid in corp_ids:
+        groups.setdefault(starts[cid], []).append(cid)
+    merged = {}
+    for day, ids in groups.items():
+        merged.update(collect(ids, day))
+    return merged
+
+
+def _collect_pvp_per_start(round_obj, corp_ids, starts, end):
+    """zKillboard kills per corp, each from its own first full month. Returns (kills, corps with errors)."""
+    groups, kills, errors, done = {}, {}, set(), 0
+    for cid in corp_ids:
+        groups.setdefault(starts[cid], []).append(cid)
+    for day, ids in groups.items():
+        base = done
+        result, errs = providers.collect_pvp(
+            ids, day, end,
+            progress=lambda i, n, base=base: _progress(
+                round_obj, 15 + 65 * (base + i) / len(corp_ids), f"zKillboard: {base + i} of {len(corp_ids)} corps"),
+        )
+        kills.update(result)
+        errors |= errs
+        done += len(ids)
+    return kills, errors
+
+
 def pap_for_round(round_obj) -> dict:
     """PAP of a round as {corporation_id: pap}. Empty if none were imported."""
     return {p.corporation.corporation_id: p.pap for p in round_obj.pap_entries.select_related("corporation")}
@@ -210,9 +241,8 @@ def run_distribution(round_obj: Round) -> None:
     all_applications = list(
         round_obj.applications.select_related("corporation", "submitted_by").prefetch_related("wishes")
     )
-    # 0) probation: refresh the join dates of the applicants from ESI, drop corps that are still in probation
-    if settings.probation_months:
-        probation.update_join_dates([a.corporation for a in all_applications])
+    # 0) join dates of the applicants from ESI (needed for the probation and for counting only from the join on)
+    probation.update_join_dates([a.corporation for a in all_applications])
     blocked = probation.blocked_corporation_ids([a.corporation for a in all_applications])
     applications = [a for a in all_applications if a.corporation.corporation_id not in blocked]
     excluded = [a for a in all_applications if a.corporation.corporation_id in blocked]
@@ -223,16 +253,21 @@ def run_distribution(round_obj: Round) -> None:
     # 1) collect raw activity (zKill first – slowest, done outside the transaction)
     members = providers.collect_members(corp_ids, settings.active_days)
     _progress(round_obj, 6, "Members counted")
-    fleets = providers.collect_fleets(corp_ids, start, end)
+    # Only data from a corp's join date on counts: fleets from that day, zKillboard from the first full month.
+    # Corps without a known join date keep the whole window (logged).
+    joined = probation.join_dates(corp_ids)
+    daily_start = {cid: probation.counting_start(joined[cid], start) for cid in corp_ids}
+    monthly_start = {cid: probation.counting_start(joined[cid], start, monthly=True) for cid in corp_ids}
+    unknown_join = sorted(cid for cid in corp_ids if joined[cid] is None)
+    if unknown_join:
+        logger.warning("Round %s: join date unknown for %s corp(s) – their whole window counts", round_obj.pk,
+                       len(unknown_join))
+    fleets = _collect_per_start(corp_ids, daily_start, lambda ids, day: providers.collect_fleets(ids, day, end))
     _progress(round_obj, 12, "FAT counted")
     intel = providers.collect_intel(corp_ids, round_obj) if settings.weight_intel else {}
     platforms = providers.collect_platforms(corp_ids) if settings.weight_platforms else {}
-    pvp, pvp_errors = (
-        providers.collect_pvp(
-            corp_ids, start, end,
-            progress=lambda i, n: _progress(round_obj, 15 + 65 * i / n, f"zKillboard: {i} of {n} corps"),
-        ) if settings.weight_pvp else ({}, set())
-    )
+    pvp, pvp_errors = _collect_pvp_per_start(round_obj, corp_ids, monthly_start, end) if settings.weight_pvp else (
+        {}, set())
 
     raw = {
         cid: {
@@ -442,3 +477,37 @@ def application_summary(round_obj: Round) -> list:
         .select_related("corporation", "submitted_by__profile__main_character")
         .prefetch_related("wishes__moon")
     )
+
+
+def unassigned_wishes(round_obj) -> list:
+    """Wishes that were not granted, each with the reason – nothing is dropped without being shown."""
+    settings = DistributionSettings.get_solo()
+    pool = {m.pk: m for m in round_obj.moons.all()}
+    # moons that exist in the round but are left out by a setting or a SIG reservation
+    r64_excluded = {pk for pk, m in pool.items() if settings.exclude_r64 and m.rarity == Moon.Rarity.R64}
+    reserved = sigs.reserved_moon_ids(round_obj)
+    granted = set(round_obj.allocations.values_list("moon_id", flat=True))
+
+    rows = []
+    wishes = ApplicationWish.objects.filter(application__round=round_obj).select_related(
+        "application__corporation", "moon",
+    )
+    for wish in wishes:
+        if wish.moon_id in granted:
+            continue
+        # the first matching reason is shown
+        if wish.moon_id not in pool:
+            reason = gettext("not in this round's moon list")
+        elif wish.moon_id in r64_excluded:
+            reason = gettext("R64 excluded by setting")
+        elif wish.moon_id in reserved:
+            reason = gettext("reserved for a SIG")
+        else:
+            reason = gettext("not granted – another corp got it or a limit was reached")
+        rows.append({
+            "corporation": wish.application.corporation,
+            "moon": wish.moon,
+            "priority": wish.priority,
+            "reason": reason,
+        })
+    return rows

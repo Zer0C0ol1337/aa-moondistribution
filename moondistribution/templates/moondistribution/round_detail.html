@@ -20,11 +20,16 @@
         {% if is_officer %}
             <div class="d-flex flex-wrap gap-2">
                 {% if round.status != "done" %}
-                    <a class="btn btn-sm btn-outline-secondary" href="{% url 'moondistribution:round_edit' round.pk %}">{% translate "Edit" %}</a>
+                    <a class="btn btn-sm btn-outline-info" href="{% url 'moondistribution:round_edit' round.pk %}">{% translate "Edit" %}</a>
+                {% else %}
+                    <a class="btn btn-sm btn-outline-info" href="{% url 'moondistribution:round_edit' round.pk %}">{% translate "Change activity period" %}</a>
                 {% endif %}
                 {% if round.status == "draft" %}
-                    <form method="post" action="{% url 'moondistribution:round_open' round.pk %}">{% csrf_token %}
+                    <form method="post" action="{% url 'moondistribution:round_open' round.pk %}" class="d-flex flex-wrap gap-2 align-items-center">{% csrf_token %}
+                        <input type="datetime-local" name="application_end" class="form-control form-control-sm w-auto"
+                               aria-label="{% translate "Applications end (optional)" %}">
                         <button class="btn btn-sm btn-success">{% blocktranslate %}Open for applications ({{ application_days }} days){% endblocktranslate %}</button>
+                        <span class="small text-muted">{% translate "Leave the date empty to use the configured days. With a date, applications end exactly then." %}</span>
                     </form>
                     <form method="post" action="{% url 'moondistribution:round_delete' round.pk %}"
                           onsubmit="return confirm('{% translate "Delete this draft?" %}');">{% csrf_token %}
@@ -32,8 +37,14 @@
                     </form>
                 {% elif round.status == "open" %}
                     <form method="post" action="{% url 'moondistribution:round_close_now' round.pk %}"
-                          onsubmit="return confirm('{% translate "Close applications now and distribute?" %}');">{% csrf_token %}
-                        <button class="btn btn-sm btn-warning">{% translate "Close now & distribute" %}</button>
+                          onsubmit="return confirm('{% translate "Close applications now? The distribution waits for your approval." %}');">{% csrf_token %}
+                        <button class="btn btn-sm btn-warning">{% translate "Close applications now" %}</button>
+                    </form>
+                {% elif round.status == "closed" and not round.distribution_approved %}
+                    <span class="small text-warning align-self-center">{% translate "Applications closed – waiting for your approval. Import the data first if needed." %}</span>
+                    <form method="post" action="{% url 'moondistribution:round_approve' round.pk %}"
+                          onsubmit="return confirm('{% translate "Approve and distribute now? This cannot be undone." %}');">{% csrf_token %}
+                        <button class="btn btn-sm btn-success">{% translate "Approve and distribute" %}</button>
                     </form>
                 {% else %}
                     <form method="post" action="{% url 'moondistribution:round_redistribute' round.pk %}"
@@ -82,7 +93,7 @@
         <div class="card mb-3"><div class="card-body py-2">{% include "moondistribution/_officer_apply.html" with round_obj=round %}</div></div>
     {% endif %}
 
-    {% if is_officer and round.status != "done" %}
+    {% if is_officer %}
         {# PAP of the allied alliances from the statistics CSV – added to the fleet value of this round #}
         <div class="card mb-3">
             <div class="card-body py-2">
@@ -161,48 +172,48 @@
             </div>
         {% endif %}
         <div class="table-responsive mb-4">
-            <table class="table table-sm table-striped align-middle">
+            <table class="table table-sm table-striped align-middle md-sortable">
                 <thead>
                     <tr>
-                        <th>#</th>
-                        <th>{% translate "Corporation" %}</th>
-                        <th class="text-end">{% translate "Kills" %}</th>
-                        <th class="text-end" title="{% translate 'Active players / players registered in the Auth' %}">{% translate "Active / members" %}</th>
-                        <th class="text-end" title="{% translate 'Active characters / EVE member count' %}">{% translate "Activity rate" %}</th>
-                        <th class="text-end" title="{% translate 'FATs weighted by fleet type' %}">{% translate "Fleets" %}</th>
-                        <th class="text-end" title="{% translate 'PAP of the allied alliances, 1:1 with FAT' %}">{% translate "PAP" %}</th>
-                        {% if snapshot.weights.intel %}<th class="text-end">{% translate "Intel / reports" %}</th>{% endif %}
-                        {% if snapshot.weights.platforms %}<th class="text-end">{% translate "Discord / Mumble" %}</th>{% endif %}
-                        <th class="text-end">{% translate "Activity" %}</th>
+                        <th data-sort="num">#</th>
+                        <th data-sort="text">{% translate "Corporation" %}</th>
+                        <th class="text-end" data-sort="num">{% translate "Kills" %}</th>
+                        <th class="text-end" data-sort="num" title="{% translate 'Active players / players registered in the Auth' %}">{% translate "Active / members" %}</th>
+                        <th class="text-end" data-sort="num" title="{% translate 'Active characters / EVE member count' %}">{% translate "Activity rate" %}</th>
+                        <th class="text-end" data-sort="num" title="{% translate 'FATs weighted by fleet type' %}">{% translate "Fleets" %}</th>
+                        <th class="text-end" data-sort="num" title="{% translate 'PAP of the allied alliances, 1:1 with FAT' %}">{% translate "PAP" %}</th>
+                        {% if snapshot.weights.intel %}<th class="text-end" data-sort="num">{% translate "Intel / reports" %}</th>{% endif %}
+                        {% if snapshot.weights.platforms %}<th class="text-end" data-sort="num">{% translate "Discord / Mumble" %}</th>{% endif %}
+                        <th class="text-end" data-sort="num">{% translate "Activity" %}</th>
                         <th class="text-end">{% translate "Bonus" %}</th>
-                        <th class="text-end">{% translate "Score" %}</th>
+                        <th class="text-end" data-sort="num">{% translate "Score" %}</th>
                     </tr>
                 </thead>
                 <tbody>
                     {% for s in scores %}
                         <tr>
-                            <td>{{ s.rank }}</td>
+                            <td data-value="{{ s.rank }}">{{ s.rank }}</td>
                             <td>{{ s.corporation.corporation_name }}{% if s.no_auth_data %} <span class="badge text-bg-info" title="{% translate 'No Auth access: rated by PvP and fleets only, active members and activity rate were not rated' %}"><i class="fas fa-user-slash"></i></span>{% endif %}</td>
-                            <td class="text-end">
+                            <td class="text-end" data-value="{{ s.pvp_kills }}">
                                 {{ s.pvp_kills|intcomma }} <span class="text-muted small">({{ s.score_pvp|floatformat:0 }})</span>
                                 {% if s.pvp_error %}<i class="fas fa-triangle-exclamation text-warning" title="{% translate 'zKillboard not reachable' %}"></i>{% endif %}
                             </td>
-                            <td class="text-end">{% if s.no_auth_data %}<span class="text-muted">–</span>{% else %}{{ s.members_active }} / {{ s.members_total }} <span class="text-muted small">({{ s.score_members|floatformat:0 }})</span>{% endif %}</td>
-                            <td class="text-end">
+                            <td class="text-end" data-value="{% if not s.no_auth_data %}{{ s.members_active }}{% endif %}">{% if s.no_auth_data %}<span class="text-muted">–</span>{% else %}{{ s.members_active }} / {{ s.members_total }} <span class="text-muted small">({{ s.score_members|floatformat:0 }})</span>{% endif %}</td>
+                            <td class="text-end" data-value="{% if not s.no_auth_data and s.members_ingame %}{{ s.activity_rate|floatformat:1 }}{% endif %}">
                                 {% if s.no_auth_data %}<span class="text-muted">–</span>{% elif s.members_ingame %}<span title="{{ s.chars_active }} / {{ s.members_ingame }}">{{ s.activity_rate|floatformat:0 }}%</span>{% else %}–{% endif %}
                                 {% if not s.no_auth_data %}<span class="text-muted small">({{ s.score_activity|floatformat:0 }})</span>{% endif %}
                             </td>
-                            <td class="text-end" title="{% translate 'Score of FAT and PAP together' %}">{{ s.fat_participations|floatformat:"-1" }} <span class="text-muted small">({{ s.score_fleet|floatformat:0 }})</span></td>
-                            <td class="text-end">{{ s.pap_participations|floatformat:"-1" }}</td>
-                            {% if snapshot.weights.intel %}<td class="text-end">{{ s.intel_points|floatformat:"-1" }} <span class="text-muted small">({{ s.score_intel|floatformat:0 }})</span></td>{% endif %}
-                            {% if snapshot.weights.platforms %}<td class="text-end">{% if s.no_auth_data %}<span class="text-muted">–</span>{% else %}{{ s.platforms_linked }} <span class="text-muted small">({{ s.score_platforms|floatformat:0 }})</span>{% endif %}</td>{% endif %}
-                            <td class="text-end">{{ s.base_score|floatformat:1 }}</td>
+                            <td class="text-end" data-value="{{ s.fat_participations }}" title="{% translate 'Score of FAT and PAP together' %}">{{ s.fat_participations|floatformat:"-1" }} <span class="text-muted small">({{ s.score_fleet|floatformat:0 }})</span></td>
+                            <td class="text-end" data-value="{{ s.pap_participations }}">{{ s.pap_participations|floatformat:"-1" }}</td>
+                            {% if snapshot.weights.intel %}<td class="text-end" data-value="{{ s.intel_points }}">{{ s.intel_points|floatformat:"-1" }} <span class="text-muted small">({{ s.score_intel|floatformat:0 }})</span></td>{% endif %}
+                            {% if snapshot.weights.platforms %}<td class="text-end" data-value="{% if not s.no_auth_data %}{{ s.platforms_linked }}{% endif %}">{% if s.no_auth_data %}<span class="text-muted">–</span>{% else %}{{ s.platforms_linked }} <span class="text-muted small">({{ s.score_platforms|floatformat:0 }})</span>{% endif %}</td>{% endif %}
+                            <td class="text-end" data-value="{{ s.base_score }}">{{ s.base_score|floatformat:1 }}</td>
                             <td class="text-end small">
                                 {% if s.bonus_auto %}<span class="badge text-bg-info" title="{% translate 'Compensation for the previous round' %}">+{{ s.bonus_auto|floatformat:0 }}</span>{% endif %}
                                 {% if s.bonus_manual %}<span class="badge {% if s.bonus_manual > 0 %}text-bg-success{% else %}text-bg-danger{% endif %}" title="{{ s.bonus_note }}">{% if s.bonus_manual > 0 %}+{% endif %}{{ s.bonus_manual|floatformat:0 }}</span>{% endif %}
                                 {% if not s.bonus_auto and not s.bonus_manual %}–{% endif %}
                             </td>
-                            <td class="text-end fw-bold">{{ s.total_score|floatformat:1 }}</td>
+                            <td class="text-end fw-bold" data-value="{{ s.total_score }}">{{ s.total_score|floatformat:1 }}</td>
                         </tr>
                     {% empty %}
                         <tr><td colspan="10" class="text-muted">{% translate "No applications." %}</td></tr>
@@ -315,6 +326,29 @@
     {% endif %}
 
     {% if leftover %}
+    {% if round.status == "done" %}
+    <details class="mb-4" {% if unassigned %}open{% endif %}>
+        <summary class="h5">{% translate "Requested but not granted" %} <span class="text-muted small">({{ unassigned|length }})</span></summary>
+        {% if unassigned %}
+            <table class="table table-sm mt-2">
+                <thead><tr><th>{% translate "Corporation" %}</th><th>{% translate "Moon" %}</th><th>{% translate "Priority" %}</th><th>{% translate "Reason" %}</th></tr></thead>
+                <tbody>
+                {% for row in unassigned %}
+                    <tr>
+                        <td>{{ row.corporation.corporation_name }}</td>
+                        <td>{{ row.moon.name }}</td>
+                        <td>{{ row.priority }}</td>
+                        <td>{{ row.reason }}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p class="text-muted small mt-2">{% translate "Every requested moon was granted." %}</p>
+        {% endif %}
+    </details>
+    {% endif %}
+
     <h4 class="mb-3">{% translate "Leftover moons" %} <span class="text-muted small">({{ leftover.rows|length }})</span></h4>
     <div class="card mb-4">
         <div class="card-body py-2 small">
@@ -451,6 +485,16 @@
 
 {% block extra_script %}
     {{ block.super }}
+    // Section headlines (h4) fold the block that follows them
+    document.querySelectorAll('h4').forEach(function (heading) {
+        var body = heading.nextElementSibling;
+        if (!body) { return; }
+        heading.style.cursor = 'pointer';
+        heading.title = '{% translate "Click to fold" %}';
+        heading.addEventListener('click', function () {
+            body.hidden = !body.hidden;
+        });
+    });
     {% if round.status == "open" or round.status == "closed" %}
     // Runs after the whole page is parsed, so the progress elements exist.
     document.addEventListener("DOMContentLoaded", function () {

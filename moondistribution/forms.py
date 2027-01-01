@@ -1,6 +1,9 @@
 """Forms for rounds, moons, settings and applications."""
 
+from datetime import timedelta
+
 from django import forms
+from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
 from .models import WISHES_UNLIMITED, ActivityEntry, ActivityType, DistributionSettings, FleetTypeFactor, Moon, Round, RoundBonus
@@ -24,7 +27,58 @@ class DateInput(forms.DateInput):
         super().__init__(**kwargs)
 
 
+DEFAULT_EVALUATION_MONTHS = 6
+
+
+def apply_activity_window(instance, months: int) -> None:
+    """Set evaluation_start/end on the round from a month count, counted back from the end of applications."""
+    if instance.application_end:
+        app_end = timezone.localtime(instance.application_end).date()
+    else:
+        # not opened yet: the expected end of applications
+        expected = timezone.now() + timedelta(days=DistributionSettings.get_solo().application_days)
+        app_end = timezone.localtime(expected).date()
+    # 365.25 / 12 days per month, so 6 months is about 183 days
+    instance.evaluation_end = app_end
+    instance.evaluation_start = app_end - timedelta(days=round(months * 365.25 / 12))
+
+
+class RoundPeriodForm(forms.ModelForm):
+    """Only the activity period – the one thing that may still change on a distributed round."""
+
+    evaluation_months = forms.IntegerField(
+        min_value=1, max_value=24, initial=6,
+        label=_("Activity period (months)"),
+        help_text=_("Months of activity data counted back from the end of the application phase."),
+    )
+
+    class Meta:
+        model = Round
+        fields = []
+
+    def __init__(self, *args, **kwargs):
+        """Show the stored window as months (rounded)."""
+        super().__init__(*args, **kwargs)
+        if self.instance.evaluation_start and self.instance.evaluation_end:
+            span = (self.instance.evaluation_end - self.instance.evaluation_start).days
+            self.initial["evaluation_months"] = max(1, round(span / 30.44))
+
+    def clean(self):
+        """Derive the window from the month count."""
+        data = super().clean()
+        months = data.get("evaluation_months") or DEFAULT_EVALUATION_MONTHS
+        apply_activity_window(self.instance, months)
+        return data
+
+
 class RoundForm(forms.ModelForm):
+    # Number of months of activity data; start and end dates are derived from it in clean()
+    evaluation_months = forms.IntegerField(
+        min_value=1, max_value=24, initial=6, required=False,
+        label=_("Activity period (months)"),
+        help_text=_("Months of activity data counted back from the end of the application phase."),
+    )
+
     """Create/edit a round including its moon pool."""
 
     moons = forms.ModelMultipleChoiceField(
@@ -36,10 +90,8 @@ class RoundForm(forms.ModelForm):
 
     class Meta:
         model = Round
-        fields = ["name", "description", "evaluation_start", "evaluation_end", "moons"]
+        fields = ["name", "description", "moons"]
         widgets = {
-            "evaluation_start": DateInput(),
-            "evaluation_end": DateInput(),
             "description": forms.Textarea(attrs={"rows": 3}),
         }
 
@@ -49,16 +101,19 @@ class RoundForm(forms.ModelForm):
         self.fields["moons"].queryset = distributable_moons()
         if not self.instance.pk:
             self.initial.setdefault("moons", list(distributable_moons().values_list("pk", flat=True)))
+        elif self.instance.evaluation_start and self.instance.evaluation_end:
+            # existing round: show the stored window as months (rounded)
+            span = (self.instance.evaluation_end - self.instance.evaluation_start).days
+            self.initial["evaluation_months"] = max(1, round(span / 30.44))
         for name, field in self.fields.items():
             if name != "moons":
                 field.widget.attrs.setdefault("class", "form-control")
 
     def clean(self):
-        """Check that the activity window makes sense."""
+        """Derive the activity window from the month count, counted back from the end of applications."""
         data = super().clean()
-        ev_start, ev_end = data.get("evaluation_start"), data.get("evaluation_end")
-        if ev_start and ev_end and ev_end <= ev_start:
-            self.add_error("evaluation_end", _("Must be after the evaluation start."))
+        months = data.get("evaluation_months") or DEFAULT_EVALUATION_MONTHS
+        apply_activity_window(self.instance, months)
         return data
 
 

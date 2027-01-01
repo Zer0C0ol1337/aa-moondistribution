@@ -1,7 +1,7 @@
 """Views of Moon Distribution."""
 
 import io
-from datetime import timedelta
+from datetime import datetime, timedelta
 
 from django.apps import apps
 from django.contrib import messages
@@ -21,16 +21,17 @@ from allianceauth.eveonline.models import EveCorporationInfo
 
 from . import __version__
 from .decorators import check_access, officer_required
-from .distribution import application_summary
+from .distribution import application_summary, unassigned_wishes
+from .handover import handover_rows
 from .excel_template import export_round, import_templates
 from .pap_import import PapImportError, import_pap
 from .forms import (
-    ActivityEntryForm, ActivityTypeForm, FleetTypeFactorForm, MoonForm, RoundBonusForm, RoundForm, SettingsForm,
-    parse_selection,
+    ActivityEntryForm, ActivityTypeForm, FleetTypeFactorForm, MoonForm, RoundBonusForm, RoundForm, RoundPeriodForm,
+    SettingsForm, parse_selection,
 )
 from .models import (
     ActivityEntry, ActivityType, Allocation, Application, ApplicationWish, CorporationProbation, DistributionSettings,
-    FleetTypeFactor, LeftoverClaim, Moon, Round, RoundBonus, Sig, SigClaim,
+    FleetTypeFactor, LeftoverClaim, MoonHandover, Moon, Round, RoundBonus, Sig, SigClaim,
 )
 from .leftovers import LeftoverError, approve_leftover, leftover_context, leftover_moons, leftover_round
 from .probation import blocked_corporation_ids, probation_status
@@ -218,6 +219,7 @@ def round_detail(request, round_id: int):
         sig_pending=[c for c in sig_claims.values() if c.status == SigClaim.Status.PENDING] if is_officer else [],
         scores=list(round_obj.scores.select_related("corporation")) if round_obj.status == Round.Status.DONE else [],
         allocations=allocations,
+        unassigned=unassigned_wishes(round_obj) if round_obj.status == Round.Status.DONE else [],
         applications=applications,
         eligible=eligible,
         snapshot=round_obj.settings_snapshot or {},
@@ -387,16 +389,33 @@ def round_create(request):
 
 @officer_required
 def round_edit(request, round_id: int):
-    """Edit a round – only possible before it is distributed."""
+    """Edit a round. Before distribution everything can change; afterwards only the activity period."""
     round_obj = get_object_or_404(Round, pk=round_id)
     if round_obj.status == Round.Status.DONE:
-        messages.error(request, _("A distributed round can't be edited anymore."))
-        return redirect("moondistribution:round_detail", round_id=round_obj.pk)
+        # distributed round: only the activity period, then the round is redistributed by hand
+        period = RoundPeriodForm(request.POST if request.method == "POST" else None, instance=round_obj)
+        if request.method == "POST" and period.is_valid():
+            period.save()
+            messages.success(request, _("Activity period saved. Redistribute the round to apply it."))
+            return redirect("moondistribution:round_detail", round_id=round_obj.pk)
+        return render(request, "moondistribution/round_period.html", _ctx(request, form=period, round=round_obj))
     form = RoundForm(round_form_data(request.POST) if request.method == "POST" else None, instance=round_obj)
     if request.method == "POST" and form.is_valid():
         form.save()
-        # Remove wishes for moons that are no longer in the pool
-        ApplicationWish.objects.filter(application__round=round_obj).exclude(moon__in=round_obj.moons.all()).delete()
+        # Wishes for moons that left the pool are removed, and every affected applicant is told which ones
+        removed = ApplicationWish.objects.filter(application__round=round_obj).exclude(moon__in=round_obj.moons.all())
+        by_application = {}
+        for wish in removed.select_related("application__submitted_by", "moon"):
+            by_application.setdefault(wish.application, []).append(wish.moon.name)
+        for application, names in by_application.items():
+            notify_user(
+                application.submitted_by,
+                f"Moon Distribution: {round_obj.name}",
+                _("These moons were removed from the round, so your wishes for them were dropped: %(moons)s")
+                % {"moons": ", ".join(sorted(names))},
+                "warning",
+            )
+        removed.delete()
         messages.success(request, _("Round saved."))
         return redirect("moondistribution:round_detail", round_id=round_obj.pk)
     return render(request, "moondistribution/round_form.html", _ctx(
@@ -414,7 +433,12 @@ def round_open(request, round_id: int):
     else:
         now = timezone.now()
         round_obj.application_start = now
-        round_obj.application_end = now + timedelta(days=DistributionSettings.get_solo().application_days)
+        # optional fixed end (local date and time); without it the application phase lasts the configured days
+        fixed_end = _parse_local_datetime(request.POST.get("application_end", ""))
+        if fixed_end and fixed_end > now:
+            round_obj.application_end = fixed_end
+        else:
+            round_obj.application_end = now + timedelta(days=DistributionSettings.get_solo().application_days)
         round_obj.status = Round.Status.OPEN
         round_obj.save(update_fields=["application_start", "application_end", "status"])
         reset_open_rounds_count()
@@ -425,25 +449,47 @@ def round_open(request, round_id: int):
         )
         if DistributionSettings.get_solo().probation_months:
             _queue(request, update_join_dates)  # fresh join dates for the probation check
-        messages.success(request, _("Round is open for applications until %(end)s EVE time – then it is distributed automatically.") % {
+        messages.success(request, _("Round is open for applications until %(end)s EVE time – then it waits for your approval.") % {
             "end": round_obj.application_end.strftime("%Y-%m-%d %H:%M"),
         })
     return redirect("moondistribution:round_detail", round_id=round_obj.pk)
 
 
+def _parse_local_datetime(text: str):
+    """Parse a 'YYYY-MM-DDTHH:MM' value from a datetime-local field in the server's local time zone, or None."""
+    if not text:
+        return None
+    try:
+        naive = datetime.strptime(text, "%Y-%m-%dT%H:%M")
+    except ValueError:
+        return None
+    return timezone.make_aware(naive, timezone.get_current_timezone())
+
+
 @officer_required
 @require_POST
 def round_close_now(request, round_id: int):
-    """End the application phase immediately and start the automatic distribution."""
+    """End the application phase now. The distribution waits for the officer's approval."""
     round_obj = get_object_or_404(Round, pk=round_id, status=Round.Status.OPEN)
     round_obj.application_end = timezone.now()
     round_obj.status = Round.Status.CLOSED
     round_obj.save(update_fields=["application_end", "status"])
     reset_open_rounds_count()
+    messages.success(request, _("Applications closed. The distribution starts after your approval."))
+    return redirect("moondistribution:round_detail", round_id=round_obj.pk)
+
+
+@officer_required
+@require_POST
+def round_approve(request, round_id: int):
+    """Officer approves a closed round: the distribution starts now (after the data import)."""
+    round_obj = get_object_or_404(Round, pk=round_id, status=Round.Status.CLOSED)
+    # set the flag first; if the queue is unreachable the flag is reset so the approval can be repeated
+    Round.objects.filter(pk=round_obj.pk).update(distribution_approved=True)
     if _queue(request, distribute_round, round_obj.pk):
-        messages.success(request, _("Applications closed – distribution is running, reload in a moment."))
+        messages.success(request, _("Approved – distribution is running, reload in a moment."))
     else:
-        messages.info(request, _("The round is closed; start the distribution with 'Re-run distribution' later."))
+        Round.objects.filter(pk=round_obj.pk).update(distribution_approved=False)
     return redirect("moondistribution:round_detail", round_id=round_obj.pk)
 
 
@@ -452,6 +498,9 @@ def round_close_now(request, round_id: int):
 def round_redistribute(request, round_id: int):
     """Re-run evaluation and distribution (e.g. after zKillboard was down)."""
     round_obj = get_object_or_404(Round, pk=round_id, status__in=[Round.Status.CLOSED, Round.Status.DONE])
+    if round_obj.status == Round.Status.CLOSED and not round_obj.distribution_approved:
+        messages.error(request, _("Approve the round first – the distribution starts only after approval."))
+        return redirect("moondistribution:round_detail", round_id=round_obj.pk)
     # reset the progress too, otherwise the old 100 % of the last run would show until the new run reports
     Round.objects.filter(pk=round_obj.pk).update(
         status=Round.Status.CLOSED, last_error="", progress_percent=0, progress_label="Restarting…",
@@ -837,9 +886,6 @@ def round_export(request, round_id: int):
 def round_pap_import(request, round_id: int):
     """Officer upload of a statistics CSV: adds the PAP of each corp to the fleet value of the round."""
     round_obj = get_object_or_404(Round, pk=round_id)
-    if round_obj.status == Round.Status.DONE:
-        messages.error(request, _("The round is already distributed – PAP can't be imported anymore."))
-        return redirect("moondistribution:round_detail", round_id=round_obj.pk)
     upload = request.FILES.get("pap_file")
     if not upload:
         messages.error(request, _("Please choose a statistics CSV file."))
@@ -854,8 +900,14 @@ def round_pap_import(request, round_id: int):
         messages.error(request, _("PAP not imported: %(reason)s") % {"reason": str(exc)})
         return redirect("moondistribution:round_detail", round_id=round_obj.pk)
     messages.success(request, _("PAP of %(n)s corp(s) imported.") % {"n": res["saved"]})
+    if round_obj.status == Round.Status.DONE:
+        messages.info(request, _("The round is already distributed – redistribute it to apply the new PAP."))
     if res["unmatched"]:
         messages.warning(request, _("Not matched to a corp (check the names): %(names)s") % {"names": ", ".join(res["unmatched"])})
+    if res["unknown_join"]:
+        messages.warning(request, _(
+            "No join date known – all months were counted for: %(names)s"
+        ) % {"names": ", ".join(res["unknown_join"])})
     return redirect("moondistribution:round_detail", round_id=round_obj.pk)
 
 
@@ -1148,3 +1200,39 @@ def leftover_decide(request, claim_id: int):
         )
         messages.success(request, _("Request updated."))
     return redirect("moondistribution:round_detail", round_id=claim.round_id)
+
+
+@check_access()
+def my_moons(request):
+    """My Moons: for the user's corps, which moons they keep, receive or must give up in the latest distributed round."""
+    latest = Round.objects.filter(status=Round.Status.DONE).order_by("-application_end", "-pk").first()
+    own_corps = list(eligible_corporations_for(request.user, include_officer=False))
+    # Mining Officers see every corp of the alliance, so they can follow all handovers
+    is_officer = request.user.has_perm("moondistribution.mining_officer")
+    corps = list(alliance_corporations()) if is_officer else own_corps
+    rows = handover_rows(corps, latest) if latest and corps else []
+    return render(request, "moondistribution/my_moons.html", _ctx(
+        request, round=latest, rows=rows, own_corps=own_corps, is_officer=is_officer,
+    ))
+
+
+@check_access()
+@require_POST
+def handover_confirm(request, round_id: int, moon_id: int):
+    """The receiving corp confirms that the moon has been handed over to it."""
+    round_obj = get_object_or_404(Round, pk=round_id, status=Round.Status.DONE)
+    alloc = get_object_or_404(Allocation.objects.select_related("corporation"), round=round_obj, moon_id=moon_id)
+    own_ids = {c.corporation_id for c in eligible_corporations_for(request.user, include_officer=False)}
+    is_officer = request.user.has_perm("moondistribution.mining_officer")
+    if alloc.corporation.corporation_id not in own_ids and not is_officer:
+        messages.error(request, _("Only the receiving corporation can confirm this handover."))
+        return redirect("moondistribution:my_moons")
+    _handover, created = MoonHandover.objects.get_or_create(
+        round=round_obj, moon_id=moon_id,
+        defaults={"corporation": alloc.corporation, "confirmed_by": request.user},
+    )
+    if created:
+        messages.success(request, _("Handover confirmed."))
+    else:
+        messages.info(request, _("This handover was already confirmed."))
+    return redirect("moondistribution:my_moons")

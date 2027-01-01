@@ -1,14 +1,27 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: aa-moondistribution 0.2.4\n"
+"Project-Id-Version: aa-moondistribution 0.2.5\n"
 "Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 23:49+0000\n"
 "Language-Team: Simplified Chinese\n"
 "Language: zh_Hans\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "not in this round's moon list"
+msgstr "不在本轮的月球列表中"
+
+msgid "R64 excluded by setting"
+msgstr "R64 已被设置排除"
+
+msgid "reserved for a SIG"
+msgstr "已为某个 SIG 保留"
+
+msgid "not granted – another corp got it or a limit was reached"
+msgstr "未分配——已被其他军团获得或达到上限"
 
 msgid "file larger than 5 MB"
 msgstr "文件超过 5 MB"
@@ -22,26 +35,34 @@ msgstr "不是本应用的 Excel 模板"
 msgid "template of another round – please use the template of this round"
 msgstr "这是其他轮次的模板 – 请使用本轮次的模板"
 
+#, python-format
 msgid "ticker '%(ticker)s' is not a corp of the alliance"
 msgstr "代码 '%(ticker)s' 不是联盟中的军团"
 
+#, python-format
 msgid "still in its probation until %(date)s"
 msgstr "仍处于试用期，至 %(date)s"
 
 msgid "no moon marked with x"
 msgstr "没有标记 x 的月球"
 
+#, python-format
 msgid "%(n)s moons marked – at most %(max)s allowed"
 msgstr "标记了 %(n)s 个月球 – 最多允许 %(max)s 个"
 
+#, python-format
 msgid "%(n)s marked rows ignored (not in the pool)"
 msgstr "已忽略 %(n)s 个标记行（不在池中）"
 
+msgid "Activity period (months)"
+msgstr "活动周期（月）"
+
+msgid ""
+"Months of activity data counted back from the end of the application phase."
+msgstr "从申请阶段结束时起向前计算的活动数据月数。"
+
 msgid "Moons that are up for distribution in this round."
 msgstr "本轮次要分配的月球。"
-
-msgid "Must be after the evaluation start."
-msgstr "必须晚于评估开始时间。"
 
 msgid "At least one weight must be greater than 0."
 msgstr "至少一个权重必须大于 0。"
@@ -49,8 +70,27 @@ msgstr "至少一个权重必须大于 0。"
 msgid "Choose at least one moon."
 msgstr "请至少选择一个月球。"
 
+#, python-format
 msgid "You can choose at most %(n)s moons (you ticked %(count)s)."
 msgstr "最多只能选择 %(n)s 个月球（您勾选了 %(count)s 个）。"
+
+msgid "stays with us"
+msgstr "留在我们这里"
+
+msgid "handed over"
+msgstr "已交接"
+
+msgid "new, must be transferred to us"
+msgstr "新分配，需转交给我们"
+
+msgid "must be given up"
+msgstr "需要交出"
+
+msgid "This moon has already been assigned."
+msgstr "该月球已被分配。"
+
+msgid "moon already assigned to another corp"
+msgstr "月球已分配给其他军团"
 
 msgid ""
 "EVE alliance ID whose corps may apply and whose refineries are imported."
@@ -62,9 +102,25 @@ msgid ""
 msgstr "活跃率：在活跃天数内登录过的军团角色所占比例（以 EVE 成员数计）。"
 
 msgid ""
-"Divide PvP and fleet values by the active members, so small but very active "
-"corps are not outranked by size alone."
-msgstr "用活跃成员数去除 PvP 和舰队数值，使规模小但非常活跃的军团不会仅因规模而落后。"
+"Discord / Mumble linked: players whose Alliance Auth account has a linked "
+"Discord or Mumble account. Only the registration counts, not the activity."
+msgstr ""
+"已绑定 Discord / Mumble：Alliance Auth 账号绑定了 Discord 或 Mumble 的玩家。只计算注册，不计算活跃度。"
+
+msgid ""
+"Intel and wormhole reports: points entered by the Mining Officers per corp "
+"and round (value per report type is set below). 0 = off."
+msgstr "情报和虫洞报告：采矿官按军团和轮次录入的积分（每种报告类型的分值见下方）。0 = 关闭。"
+
+msgid ""
+"Value of one FAT for every fleet type that has no factor of its own (1 = "
+"full value, 0.5 = half)."
+msgstr "没有单独系数的舰队类型，每次 FAT 的值（1 = 满值，0.5 = 半值）。"
+
+msgid ""
+"Divide PvP, fleet and intel values by the active members, so small but very "
+"active corps are not outranked by size alone."
+msgstr "将 PvP、舰队和情报数值除以活跃成员数，使规模小但非常活跃的军团不会仅因规模而落后。"
 
 msgid "R64 moons are kept by the alliance and never put into a round."
 msgstr "R64 月球由联盟保留，从不放入轮次。"
@@ -88,8 +144,9 @@ msgstr "若军团上一轮获得了月球但没有 R32，则给予的加分。0 
 msgid "Maximum number of moons a single corp can receive per round."
 msgstr "单个军团每轮最多可获得的月球数。"
 
-msgid "Maximum number of moons a corp can put on its wishlist."
-msgstr "军团愿望清单中最多可放入的月球数。"
+msgid ""
+"Maximum number of moons a corp can put on its wishlist. 32767 = no limit."
+msgstr "军团愿望单上可放置的月球上限。32767 = 不限。"
 
 msgid ""
 "A player counts as active if one of his characters logged in within this "
@@ -179,11 +236,28 @@ msgstr "所检查活动期的开始时间。"
 msgid "End of the activity period that is checked."
 msgstr "所检查活动期的结束时间。"
 
+msgid "Set by an officer. The round is distributed only after this approval."
+msgstr "由官员设置。只有经过此批准后，本轮才会分配。"
+
+msgid "Progress of the running distribution in percent."
+msgstr "正在进行的分配的进度（百分比）。"
+
 msgid ""
 "Entered by a Mining Officer (Excel template or 'apply for corp'), not by the"
 " corp itself. If the corp has no player in the Auth, it is rated by PvP and "
 "fleets only."
 msgstr "由采矿军官录入（Excel 模板或“代军团申请”），而非军团自行录入。若军团在 Auth 中没有玩家，则仅按 PvP 和舰队评分。"
+
+msgid "Fleet type exactly as in aFAT (case is ignored)."
+msgstr "与 aFAT 中完全一致的舰队类型（不区分大小写）。"
+
+msgid ""
+"Value of one FAT of this type: 1 = full, 0.5 = half, 2 = double, 0 = does "
+"not count."
+msgstr "此类型每次 FAT 的值：1 = 满值，0.5 = 半值，2 = 双倍，0 = 不计入。"
+
+msgid "Points for one entry of this type."
+msgstr "此类型每条记录的积分。"
 
 msgid "Member count according to EVE."
 msgstr "按 EVE 计算的成员数。"
@@ -193,6 +267,20 @@ msgstr "军团中在活跃天数内登录过的角色。"
 
 msgid "Active characters / EVE member count in %."
 msgstr "活跃角色 / EVE 成员数（%）。"
+
+msgid ""
+"Fleet participations, each FAT weighted with the factor of its fleet type."
+msgstr "舰队参与数，每次 FAT 按其舰队类型的系数加权。"
+
+msgid ""
+"PAP of the allied alliances, already included in the fleet participations."
+msgstr "盟友联盟的 PAP，已计入舰队参与数。"
+
+msgid "Intel / wormhole report points entered for the round."
+msgstr "本轮录入的情报/虫洞报告积分。"
+
+msgid "Players with a linked Discord or Mumble account."
+msgstr "绑定了 Discord 或 Mumble 账号的玩家。"
 
 msgid "Weighted activity score before bonuses."
 msgstr "加权活跃度得分（加奖励前）。"
@@ -257,6 +345,15 @@ msgstr "SIG 预留"
 msgid "SIG claims"
 msgstr "SIG 预留"
 
+msgid "leftover claim"
+msgstr "剩余月球申请"
+
+msgid "leftover claims"
+msgstr "剩余月球申请"
+
+msgid "moon handover"
+msgstr "月球交接"
+
 msgid "Officer: apply for"
 msgstr "军官：代为申请"
 
@@ -281,6 +378,7 @@ msgstr "申请截止至"
 msgid "How it works"
 msgstr "运作方式"
 
+#, python-format
 msgid ""
 "Tick every moon your corp wants – up to %(max_wishes)s. All ticked moons "
 "count the same: when it is your corp's turn in the distribution, you get the"
@@ -311,6 +409,7 @@ msgstr "稀有度"
 msgid "Share of the valuable ore"
 msgstr "珍贵矿石的比例"
 
+#, python-format
 msgid "Best %%"
 msgstr "最佳 %%"
 
@@ -344,6 +443,9 @@ msgstr "月球分配"
 msgid "Rounds"
 msgstr "轮次"
 
+msgid "My Moons"
+msgstr "我的月球"
+
 msgid "New round"
 msgstr "新建轮次"
 
@@ -365,6 +467,7 @@ msgstr "从 ESI 更新加入日期"
 msgid "No alliance ID set."
 msgstr "未设置联盟 ID。"
 
+#, python-format
 msgid ""
 "Probation: corps can apply after %(months)s months in the alliance, counted "
 "from their last join (EVE alliance history)."
@@ -470,8 +573,9 @@ msgstr "修改愿望清单"
 msgid "Apply"
 msgstr "申请"
 
-msgid "Only the CEO or a director of a corp can apply."
-msgstr "只有军团的 CEO 或董事可以申请。"
+msgid ""
+"Only the CEO of a corp can apply (directors only if the alliance allows it)."
+msgstr "只有军团的 CEO 可以申请（仅当联盟允许时董事也可以）。"
 
 msgid "There is no open round at the moment."
 msgstr "目前没有开放的轮次。"
@@ -616,9 +720,40 @@ msgstr "表格 / 手动"
 msgid "Sheet"
 msgstr "表格"
 
+msgid "Delete"
+msgstr "删除"
+
 msgid "No moons found."
 msgstr "未找到月球。"
 
+msgid "Delete this moon? Its allocations are removed too."
+msgstr "删除此月球？其分配记录也会一并删除。"
+
+msgid "No round has been distributed yet."
+msgstr "尚未分配任何轮次。"
+
+msgid "You are not CEO or director of an alliance corporation."
+msgstr "你不是联盟军团的 CEO 或董事。"
+
+msgid "All alliance corporations (officer view)"
+msgstr "所有联盟军团（官员视图）"
+
+msgid "Other corporation"
+msgstr "其他军团"
+
+msgid "CEO"
+msgstr "CEO"
+
+msgid "Copy"
+msgstr "复制"
+
+msgid "Done"
+msgstr "完成"
+
+msgid "Nothing to do for your corporations in this round."
+msgstr "本轮你的军团无需任何操作。"
+
+#, python-format
 msgid ""
 "Applications open for %(application_days)s days once the round is opened"
 msgstr "开启轮次后申请开放 %(application_days)s 天"
@@ -629,20 +764,40 @@ msgstr "活跃度检查"
 msgid "Edit"
 msgstr "编辑"
 
+msgid "Change activity period"
+msgstr "修改活动周期"
+
+msgid "Applications end (optional)"
+msgstr "申请结束时间（可选）"
+
+#, python-format
 msgid "Open for applications (%(application_days)s days)"
 msgstr "开放申请（%(application_days)s 天）"
+
+msgid ""
+"Leave the date empty to use the configured days. With a date, applications "
+"end exactly then."
+msgstr "留空则使用设置的天数。填写日期则申请在该时刻准确结束。"
 
 msgid "Delete this draft?"
 msgstr "删除此草稿？"
 
-msgid "Delete"
-msgstr "删除"
+msgid "Close applications now? The distribution waits for your approval."
+msgstr "现在关闭申请？分配将等待你的批准。"
 
-msgid "Close applications now and distribute?"
-msgstr "立即关闭申请并分配？"
+msgid "Close applications now"
+msgstr "立即关闭申请"
 
-msgid "Close now & distribute"
-msgstr "立即关闭并分配"
+msgid ""
+"Applications closed – waiting for your approval. Import the data first if "
+"needed."
+msgstr "申请已关闭，等待你批准。如有需要，请先导入数据。"
+
+msgid "Approve and distribute now? This cannot be undone."
+msgstr "现在批准并分配？此操作无法撤销。"
+
+msgid "Approve and distribute"
+msgstr "批准并分配"
 
 msgid ""
 "Re-run evaluation and distribution? The current result will be replaced."
@@ -658,6 +813,20 @@ msgstr "分配失败。军官可以通过“重新运行分配”再次启动。
 
 msgid "Applications are closed – the distribution is running."
 msgstr "申请已关闭 – 分配正在进行中。"
+
+msgid "PAP (statistics CSV)"
+msgstr "PAP（统计 CSV）"
+
+msgid "overwrite PAP imported before"
+msgstr "覆盖之前导入的 PAP"
+
+msgid "Import PAP"
+msgstr "导入 PAP"
+
+msgid ""
+"Adds the PAP of each corp to its fleet value. Once per round; live FAT and "
+"all other values stay unchanged."
+msgstr "将每个军团的 PAP 加到其舰队值上。每轮一次；实时 FAT 和其他所有数值保持不变。"
 
 msgid "Excel template"
 msgstr "Excel 模板"
@@ -695,6 +864,9 @@ msgstr "活跃成员"
 msgid "Activity rate"
 msgstr "活跃率"
 
+msgid "Intel / reports"
+msgstr "情报 / 报告"
+
 msgid "values per active member"
 msgstr "每个活跃成员的数值"
 
@@ -719,6 +891,7 @@ msgstr "上一轮无 R32"
 msgid "Each criterion is scaled 0–100 against the best applicant."
 msgstr "每项标准都以最佳申请为基准缩放到 0–100。"
 
+#, python-format
 msgid "Not considered – still in the %(months)s-month probation:"
 msgstr "未计入 – 仍处于 %(months)s 个月试用期："
 
@@ -734,8 +907,20 @@ msgstr "活跃 / 成员"
 msgid "Active characters / EVE member count"
 msgstr "活跃角色 / EVE 成员数"
 
+msgid "FATs weighted by fleet type"
+msgstr "按舰队类型加权的 FAT"
+
 msgid "Fleets"
 msgstr "舰队"
+
+msgid "PAP of the allied alliances, 1:1 with FAT"
+msgstr "盟友联盟的 PAP，与 FAT 1:1"
+
+msgid "PAP"
+msgstr "PAP"
+
+msgid "Discord / Mumble"
+msgstr "Discord / Mumble"
 
 msgid "Activity"
 msgstr "活跃度"
@@ -753,6 +938,9 @@ msgstr "无 Auth 访问权限：仅按 PvP 和舰队评分，未评估活跃成�
 
 msgid "zKillboard not reachable"
 msgstr "无法访问 zKillboard"
+
+msgid "Score of FAT and PAP together"
+msgstr "FAT 与 PAP 合计分数"
 
 msgid "Compensation for the previous round"
 msgstr "上一轮的补偿"
@@ -778,11 +966,43 @@ msgstr "原因（所有人可见）"
 msgid "Save bonus"
 msgstr "保存加分"
 
+msgid "Intel and wormhole reports"
+msgstr "情报和虫洞报告"
+
+msgid ""
+"Points for reports that the Mining Officers entered for this round. One "
+"entry = number of reports x points of the report type."
+msgstr "采矿官为本轮录入的报告积分。一条记录 = 报告数 × 该报告类型的积分。"
+
+msgid ""
+"The criterion is switched off in the settings (weight 0) – these entries are"
+" not counted."
+msgstr "该标准已在设置中关闭（权重为 0）——这些记录不计入。"
+
+msgid "Remove"
+msgstr "删除"
+
+msgid "No entries yet."
+msgstr "暂无记录。"
+
+msgid "Save entry"
+msgstr "保存记录"
+
+msgid "An entry for the same corp and report type replaces the existing one."
+msgstr "同一军团、同一报告类型的记录会覆盖已有记录。"
+
+msgid ""
+"Create report types (e.g. wormhole report, intel) with their points first:"
+msgstr "请先创建报告类型（例如虫洞报告、情报）及其积分："
+
 msgid "Reserved for SIGs"
 msgstr "为 SIG 保留"
 
+#, fuzzy, python-format
+#| msgid "%(n)s claim waiting for approval"
 msgid "%(n)s claim waiting for approval"
-msgstr "%(n)s 个预留等待批准"
+msgid_plural "%(n)s claims waiting for approval"
+msgstr[0] "%(n)s 个预留等待批准"
 
 msgid "SIG page"
 msgstr "SIG 页面"
@@ -794,6 +1014,38 @@ msgid ""
 "Waiting claims count only after approval – unapproved claims are distributed"
 " normally."
 msgstr "等待中的预留仅在批准后计入 – 未批准的预留正常分配。"
+
+msgid "Requested but not granted"
+msgstr "已申请但未分配"
+
+msgid "Priority"
+msgstr "优先级"
+
+msgid "Every requested moon was granted."
+msgstr "所有申请的月球均已分配。"
+
+msgid "Leftover moons"
+msgstr "剩余月球"
+
+msgid ""
+"Moons that were not distributed in this round. Corps can ask for them until "
+"the next round is opened; an officer approves each request."
+msgstr "本轮次未分配的月球。军团可在下一轮次开启前申请；每项申请均需军官批准。"
+
+msgid "Approve"
+msgstr "批准"
+
+msgid "Reject"
+msgstr "拒绝"
+
+msgid "Request"
+msgstr "申请"
+
+msgid "No leftover moons."
+msgstr "没有剩余月球。"
+
+msgid "Assigned"
+msgstr "已分配"
 
 msgid "Number of corps that have this moon on their wishlist"
 msgstr "将该月球加入愿望清单的军团数"
@@ -827,6 +1079,7 @@ msgstr "由军官录入"
 msgid "by"
 msgstr "由"
 
+#, python-format
 msgid ""
 "%(ingame)s members in EVE · %(total)s in the Auth · %(active)s active "
 "players"
@@ -838,6 +1091,9 @@ msgstr "撤回此申请？"
 msgid "Withdraw"
 msgstr "撤回"
 
+msgid "Click to fold"
+msgstr "点击折叠"
+
 msgid "Edit round"
 msgstr "编辑轮次"
 
@@ -847,17 +1103,15 @@ msgstr "名称"
 msgid "Description (shown to the corps)"
 msgstr "描述（向军团显示）"
 
+#, python-format
 msgid ""
 "The application phase starts when you open the round and lasts "
 "%(application_days)s days. Afterwards the round is evaluated and distributed"
 " automatically – exactly once."
 msgstr "开启轮次时申请阶段开始，持续 %(application_days)s 天。之后轮次会被自动评估并分配 – 且仅一次。"
 
-msgid "Activity period from"
-msgstr "活跃期起始"
-
-msgid "Activity period to"
-msgstr "活跃期结束"
+msgid "Activity data is counted back from the end of the application phase."
+msgstr "活动数据从申请阶段结束时往前计算。"
 
 msgid "Moons in this round"
 msgstr "本轮次的月球"
@@ -865,9 +1119,11 @@ msgstr "本轮次的月球"
 msgid "None"
 msgstr "无"
 
+#, python-format
 msgid "All in %(region)s"
 msgstr "%(region)s 全部"
 
+#, python-format
 msgid "None in %(region)s"
 msgstr "%(region)s 无"
 
@@ -876,6 +1132,14 @@ msgstr "暂无活跃月球。"
 
 msgid "Import or add moons"
 msgstr "导入或添加月球"
+
+msgid "Activity period"
+msgstr "活动周期"
+
+msgid ""
+"This round is already distributed. Only the activity period can be changed. "
+"Redistribute the round afterwards to apply it."
+msgstr "本轮已分配。只能修改活动周期。之后请重新分配本轮以生效。"
 
 msgid "Alliance"
 msgstr "联盟"
@@ -897,14 +1161,32 @@ msgid ""
 " average gives the score. Weight 0 = criterion ignored."
 msgstr "每项标准都以最佳申请为基准缩放到 0–100，然后加权平均得出分数。权重 0 = 忽略该标准。"
 
+msgid "FAT and PAP together."
+msgstr "FAT 与 PAP 合计。"
+
+msgid "Discord / Mumble linked"
+msgstr "已绑定 Discord / Mumble"
+
+msgid ""
+"Discord / Mumble linked = players with a linked Discord or Mumble account in"
+" Alliance Auth (registration only, not activity)."
+msgstr ""
+"已绑定 Discord / Mumble = 在 Alliance Auth 中绑定了 Discord 或 Mumble "
+"账号的玩家（仅计注册，不计活跃）。"
+
 msgid ""
 "Active members = number of players (AA users with their main in the corp) "
 "who logged in recently – favours big corps. Activity rate = share of all "
 "characters in the corp (EVE member count) that logged in recently – favours "
-"corps where most members are really active, regardless of size."
+"corps where most members are really active, regardless of size. Intel / "
+"reports = points for wormhole reports, intel etc. that the Mining Officers "
+"enter on the round page (value per report type below)."
 msgstr ""
-"活跃成员 = 近期登录过的玩家数（主角色在该军团的 AA 用户）– 有利于大型军团。活跃率 = 军团中近期登录过的角色所占比例（以 EVE 成员数计）–"
-" 有利于大多数成员真正活跃的军团，与规模无关。"
+"活跃成员 = 近期登录的玩家数（主角色在该军团的 AA 用户），对大军团有利。活跃率 = 军团内近期登录的角色占全部角色（EVE "
+"成员数）的比例，对大部分成员真正活跃的军团有利，与规模无关。情报 / 报告 = 采矿官在轮次页面录入的虫洞报告、情报等积分（每种报告类型的分值见下方）。"
+
+msgid "Default value of one FAT"
+msgstr "每次 FAT 的默认值"
 
 msgid "Per active member (helps small corps)"
 msgstr "按每名活跃成员（帮助小型军团）"
@@ -957,6 +1239,39 @@ msgstr "加分会计入得分（0–100）。每个军团的手动加分在轮�
 msgid "Save settings"
 msgstr "保存设置"
 
+msgid "Value of one FAT per fleet type"
+msgstr "每种舰队类型的 FAT 值"
+
+msgid ""
+"Enter the fleet type exactly as it is set in aFAT (case is ignored). 1 = "
+"full value, 0.5 = half, 2 = double, 0 = does not count. Fleet types that are"
+" not listed use the default value above."
+msgstr ""
+"请按 aFAT 中的设置完整输入舰队类型（不区分大小写）。1 = 满值，0.5 = 半值，2 = 双倍，0 = "
+"不计入。未列出的舰队类型使用上方的默认值。"
+
+msgid "No fleet type factors yet – every FAT uses the default value."
+msgstr "尚未设置舰队类型系数——每次 FAT 都使用默认值。"
+
+msgid "Intel and wormhole reports – points per report"
+msgstr "情报和虫洞报告 – 每份报告的积分"
+
+msgid ""
+"Define what kind of reports count and how many points one report is worth. "
+"The Mining Officers enter the number of reports per corp on the round page; "
+"the weight above decides how much this criterion counts."
+msgstr "设定哪些报告计入以及每份报告的积分。采矿官在轮次页面录入每个军团的报告数；上方的权重决定此标准的占比。"
+
+msgid "Remove this report type and all entries made with it?"
+msgstr "删除此报告类型及其所有记录？"
+
+msgid "points"
+msgstr "积分"
+
+msgid "No report types yet."
+msgstr "暂无报告类型。"
+
+#, python-format
 msgid "Claim moons for %(sig)s"
 msgstr "为 %(sig)s 预留月球"
 
@@ -971,6 +1286,7 @@ msgstr ""
 msgid "Claim"
 msgstr "预留"
 
+#, python-format
 msgid "claimed by %(sig)s"
 msgstr "已被 %(sig)s 预留"
 
@@ -992,12 +1308,7 @@ msgstr "决定"
 msgid "Note (optional)"
 msgstr "备注（可选）"
 
-msgid "Approve"
-msgstr "批准"
-
-msgid "Reject"
-msgstr "拒绝"
-
+#, python-format
 msgid "Approve all waiting claims of %(sig)s"
 msgstr "批准 %(sig)s 的所有等待中的预留"
 
@@ -1040,6 +1351,7 @@ msgstr "任务队列目前无法连接 – 请几分钟后再试。"
 msgid "Applications for this round are not open."
 msgstr "本轮次未开放申请。"
 
+#, python-format
 msgid ""
 "%(corp)s has been in the alliance since %(joined)s – corps can apply after "
 "%(months)s months, i.e. from %(end)s."
@@ -1048,6 +1360,7 @@ msgstr "%(corp)s 自 %(joined)s 起在联盟中 – 军团须满 %(months)s 个�
 msgid "Officers can make an exception on the Corps page."
 msgstr "军官可以在军团页面设置例外。"
 
+#, python-format
 msgid "Application for %(corp)s saved."
 msgstr "已保存 %(corp)s 的申请。"
 
@@ -1060,8 +1373,14 @@ msgstr "申请已撤回。"
 msgid "Round created as draft. Open it when everything is set."
 msgstr "轮次已创建为草稿。全部设置完成后再开启。"
 
-msgid "A distributed round can't be edited anymore."
-msgstr "已分配的轮次无法再编辑。"
+msgid "Activity period saved. Redistribute the round to apply it."
+msgstr "活动周期已保存。请重新分配本轮以生效。"
+
+#, python-format
+msgid ""
+"These moons were removed from the round, so your wishes for them were "
+"dropped: %(moons)s"
+msgstr "这些月球已从本轮移除，因此你对它们的申请已取消：%(moons)s"
 
 msgid "Round saved."
 msgstr "轮次已保存。"
@@ -1069,18 +1388,20 @@ msgstr "轮次已保存。"
 msgid "Add at least one moon to the round first."
 msgstr "请先向轮次添加至少一个月球。"
 
+#, python-format
 msgid ""
-"Round is open for applications until %(end)s EVE time – then it is "
-"distributed automatically."
-msgstr "轮次在 EVE 时间 %(end)s 之前开放申请 – 之后将自动分配。"
+"Round is open for applications until %(end)s EVE time – then it waits for "
+"your approval."
+msgstr "本轮申请开放至 EVE 时间 %(end)s，之后等待你的批准。"
 
-msgid "Applications closed – distribution is running, reload in a moment."
-msgstr "申请已关闭 – 分配进行中，请稍后刷新。"
+msgid "Applications closed. The distribution starts after your approval."
+msgstr "申请已关闭。分配将在你批准后开始。"
 
-msgid ""
-"The round is closed; start the distribution with 'Re-run distribution' "
-"later."
-msgstr "轮次已关闭；稍后可通过“重新运行分配”开始分配。"
+msgid "Approved – distribution is running, reload in a moment."
+msgstr "已批准，分配正在进行，请稍后刷新。"
+
+msgid "Approve the round first – the distribution starts only after approval."
+msgstr "请先批准本轮，分配只会在批准后开始。"
 
 msgid "Distribution restarted – reload in a moment."
 msgstr "分配已重新开始 – 请稍后刷新。"
@@ -1103,9 +1424,11 @@ msgstr "请选择联盟中的一个军团。"
 msgid "No moons selected."
 msgstr "未选择月球。"
 
+#, python-format
 msgid "Rarity set for %(n)s moons."
 msgstr "已为 %(n)s 个月球设置稀有度。"
 
+#, python-format
 msgid "%(n)s moons updated."
 msgstr "已更新 %(n)s 个月球。"
 
@@ -1121,6 +1444,10 @@ msgstr "导入已开始 – 稍后您将收到结果通知。"
 msgid "Moon saved."
 msgstr "月球已保存。"
 
+#, python-format
+msgid "Moon %(name)s deleted (%(count)s allocations removed)."
+msgstr "已删除月球 %(name)s（已移除 %(count)s 条分配）。"
+
 msgid ""
 "Import from Corptools started – you get a notification with the result."
 msgstr "从 Corptools 导入已开始 – 您将收到结果通知。"
@@ -1128,9 +1455,32 @@ msgstr "从 Corptools 导入已开始 – 您将收到结果通知。"
 msgid "Settings saved."
 msgstr "设置已保存。"
 
+msgid "Fleet type factor saved."
+msgstr "舰队类型系数已保存。"
+
+msgid "Fleet type factor removed."
+msgstr "舰队类型系数已删除。"
+
+msgid "Report type saved."
+msgstr "报告类型已保存。"
+
+msgid "Report type removed."
+msgstr "报告类型已删除。"
+
+msgid "The round is already distributed – entries can't be changed anymore."
+msgstr "本轮已分配，记录无法再修改。"
+
+msgid "Entry saved."
+msgstr "记录已保存。"
+
+msgid "Entry removed."
+msgstr "记录已删除。"
+
+#, python-format
 msgid "%(corp)s may apply despite its probation."
 msgstr "%(corp)s 尽管处于试用期，仍可申请。"
 
+#, python-format
 msgid "Exception for %(corp)s removed."
 msgstr "已移除 %(corp)s 的例外。"
 
@@ -1138,21 +1488,51 @@ msgid ""
 "Join dates are being updated from ESI – you get a notification when done."
 msgstr "正在从 ESI 更新加入日期 – 完成后您将收到通知。"
 
+msgid "Please choose a statistics CSV file."
+msgstr "请选择统计 CSV 文件。"
+
+msgid "The file is larger than 5 MB."
+msgstr "文件超过 5 MB。"
+
+#, python-format
+msgid "PAP not imported: %(reason)s"
+msgstr "未导入 PAP：%(reason)s"
+
+#, python-format
+msgid "PAP of %(n)s corp(s) imported."
+msgstr "已导入 %(n)s 个军团的 PAP。"
+
+msgid ""
+"The round is already distributed – redistribute it to apply the new PAP."
+msgstr "本轮已分配。请重新分配以应用新的 PAP。"
+
+#, python-format
+msgid "Not matched to a corp (check the names): %(names)s"
+msgstr "未匹配到军团（请检查名称）：%(names)s"
+
+#, python-format
+msgid "No join date known – all months were counted for: %(names)s"
+msgstr "未知加入日期——已统计以下军团的全部月份：%(names)s"
+
 msgid "Please choose at least one file."
 msgstr "请至少选择一个文件。"
 
+#, python-format
 msgid "%(file)s: application of %(corp)s with %(n)s moons saved."
 msgstr "%(file)s：已保存 %(corp)s 的申请，包含 %(n)s 个月球。"
 
+#, python-format
 msgid "%(file)s: not imported – %(reason)s"
 msgstr "%(file)s：未导入 – %(reason)s"
 
 msgid "You do not lead a SIG."
 msgstr "您不是任何 SIG 的负责人。"
 
+#, python-format
 msgid "Only the leaders of %(sig)s can claim moons for it."
 msgstr "只有 %(sig)s 的负责人才能为其预留月球。"
 
+#, python-format
 msgid ""
 "Claims of %(sig)s saved – %(n)s new, waiting for approval by a Mining "
 "Officer."
@@ -1164,12 +1544,15 @@ msgstr "该轮次已关闭。"
 msgid "Claim updated."
 msgstr "预留已更新。"
 
+#, python-format
 msgid "%(n)s claims of %(sig)s approved."
 msgstr "已批准 %(sig)s 的 %(n)s 个预留。"
 
+#, python-format
 msgid "SIG %(sig)s saved."
 msgstr "已保存 SIG %(sig)s。"
 
+#, python-format
 msgid "SIG %(sig)s is now %(state)s."
 msgstr "SIG %(sig)s 现在为 %(state)s。"
 
@@ -1178,9 +1561,6 @@ msgstr "活跃"
 
 msgid "inactive"
 msgstr "非活跃"
-
-msgid "FAT and PAP together."
-msgstr "FAT 与 PAP 合计。"
 
 msgid "The leftover window is closed."
 msgstr "剩余月球的申请窗口已关闭。"
@@ -1191,40 +1571,36 @@ msgstr "该月球已不可用。"
 msgid "This request is already waiting for approval."
 msgstr "此申请已在等待批准。"
 
+#, python-format
 msgid "Request for %(moon)s sent for %(corp)s – an officer will approve it."
 msgstr "已为 %(corp)s 发送 %(moon)s 的申请 – 军官将进行批准。"
 
-msgid "This moon has already been assigned."
-msgstr "该月球已被分配。"
-
-msgid "moon already assigned to another corp"
-msgstr "月球已分配给其他军团"
-
+#, python-format
 msgid "Moon assigned to %(corp)s."
 msgstr "月球已分配给 %(corp)s。"
 
 msgid "Request updated."
 msgstr "申请已更新。"
 
-msgid "Leftover moons"
-msgstr "剩余月球"
+msgid "Only the receiving corporation can confirm this handover."
+msgstr "只有接收方军团可以确认此交接。"
 
-msgid ""
-"Moons that were not distributed in this round. Corps can ask for them until "
-"the next round is opened; an officer approves each request."
-msgstr "本轮次未分配的月球。军团可在下一轮次开启前申请；每项申请均需军官批准。"
+msgid "Handover confirmed."
+msgstr "交接已确认。"
 
-msgid "No leftover moons."
-msgstr "没有剩余月球。"
+msgid "This handover was already confirmed."
+msgstr "此交接已确认过。"
 
-msgid "Assigned"
-msgstr "已分配"
+#~ msgid "Must be after the evaluation start."
+#~ msgstr "必须晚于评估开始时间。"
 
-msgid "Request"
-msgstr "申请"
+#~ msgid "Activity period from"
+#~ msgstr "活跃期起始"
 
-msgid "leftover claim"
-msgstr "剩余月球申请"
+#~ msgid "A distributed round can't be edited anymore."
+#~ msgstr "已分配的轮次无法再编辑。"
 
-msgid "leftover claims"
-msgstr "剩余月球申请"
+#~ msgid ""
+#~ "The round is closed; start the distribution with 'Re-run distribution' "
+#~ "later."
+#~ msgstr "轮次已关闭；稍后可通过“重新运行分配”开始分配。"

@@ -1,0 +1,26 @@
+{% extends "moondistribution/base.html" %}
+
+{% load i18n %}
+
+{% block moondist_content %}
+    {# Distributed round: only the activity period can change, the moons and applications stay as they are #}
+    <h3 class="mb-3">{% translate "Activity period" %}: {{ round.name }}</h3>
+
+    <div class="alert alert-warning small">
+        {% translate "This round is already distributed. Only the activity period can be changed. Redistribute the round afterwards to apply it." %}
+    </div>
+
+    <form method="post" id="round-period-form">
+        {% csrf_token %}
+        <div class="col-md-6">
+            <label class="form-label" for="{{ form.evaluation_months.id_for_label }}">{% translate "Activity period (months)" %}</label>
+            {{ form.evaluation_months }}{{ form.evaluation_months.errors }}
+            <div class="form-text">{% translate "Activity data is counted back from the end of the application phase." %}</div>
+        </div>
+
+        <div class="d-flex gap-2 mt-3">
+            <button type="submit" class="btn btn-primary">{% translate "Save" %}</button>
+            <a href="{% url 'moondistribution:round_detail' round.pk %}" class="btn btn-outline-secondary">{% translate "Cancel" %}</a>
+        </div>
+    </form>
+{% endblock moondist_content %}

@@ -14,7 +14,7 @@ class ProcessRoundsBrokerTests(TestCase):
     def setUp(self):
         """One open round whose application week is over, so process_rounds picks it up."""
         self.round = Round.objects.create(
-            name="Moon Distribution H1/2027", status=Round.Status.OPEN,
+            name="Moon Distribution H1/2027", status=Round.Status.OPEN, distribution_approved=True,
             application_start=timezone.now() - timedelta(days=8),
             application_end=timezone.now() - timedelta(minutes=1),
             evaluation_start=date(2026, 6, 1), evaluation_end=date(2026, 11, 30),

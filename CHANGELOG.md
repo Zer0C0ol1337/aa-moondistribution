@@ -1,5 +1,33 @@
 # Changelog
 
+## [0.2.5] - 2026-12-31
+
+### Fixed
+
+- CEO names in My Moons are resolved from ESI again (the ESI client now includes the character operation).
+
+### Added
+
+- **My Moons.** New page for the corps: per moon the corp keeps, receives or has to give up in the latest distributed round, with the other corporation and its CEO name, and copy buttons. A receiving corp confirms a handover with *Done*. Migration `0022` (table `MoonHandover`).
+- **My Moons tab.** The page is a tab in the top navigation next to *Rounds*. An alliance officer sees all alliance corporations there.
+- **Approval before distribution.** A round whose applications have closed waits in status *closed* until an officer presses *Approve and distribute*. Only then the distribution runs. Migration `0023` (field `distribution_approved`). The round page says so while the round waits.
+- **Activity period in months.** The round form asks for the number of months of activity data (default 6, 1 to 24), counted back from the end of applications. Start and end dates are derived from it.
+- **Fixed end of applications.** Opening a round can take a date and time. Without one the configured number of days applies.
+- **Requested but not granted.** Distributed rounds list every wish that was not granted, with the reason.
+- Sections of the round page fold when their headline is clicked.
+
+### Changed
+
+- Only data from a corp's join date on counts: fleets from the join day, zKillboard from the first full month after it, PAP only from the months after it. Corps without a known join date keep the whole window and are reported. The PAP CSV needs a `month` column.
+- The join dates of the applicants are refreshed before every distribution, also when the probation is 0.
+- A distributed round can still change its activity period. Redistribute it afterwards to apply the new window.
+- Closing a round early names the consequence in the confirmation: distribution starts at once.
+- *Close applications now* no longer starts the distribution. It only closes the applications; the approval starts the distribution.
+- PAP can be imported into a distributed round too. The round then needs a redistribution to apply the new PAP.
+- Officers can confirm any handover with *Done*, not only the receiving corporation.
+- *Redistribute* is refused for a closed round that is not approved yet.
+- When moons leave the round pool after applications, the affected applicants get a notification with the moon names. Their wishes for those moons are removed as before.
+
 ## [0.2.4] - 2026-12-17
 
 ### Added

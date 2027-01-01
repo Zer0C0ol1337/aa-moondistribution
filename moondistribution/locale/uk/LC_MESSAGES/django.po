@@ -1,14 +1,27 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: aa-moondistribution 0.2.4\n"
+"Project-Id-Version: aa-moondistribution 0.2.5\n"
 "Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 23:49+0000\n"
 "Language-Team: Ukrainian\n"
 "Language: uk\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "not in this round's moon list"
+msgstr "немає в списку місяців цього раунду"
+
+msgid "R64 excluded by setting"
+msgstr "R64 виключено налаштуванням"
+
+msgid "reserved for a SIG"
+msgstr "зарезервовано для SIG"
+
+msgid "not granted – another corp got it or a limit was reached"
+msgstr "не видано – його отримала інша корпорація або досягнуто ліміт"
 
 msgid "file larger than 5 MB"
 msgstr "файл більший за 5 МБ"
@@ -22,26 +35,34 @@ msgstr "це не шаблон Excel цього застосунку"
 msgid "template of another round – please use the template of this round"
 msgstr "шаблон іншого раунду – використовуйте шаблон цього раунду"
 
+#, python-format
 msgid "ticker '%(ticker)s' is not a corp of the alliance"
 msgstr "тікер '%(ticker)s' не належить до корпорації альянсу"
 
+#, python-format
 msgid "still in its probation until %(date)s"
 msgstr "ще на випробувальному терміні до %(date)s"
 
 msgid "no moon marked with x"
 msgstr "жодну місяць не позначено x"
 
+#, python-format
 msgid "%(n)s moons marked – at most %(max)s allowed"
 msgstr "позначено місяців: %(n)s – дозволено не більше %(max)s"
 
+#, python-format
 msgid "%(n)s marked rows ignored (not in the pool)"
 msgstr "позначені рядки пропущено: %(n)s (немає в пулі)"
 
+msgid "Activity period (months)"
+msgstr "Період активності (місяці)"
+
+msgid ""
+"Months of activity data counted back from the end of the application phase."
+msgstr "Місяці даних про активність, відраховані назад від кінця фази заявок."
+
 msgid "Moons that are up for distribution in this round."
 msgstr "Місяці, які розподіляються в цьому раунді."
-
-msgid "Must be after the evaluation start."
-msgstr "Має бути пізніше за початок оцінювання."
 
 msgid "At least one weight must be greater than 0."
 msgstr "Принаймні одна вага має бути більшою за 0."
@@ -49,8 +70,27 @@ msgstr "Принаймні одна вага має бути більшою за
 msgid "Choose at least one moon."
 msgstr "Виберіть принаймні один місяць."
 
+#, python-format
 msgid "You can choose at most %(n)s moons (you ticked %(count)s)."
 msgstr "Можна вибрати не більше %(n)s місяців (ви позначили %(count)s)."
+
+msgid "stays with us"
+msgstr "залишається у нас"
+
+msgid "handed over"
+msgstr "передано"
+
+msgid "new, must be transferred to us"
+msgstr "новий, потрібно передати нам"
+
+msgid "must be given up"
+msgstr "потрібно віддати"
+
+msgid "This moon has already been assigned."
+msgstr "Цей місяць уже призначено."
+
+msgid "moon already assigned to another corp"
+msgstr "місяць уже призначено іншій корпорації"
 
 msgid ""
 "EVE alliance ID whose corps may apply and whose refineries are imported."
@@ -66,11 +106,33 @@ msgstr ""
 " які входили в гру протягом активних днів."
 
 msgid ""
-"Divide PvP and fleet values by the active members, so small but very active "
-"corps are not outranked by size alone."
+"Discord / Mumble linked: players whose Alliance Auth account has a linked "
+"Discord or Mumble account. Only the registration counts, not the activity."
 msgstr ""
-"Ділить значення PvP і флотів на кількість активних учасників, щоб маленькі, "
-"але дуже активні корпорації не програвали лише через розмір."
+"Discord / Mumble прив'язано: гравці, чий обліковий запис Alliance Auth має "
+"прив'язаний Discord або Mumble. Враховується лише реєстрація, а не "
+"активність."
+
+msgid ""
+"Intel and wormhole reports: points entered by the Mining Officers per corp "
+"and round (value per report type is set below). 0 = off."
+msgstr ""
+"Звіти intel і wormhole: бали, які майнінг-офіцери вносять за корпорацію та "
+"раунд (значення кожного типу звіту нижче). 0 = вимкнено."
+
+msgid ""
+"Value of one FAT for every fleet type that has no factor of its own (1 = "
+"full value, 0.5 = half)."
+msgstr ""
+"Значення одного FAT для кожного типу флоту без власного коефіцієнта (1 = "
+"повне, 0,5 = половина)."
+
+msgid ""
+"Divide PvP, fleet and intel values by the active members, so small but very "
+"active corps are not outranked by size alone."
+msgstr ""
+"Ділити значення PvP, флотів і intel на кількість активних учасників, щоб "
+"малі, але дуже активні корпорації не програвали лише через розмір."
 
 msgid "R64 moons are kept by the alliance and never put into a round."
 msgstr "Місяці R64 залишаються в альянсі й ніколи не потрапляють до раунду."
@@ -99,8 +161,11 @@ msgid "Maximum number of moons a single corp can receive per round."
 msgstr ""
 "Максимальна кількість місяців, яку одна корпорація може отримати за раунд."
 
-msgid "Maximum number of moons a corp can put on its wishlist."
-msgstr "Максимальна кількість місяців у списку побажань корпорації."
+msgid ""
+"Maximum number of moons a corp can put on its wishlist. 32767 = no limit."
+msgstr ""
+"Максимальна кількість місяців у списку побажань корпорації. 32767 = без "
+"обмеження."
 
 msgid ""
 "A player counts as active if one of his characters logged in within this "
@@ -211,6 +276,12 @@ msgstr "Початок перевіряємого періоду активно�
 msgid "End of the activity period that is checked."
 msgstr "Кінець перевіряємого періоду активності."
 
+msgid "Set by an officer. The round is distributed only after this approval."
+msgstr "Задає офіцер. Раунд розподіляється лише після цього підтвердження."
+
+msgid "Progress of the running distribution in percent."
+msgstr "Прогрес поточного розподілу у відсотках."
+
 msgid ""
 "Entered by a Mining Officer (Excel template or 'apply for corp'), not by the"
 " corp itself. If the corp has no player in the Auth, it is rated by PvP and "
@@ -220,6 +291,19 @@ msgstr ""
 "корпорацію»), а не самою корпорацією. Якщо в Auth немає гравців корпорації, "
 "її оцінюють лише за PvP і флотами."
 
+msgid "Fleet type exactly as in aFAT (case is ignored)."
+msgstr "Тип флоту точно як в aFAT (регістр не враховується)."
+
+msgid ""
+"Value of one FAT of this type: 1 = full, 0.5 = half, 2 = double, 0 = does "
+"not count."
+msgstr ""
+"Значення одного FAT цього типу: 1 = повне, 0,5 = половина, 2 = подвійне, 0 ="
+" не враховується."
+
+msgid "Points for one entry of this type."
+msgstr "Бали за один запис цього типу."
+
 msgid "Member count according to EVE."
 msgstr "Кількість учасників за даними EVE."
 
@@ -228,6 +312,20 @@ msgstr "Персонажі корпорації, які входили в гру
 
 msgid "Active characters / EVE member count in %."
 msgstr "Активні персонажі / кількість учасників EVE у %."
+
+msgid ""
+"Fleet participations, each FAT weighted with the factor of its fleet type."
+msgstr "Участь у флотах: кожен FAT зважений коефіцієнтом його типу флоту."
+
+msgid ""
+"PAP of the allied alliances, already included in the fleet participations."
+msgstr "PAP союзних альянсів, уже враховано в участі у флотах."
+
+msgid "Intel / wormhole report points entered for the round."
+msgstr "Бали звітів intel/wormhole, внесені за раунд."
+
+msgid "Players with a linked Discord or Mumble account."
+msgstr "Гравці з прив'язаним обліковим записом Discord або Mumble."
 
 msgid "Weighted activity score before bonuses."
 msgstr "Зважений бал активності до бонусів."
@@ -295,6 +393,15 @@ msgstr "Заявка SIG"
 msgid "SIG claims"
 msgstr "Заявки SIG"
 
+msgid "leftover claim"
+msgstr "запит на залишковий місяць"
+
+msgid "leftover claims"
+msgstr "запити на залишкові місяці"
+
+msgid "moon handover"
+msgstr "передача місяця"
+
 msgid "Officer: apply for"
 msgstr "Офіцер: подати заявку за"
 
@@ -320,6 +427,7 @@ msgstr "Заявки до"
 msgid "How it works"
 msgstr "Як це працює"
 
+#, python-format
 msgid ""
 "Tick every moon your corp wants – up to %(max_wishes)s. All ticked moons "
 "count the same: when it is your corp's turn in the distribution, you get the"
@@ -352,6 +460,7 @@ msgstr "Рідкість"
 msgid "Share of the valuable ore"
 msgstr "Частка цінної руди"
 
+#, python-format
 msgid "Best %%"
 msgstr "Найкр. %%"
 
@@ -385,6 +494,9 @@ msgstr "Розподіл місяців"
 msgid "Rounds"
 msgstr "Раунди"
 
+msgid "My Moons"
+msgstr "Мої місяці"
+
 msgid "New round"
 msgstr "Новий раунд"
 
@@ -406,6 +518,7 @@ msgstr "Оновити дати вступу з ESI"
 msgid "No alliance ID set."
 msgstr "ID альянсу не задано."
 
+#, python-format
 msgid ""
 "Probation: corps can apply after %(months)s months in the alliance, counted "
 "from their last join (EVE alliance history)."
@@ -519,8 +632,11 @@ msgstr "Змінити список побажань"
 msgid "Apply"
 msgstr "Подати заявку"
 
-msgid "Only the CEO or a director of a corp can apply."
-msgstr "Подати заявку може лише генеральний директор або директор корпорації."
+msgid ""
+"Only the CEO of a corp can apply (directors only if the alliance allows it)."
+msgstr ""
+"Подати заявку може лише CEO корпорації (директори – лише якщо альянс це "
+"дозволяє)."
 
 msgid "There is no open round at the moment."
 msgstr "Зараз немає відкритого раунду."
@@ -673,9 +789,40 @@ msgstr "Таблиця / вручну"
 msgid "Sheet"
 msgstr "Таблиця"
 
+msgid "Delete"
+msgstr "Видалити"
+
 msgid "No moons found."
 msgstr "Місяців не знайдено."
 
+msgid "Delete this moon? Its allocations are removed too."
+msgstr "Видалити цей місяць? Його розподіли також буде видалено."
+
+msgid "No round has been distributed yet."
+msgstr "Ще жоден раунд не розподілено."
+
+msgid "You are not CEO or director of an alliance corporation."
+msgstr "Ви не CEO і не директор корпорації альянсу."
+
+msgid "All alliance corporations (officer view)"
+msgstr "Усі корпорації альянсу (вигляд офіцера)"
+
+msgid "Other corporation"
+msgstr "Інша корпорація"
+
+msgid "CEO"
+msgstr "CEO"
+
+msgid "Copy"
+msgstr "Копіювати"
+
+msgid "Done"
+msgstr "Готово"
+
+msgid "Nothing to do for your corporations in this round."
+msgstr "У цьому раунді для ваших корпорацій нічого робити не потрібно."
+
+#, python-format
 msgid ""
 "Applications open for %(application_days)s days once the round is opened"
 msgstr "Заявки відкриті %(application_days)s дн. після відкриття раунду"
@@ -686,20 +833,44 @@ msgstr "Перевірка активності"
 msgid "Edit"
 msgstr "Редагувати"
 
+msgid "Change activity period"
+msgstr "Змінити період активності"
+
+msgid "Applications end (optional)"
+msgstr "Завершення заявок (необов'язково)"
+
+#, python-format
 msgid "Open for applications (%(application_days)s days)"
 msgstr "Відкрити для заявок (%(application_days)s дн.)"
+
+msgid ""
+"Leave the date empty to use the configured days. With a date, applications "
+"end exactly then."
+msgstr ""
+"Залиште порожнім, щоб використати налаштовану кількість днів. З датою заявки"
+" закриються рівно тоді."
 
 msgid "Delete this draft?"
 msgstr "Видалити цю чернетку?"
 
-msgid "Delete"
-msgstr "Видалити"
+msgid "Close applications now? The distribution waits for your approval."
+msgstr "Закрити заявки зараз? Розподіл чекатиме вашого підтвердження."
 
-msgid "Close applications now and distribute?"
-msgstr "Закрити заявки зараз і розподілити?"
+msgid "Close applications now"
+msgstr "Закрити заявки зараз"
 
-msgid "Close now & distribute"
-msgstr "Закрити зараз і розподілити"
+msgid ""
+"Applications closed – waiting for your approval. Import the data first if "
+"needed."
+msgstr ""
+"Заявки закрито – очікуємо на ваше підтвердження. За потреби спочатку "
+"імпортуйте дані."
+
+msgid "Approve and distribute now? This cannot be undone."
+msgstr "Підтвердити і розподілити зараз? Це не можна скасувати."
+
+msgid "Approve and distribute"
+msgstr "Підтвердити і розподілити"
 
 msgid ""
 "Re-run evaluation and distribution? The current result will be replaced."
@@ -717,6 +888,22 @@ msgstr ""
 
 msgid "Applications are closed – the distribution is running."
 msgstr "Заявки закрито – розподіл виконується."
+
+msgid "PAP (statistics CSV)"
+msgstr "PAP (CSV статистики)"
+
+msgid "overwrite PAP imported before"
+msgstr "перезаписати раніше імпортовані PAP"
+
+msgid "Import PAP"
+msgstr "Імпортувати PAP"
+
+msgid ""
+"Adds the PAP of each corp to its fleet value. Once per round; live FAT and "
+"all other values stay unchanged."
+msgstr ""
+"Додає PAP кожної корпорації до її значення флоту. Раз на раунд; живі FAT і "
+"всі інші значення не змінюються."
 
 msgid "Excel template"
 msgstr "Шаблон Excel"
@@ -758,6 +945,9 @@ msgstr "Активні учасники"
 msgid "Activity rate"
 msgstr "Рівень активності"
 
+msgid "Intel / reports"
+msgstr "Intel / звіти"
+
 msgid "values per active member"
 msgstr "значення на активного учасника"
 
@@ -782,6 +972,7 @@ msgstr "без R32 у минулому раунді"
 msgid "Each criterion is scaled 0–100 against the best applicant."
 msgstr "Кожен критерій масштабується від 0 до 100 відносно найкращої заявки."
 
+#, python-format
 msgid "Not considered – still in the %(months)s-month probation:"
 msgstr "Не враховуються – ще на %(months)s-місячному випробувальному терміні:"
 
@@ -797,8 +988,20 @@ msgstr "Активні / учасники"
 msgid "Active characters / EVE member count"
 msgstr "Активні персонажі / кількість учасників EVE"
 
+msgid "FATs weighted by fleet type"
+msgstr "FAT зважені за типом флоту"
+
 msgid "Fleets"
 msgstr "Флоти"
+
+msgid "PAP of the allied alliances, 1:1 with FAT"
+msgstr "PAP союзних альянсів, 1:1 з FAT"
+
+msgid "PAP"
+msgstr "PAP"
+
+msgid "Discord / Mumble"
+msgstr "Discord / Mumble"
 
 msgid "Activity"
 msgstr "Активність"
@@ -818,6 +1021,9 @@ msgstr ""
 
 msgid "zKillboard not reachable"
 msgstr "zKillboard недоступний"
+
+msgid "Score of FAT and PAP together"
+msgstr "Спільний бал FAT і PAP"
 
 msgid "Compensation for the previous round"
 msgstr "Компенсація за попередній раунд"
@@ -846,11 +1052,51 @@ msgstr "Причина (видно всім)"
 msgid "Save bonus"
 msgstr "Зберегти бонус"
 
+msgid "Intel and wormhole reports"
+msgstr "Звіти intel і wormhole"
+
+msgid ""
+"Points for reports that the Mining Officers entered for this round. One "
+"entry = number of reports x points of the report type."
+msgstr ""
+"Бали за звіти, внесені майнінг-офіцерами за цей раунд. Один запис = "
+"кількість звітів × бали типу звіту."
+
+msgid ""
+"The criterion is switched off in the settings (weight 0) – these entries are"
+" not counted."
+msgstr ""
+"Критерій вимкнено в налаштуваннях (вага 0) – ці записи не враховуються."
+
+msgid "Remove"
+msgstr "Видалити"
+
+msgid "No entries yet."
+msgstr "Записів поки немає."
+
+msgid "Save entry"
+msgstr "Зберегти запис"
+
+msgid "An entry for the same corp and report type replaces the existing one."
+msgstr ""
+"Запис для тієї самої корпорації та того самого типу звіту замінює наявний."
+
+msgid ""
+"Create report types (e.g. wormhole report, intel) with their points first:"
+msgstr ""
+"Спочатку створіть типи звітів (наприклад, звіт wormhole, intel) з їхніми "
+"балами:"
+
 msgid "Reserved for SIGs"
 msgstr "Зарезервовано для SIG"
 
+#, fuzzy, python-format
+#| msgid "%(n)s claim waiting for approval"
 msgid "%(n)s claim waiting for approval"
-msgstr "заявок на схваленні: %(n)s"
+msgid_plural "%(n)s claims waiting for approval"
+msgstr[0] "заявок на схваленні: %(n)s"
+msgstr[1] "заявок на схваленні: %(n)s"
+msgstr[2] "заявок на схваленні: %(n)s"
 
 msgid "SIG page"
 msgstr "Сторінка SIG"
@@ -864,6 +1110,40 @@ msgid ""
 msgstr ""
 "Заявки в очікуванні враховуються лише після схвалення – несхвалені заявки "
 "розподіляються як звичайно."
+
+msgid "Requested but not granted"
+msgstr "Запитано, але не видано"
+
+msgid "Priority"
+msgstr "Пріоритет"
+
+msgid "Every requested moon was granted."
+msgstr "Усі запитані місяці видано."
+
+msgid "Leftover moons"
+msgstr "Залишкові місяці"
+
+msgid ""
+"Moons that were not distributed in this round. Corps can ask for them until "
+"the next round is opened; an officer approves each request."
+msgstr ""
+"Місяці, які не розподілили в цьому раунді. Корпорації можуть запросити їх до"
+" відкриття наступного раунду; офіцер схвалює кожен запит."
+
+msgid "Approve"
+msgstr "Схвалити"
+
+msgid "Reject"
+msgstr "Відхилити"
+
+msgid "Request"
+msgstr "Запросити"
+
+msgid "No leftover moons."
+msgstr "Залишкових місяців немає."
+
+msgid "Assigned"
+msgstr "Призначено"
 
 msgid "Number of corps that have this moon on their wishlist"
 msgstr "Кількість корпорацій, у яких цей місяць у списку побажань"
@@ -901,6 +1181,7 @@ msgstr "внесено офіцером"
 msgid "by"
 msgstr "від"
 
+#, python-format
 msgid ""
 "%(ingame)s members in EVE · %(total)s in the Auth · %(active)s active "
 "players"
@@ -913,6 +1194,9 @@ msgstr "Відкликати цю заявку?"
 msgid "Withdraw"
 msgstr "Відкликати"
 
+msgid "Click to fold"
+msgstr "Клацніть, щоб згорнути"
+
 msgid "Edit round"
 msgstr "Редагувати раунд"
 
@@ -922,6 +1206,7 @@ msgstr "Назва"
 msgid "Description (shown to the corps)"
 msgstr "Опис (бачать корпорації)"
 
+#, python-format
 msgid ""
 "The application phase starts when you open the round and lasts "
 "%(application_days)s days. Afterwards the round is evaluated and distributed"
@@ -931,11 +1216,8 @@ msgstr ""
 "%(application_days)s дн. Після цього раунд автоматично оцінюється і "
 "розподіляється – рівно один раз."
 
-msgid "Activity period from"
-msgstr "Період активності з"
-
-msgid "Activity period to"
-msgstr "Період активності до"
+msgid "Activity data is counted back from the end of the application phase."
+msgstr "Дані про активність рахуються назад від кінця фази заявок."
 
 msgid "Moons in this round"
 msgstr "Місяці в цьому раунді"
@@ -943,9 +1225,11 @@ msgstr "Місяці в цьому раунді"
 msgid "None"
 msgstr "Немає"
 
+#, python-format
 msgid "All in %(region)s"
 msgstr "Усі в регіоні %(region)s"
 
+#, python-format
 msgid "None in %(region)s"
 msgstr "Немає в регіоні %(region)s"
 
@@ -954,6 +1238,16 @@ msgstr "Активних місяців поки немає."
 
 msgid "Import or add moons"
 msgstr "Імпорт або додавання місяців"
+
+msgid "Activity period"
+msgstr "Період активності"
+
+msgid ""
+"This round is already distributed. Only the activity period can be changed. "
+"Redistribute the round afterwards to apply it."
+msgstr ""
+"Цей раунд уже розподілено. Можна змінити лише період активності. Потім "
+"розподіліть раунд знову, щоб застосувати зміни."
 
 msgid "Alliance"
 msgstr "Альянс"
@@ -977,17 +1271,37 @@ msgstr ""
 "Кожен критерій масштабується від 0 до 100 відносно найкращої заявки, потім "
 "середньозважене значення дає бал. Вага 0 = критерій не враховується."
 
+msgid "FAT and PAP together."
+msgstr "FAT і PAP разом."
+
+msgid "Discord / Mumble linked"
+msgstr "Discord / Mumble прив'язано"
+
+msgid ""
+"Discord / Mumble linked = players with a linked Discord or Mumble account in"
+" Alliance Auth (registration only, not activity)."
+msgstr ""
+"Discord / Mumble прив'язано = гравці з прив'язаним обліковим записом Discord"
+" або Mumble в Alliance Auth (лише реєстрація, не активність)."
+
 msgid ""
 "Active members = number of players (AA users with their main in the corp) "
 "who logged in recently – favours big corps. Activity rate = share of all "
 "characters in the corp (EVE member count) that logged in recently – favours "
-"corps where most members are really active, regardless of size."
+"corps where most members are really active, regardless of size. Intel / "
+"reports = points for wormhole reports, intel etc. that the Mining Officers "
+"enter on the round page (value per report type below)."
 msgstr ""
-"Активні учасники = кількість гравців (користувачі AA з основним персонажем у"
-" корпорації), які нещодавно входили в гру – вигідно великим корпораціям. "
-"Рівень активності = частка всіх персонажів корпорації (кількість учасників "
-"EVE), які нещодавно входили в гру – вигідно корпораціям, де активна "
-"більшість учасників, незалежно від розміру."
+"Активні учасники = кількість гравців (користувачі AA з main у корпорації), "
+"які нещодавно входили в гру; вигідно великим корпораціям. Рівень активності "
+"= частка всіх персонажів корпорації (кількість учасників EVE), які нещодавно"
+" входили в гру; вигідно корпораціям, де дійсно активна більшість учасників, "
+"незалежно від розміру. Intel / звіти = бали за звіти wormhole, intel тощо, "
+"які майнінг-офіцери вносять на сторінці раунду (значення кожного типу звіту "
+"нижче)."
+
+msgid "Default value of one FAT"
+msgstr "Значення одного FAT за замовчуванням"
 
 msgid "Per active member (helps small corps)"
 msgstr "На активного учасника (допомагає маленьким корпораціям)"
@@ -1045,6 +1359,45 @@ msgstr ""
 msgid "Save settings"
 msgstr "Зберегти налаштування"
 
+msgid "Value of one FAT per fleet type"
+msgstr "Значення одного FAT за типом флоту"
+
+msgid ""
+"Enter the fleet type exactly as it is set in aFAT (case is ignored). 1 = "
+"full value, 0.5 = half, 2 = double, 0 = does not count. Fleet types that are"
+" not listed use the default value above."
+msgstr ""
+"Введіть тип флоту точно так, як в aFAT (регістр не враховується). 1 = повне,"
+" 0,5 = половина, 2 = подвійне, 0 = не враховується. Типи флотів, яких немає "
+"у списку, використовують значення за замовчуванням вище."
+
+msgid "No fleet type factors yet – every FAT uses the default value."
+msgstr ""
+"Коефіцієнтів типів флоту поки немає – кожен FAT використовує значення за "
+"замовчуванням."
+
+msgid "Intel and wormhole reports – points per report"
+msgstr "Звіти intel і wormhole – бали за звіт"
+
+msgid ""
+"Define what kind of reports count and how many points one report is worth. "
+"The Mining Officers enter the number of reports per corp on the round page; "
+"the weight above decides how much this criterion counts."
+msgstr ""
+"Визначте, які звіти враховуються і скільки балів коштує один звіт. Майнінг-"
+"офіцери вносять кількість звітів за корпорацію на сторінці раунду; вага вище"
+" визначає, наскільки сильно враховується цей критерій."
+
+msgid "Remove this report type and all entries made with it?"
+msgstr "Видалити цей тип звіту та всі записи з ним?"
+
+msgid "points"
+msgstr "бали"
+
+msgid "No report types yet."
+msgstr "Типів звітів поки немає."
+
+#, python-format
 msgid "Claim moons for %(sig)s"
 msgstr "Заявити місяці для %(sig)s"
 
@@ -1062,6 +1415,7 @@ msgstr ""
 msgid "Claim"
 msgstr "Заявка"
 
+#, python-format
 msgid "claimed by %(sig)s"
 msgstr "заявлено SIG %(sig)s"
 
@@ -1086,12 +1440,7 @@ msgstr "Рішення"
 msgid "Note (optional)"
 msgstr "Примітка (необов'язково)"
 
-msgid "Approve"
-msgstr "Схвалити"
-
-msgid "Reject"
-msgstr "Відхилити"
-
+#, python-format
 msgid "Approve all waiting claims of %(sig)s"
 msgstr "Схвалити всі заявки SIG %(sig)s, що очікують"
 
@@ -1138,6 +1487,7 @@ msgstr "Черга завдань зараз недоступна – спроб
 msgid "Applications for this round are not open."
 msgstr "Заявки на цей раунд не відкриті."
 
+#, python-format
 msgid ""
 "%(corp)s has been in the alliance since %(joined)s – corps can apply after "
 "%(months)s months, i.e. from %(end)s."
@@ -1148,6 +1498,7 @@ msgstr ""
 msgid "Officers can make an exception on the Corps page."
 msgstr "Офіцери можуть зробити виняток на сторінці корпорацій."
 
+#, python-format
 msgid "Application for %(corp)s saved."
 msgstr "Заявку для %(corp)s збережено."
 
@@ -1160,8 +1511,17 @@ msgstr "Заявку відкликано."
 msgid "Round created as draft. Open it when everything is set."
 msgstr "Раунд створено як чернетку. Відкрийте його, коли все буде готово."
 
-msgid "A distributed round can't be edited anymore."
-msgstr "Розподілений раунд більше не можна редагувати."
+msgid "Activity period saved. Redistribute the round to apply it."
+msgstr ""
+"Період активності збережено. Розподіліть раунд знову, щоб застосувати його."
+
+#, python-format
+msgid ""
+"These moons were removed from the round, so your wishes for them were "
+"dropped: %(moons)s"
+msgstr ""
+"Ці місяці вилучено з раунду, тож ваші побажання щодо них скасовано: "
+"%(moons)s"
 
 msgid "Round saved."
 msgstr "Раунд збережено."
@@ -1169,21 +1529,23 @@ msgstr "Раунд збережено."
 msgid "Add at least one moon to the round first."
 msgstr "Спершу додайте до раунду принаймні один місяць."
 
+#, python-format
 msgid ""
-"Round is open for applications until %(end)s EVE time – then it is "
-"distributed automatically."
+"Round is open for applications until %(end)s EVE time – then it waits for "
+"your approval."
 msgstr ""
-"Раунд відкритий для заявок до %(end)s за часом EVE – потім розподіляється "
-"автоматично."
+"Раунд приймає заявки до %(end)s (час EVE), потім чекає на ваше "
+"підтвердження."
 
-msgid "Applications closed – distribution is running, reload in a moment."
-msgstr "Заявки закрито – розподіл виконується, оновіть сторінку за хвилину."
+msgid "Applications closed. The distribution starts after your approval."
+msgstr "Заявки закрито. Розподіл почнеться після вашого підтвердження."
 
-msgid ""
-"The round is closed; start the distribution with 'Re-run distribution' "
-"later."
+msgid "Approved – distribution is running, reload in a moment."
+msgstr "Підтверджено – розподіл виконується, оновіть сторінку за хвилину."
+
+msgid "Approve the round first – the distribution starts only after approval."
 msgstr ""
-"Раунд закрито; запустіть розподіл пізніше кнопкою «Повторити розподіл»."
+"Спочатку підтвердіть раунд – розподіл почнеться лише після підтвердження."
 
 msgid "Distribution restarted – reload in a moment."
 msgstr "Розподіл перезапущено – оновіть сторінку за хвилину."
@@ -1206,9 +1568,11 @@ msgstr "Виберіть корпорацію альянсу."
 msgid "No moons selected."
 msgstr "Місяці не вибрано."
 
+#, python-format
 msgid "Rarity set for %(n)s moons."
 msgstr "Рідкість задано для місяців: %(n)s."
 
+#, python-format
 msgid "%(n)s moons updated."
 msgstr "Оновлено місяців: %(n)s."
 
@@ -1224,6 +1588,10 @@ msgstr "Імпорт запущено – за хвилину ви отрима�
 msgid "Moon saved."
 msgstr "Місяць збережено."
 
+#, python-format
+msgid "Moon %(name)s deleted (%(count)s allocations removed)."
+msgstr "Місяць %(name)s видалено (розподілів видалено: %(count)s)."
+
 msgid ""
 "Import from Corptools started – you get a notification with the result."
 msgstr "Імпорт з Corptools запущено – ви отримаєте сповіщення з результатом."
@@ -1231,9 +1599,32 @@ msgstr "Імпорт з Corptools запущено – ви отримаєте �
 msgid "Settings saved."
 msgstr "Налаштування збережено."
 
+msgid "Fleet type factor saved."
+msgstr "Коефіцієнт типу флоту збережено."
+
+msgid "Fleet type factor removed."
+msgstr "Коефіцієнт типу флоту видалено."
+
+msgid "Report type saved."
+msgstr "Тип звіту збережено."
+
+msgid "Report type removed."
+msgstr "Тип звіту видалено."
+
+msgid "The round is already distributed – entries can't be changed anymore."
+msgstr "Раунд уже розподілено – записи більше не можна змінити."
+
+msgid "Entry saved."
+msgstr "Запис збережено."
+
+msgid "Entry removed."
+msgstr "Запис видалено."
+
+#, python-format
 msgid "%(corp)s may apply despite its probation."
 msgstr "%(corp)s може подати заявку, незважаючи на випробувальний термін."
 
+#, python-format
 msgid "Exception for %(corp)s removed."
 msgstr "Виняток для %(corp)s видалено."
 
@@ -1242,21 +1633,51 @@ msgid ""
 msgstr ""
 "Дати вступу оновлюються з ESI – після завершення ви отримаєте сповіщення."
 
+msgid "Please choose a statistics CSV file."
+msgstr "Оберіть CSV-файл статистики."
+
+msgid "The file is larger than 5 MB."
+msgstr "Файл більший за 5 МБ."
+
+#, python-format
+msgid "PAP not imported: %(reason)s"
+msgstr "PAP не імпортовано: %(reason)s"
+
+#, python-format
+msgid "PAP of %(n)s corp(s) imported."
+msgstr "PAP %(n)s корп. імпортовано."
+
+msgid ""
+"The round is already distributed – redistribute it to apply the new PAP."
+msgstr "Раунд уже розподілено – розподіліть знову, щоб застосувати нові PAP."
+
+#, python-format
+msgid "Not matched to a corp (check the names): %(names)s"
+msgstr "Не зіставлено з корпорацією (перевірте назви): %(names)s"
+
+#, python-format
+msgid "No join date known – all months were counted for: %(names)s"
+msgstr "Дата вступу невідома – враховано всі місяці для: %(names)s"
+
 msgid "Please choose at least one file."
 msgstr "Виберіть принаймні один файл."
 
+#, python-format
 msgid "%(file)s: application of %(corp)s with %(n)s moons saved."
 msgstr "%(file)s: заявку %(corp)s з місяцями (%(n)s) збережено."
 
+#, python-format
 msgid "%(file)s: not imported – %(reason)s"
 msgstr "%(file)s: не імпортовано – %(reason)s"
 
 msgid "You do not lead a SIG."
 msgstr "Ви не керуєте SIG."
 
+#, python-format
 msgid "Only the leaders of %(sig)s can claim moons for it."
 msgstr "Заявляти місяці для %(sig)s можуть лише його лідери."
 
+#, python-format
 msgid ""
 "Claims of %(sig)s saved – %(n)s new, waiting for approval by a Mining "
 "Officer."
@@ -1270,12 +1691,15 @@ msgstr "Раунд уже закрито."
 msgid "Claim updated."
 msgstr "Заявку оновлено."
 
+#, python-format
 msgid "%(n)s claims of %(sig)s approved."
 msgstr "Схвалено заявок %(sig)s: %(n)s."
 
+#, python-format
 msgid "SIG %(sig)s saved."
 msgstr "SIG %(sig)s збережено."
 
+#, python-format
 msgid "SIG %(sig)s is now %(state)s."
 msgstr "SIG %(sig)s тепер: %(state)s."
 
@@ -1284,9 +1708,6 @@ msgstr "активний"
 
 msgid "inactive"
 msgstr "неактивний"
-
-msgid "FAT and PAP together."
-msgstr "FAT і PAP разом."
 
 msgid "The leftover window is closed."
 msgstr "Вікно залишкових місяців закрито."
@@ -1297,42 +1718,37 @@ msgstr "Цей місяць більше недоступний."
 msgid "This request is already waiting for approval."
 msgstr "Цей запит уже очікує схвалення."
 
+#, python-format
 msgid "Request for %(moon)s sent for %(corp)s – an officer will approve it."
 msgstr "Запит на %(moon)s надіслано для %(corp)s – офіцер його схвалить."
 
-msgid "This moon has already been assigned."
-msgstr "Цей місяць уже призначено."
-
-msgid "moon already assigned to another corp"
-msgstr "місяць уже призначено іншій корпорації"
-
+#, python-format
 msgid "Moon assigned to %(corp)s."
 msgstr "Місяць призначено %(corp)s."
 
 msgid "Request updated."
 msgstr "Запит оновлено."
 
-msgid "Leftover moons"
-msgstr "Залишкові місяці"
+msgid "Only the receiving corporation can confirm this handover."
+msgstr "Підтвердити передачу може лише корпорація-отримувач."
 
-msgid ""
-"Moons that were not distributed in this round. Corps can ask for them until "
-"the next round is opened; an officer approves each request."
-msgstr ""
-"Місяці, які не розподілили в цьому раунді. Корпорації можуть запросити їх до"
-" відкриття наступного раунду; офіцер схвалює кожен запит."
+msgid "Handover confirmed."
+msgstr "Передачу підтверджено."
 
-msgid "No leftover moons."
-msgstr "Залишкових місяців немає."
+msgid "This handover was already confirmed."
+msgstr "Цю передачу вже підтверджено."
 
-msgid "Assigned"
-msgstr "Призначено"
+#~ msgid "Must be after the evaluation start."
+#~ msgstr "Має бути пізніше за початок оцінювання."
 
-msgid "Request"
-msgstr "Запросити"
+#~ msgid "Activity period from"
+#~ msgstr "Період активності з"
 
-msgid "leftover claim"
-msgstr "запит на залишковий місяць"
+#~ msgid "A distributed round can't be edited anymore."
+#~ msgstr "Розподілений раунд більше не можна редагувати."
 
-msgid "leftover claims"
-msgstr "запити на залишкові місяці"
+#~ msgid ""
+#~ "The round is closed; start the distribution with 'Re-run distribution' "
+#~ "later."
+#~ msgstr ""
+#~ "Раунд закрито; запустіть розподіл пізніше кнопкою «Повторити розподіл»."

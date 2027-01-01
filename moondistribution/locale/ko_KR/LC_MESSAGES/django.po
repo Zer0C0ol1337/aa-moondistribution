@@ -1,14 +1,27 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: aa-moondistribution 0.2.4\n"
+"Project-Id-Version: aa-moondistribution 0.2.5\n"
 "Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 23:49+0000\n"
 "Language-Team: Korean\n"
 "Language: ko\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "not in this round's moon list"
+msgstr "이 라운드의 문 목록에 없음"
+
+msgid "R64 excluded by setting"
+msgstr "R64는 설정에 의해 제외됨"
+
+msgid "reserved for a SIG"
+msgstr "SIG용으로 예약됨"
+
+msgid "not granted – another corp got it or a limit was reached"
+msgstr "배정되지 않음 – 다른 코프가 가져갔거나 제한에 도달함"
 
 msgid "file larger than 5 MB"
 msgstr "5 MB보다 큰 파일"
@@ -22,26 +35,34 @@ msgstr "이 앱의 Excel 템플릿이 아닙니다"
 msgid "template of another round – please use the template of this round"
 msgstr "다른 라운드의 템플릿입니다 – 이 라운드의 템플릿을 사용하세요"
 
+#, python-format
 msgid "ticker '%(ticker)s' is not a corp of the alliance"
 msgstr "티커 '%(ticker)s'는 얼라이언스의 법인이 아닙니다"
 
+#, python-format
 msgid "still in its probation until %(date)s"
 msgstr "%(date)s까지 아직 수습 기간입니다"
 
 msgid "no moon marked with x"
 msgstr "x로 표시된 문(moon)이 없습니다"
 
+#, python-format
 msgid "%(n)s moons marked – at most %(max)s allowed"
 msgstr "%(n)s개의 문에 표시 – 최대 %(max)s개까지 허용됩니다"
 
+#, python-format
 msgid "%(n)s marked rows ignored (not in the pool)"
 msgstr "표시된 행 %(n)s개를 무시했습니다(풀에 없음)"
 
+msgid "Activity period (months)"
+msgstr "활동 기간(개월)"
+
+msgid ""
+"Months of activity data counted back from the end of the application phase."
+msgstr "신청 기간 종료일부터 거슬러 계산하는 활동 데이터 개월 수."
+
 msgid "Moons that are up for distribution in this round."
 msgstr "이번 라운드에서 배분할 문(moon)입니다."
-
-msgid "Must be after the evaluation start."
-msgstr "평가 시작 이후여야 합니다."
 
 msgid "At least one weight must be greater than 0."
 msgstr "적어도 하나의 가중치는 0보다 커야 합니다."
@@ -49,8 +70,27 @@ msgstr "적어도 하나의 가중치는 0보다 커야 합니다."
 msgid "Choose at least one moon."
 msgstr "문을 하나 이상 선택하세요."
 
+#, python-format
 msgid "You can choose at most %(n)s moons (you ticked %(count)s)."
 msgstr "최대 %(n)s개의 문을 선택할 수 있습니다(%(count)s개를 체크함)."
+
+msgid "stays with us"
+msgstr "당사에 남음"
+
+msgid "handed over"
+msgstr "인계 완료"
+
+msgid "new, must be transferred to us"
+msgstr "신규, 당사로 이전 필요"
+
+msgid "must be given up"
+msgstr "넘겨야 함"
+
+msgid "This moon has already been assigned."
+msgstr "이 문은 이미 배정되었습니다."
+
+msgid "moon already assigned to another corp"
+msgstr "문이 이미 다른 법인에 배정됨"
 
 msgid ""
 "EVE alliance ID whose corps may apply and whose refineries are imported."
@@ -62,9 +102,27 @@ msgid ""
 msgstr "활동률: 활동 기간 내에 로그인한 법인 캐릭터의 비율(EVE 구성원 수 기준)."
 
 msgid ""
-"Divide PvP and fleet values by the active members, so small but very active "
-"corps are not outranked by size alone."
-msgstr "PvP와 함대 값을 활성 구성원 수로 나눠, 규모는 작지만 매우 활발한 법인이 규모만으로 밀리지 않게 합니다."
+"Discord / Mumble linked: players whose Alliance Auth account has a linked "
+"Discord or Mumble account. Only the registration counts, not the activity."
+msgstr ""
+"Discord / Mumble 연결: Alliance Auth 계정에 Discord 또는 Mumble 계정이 연결된 플레이어. 활동이 "
+"아니라 등록만 계산."
+
+msgid ""
+"Intel and wormhole reports: points entered by the Mining Officers per corp "
+"and round (value per report type is set below). 0 = off."
+msgstr "인텔·웜홀 리포트: 마이닝 오피서가 코프와 라운드별로 입력하는 점수(리포트 유형별 값은 아래). 0 = 끄기."
+
+msgid ""
+"Value of one FAT for every fleet type that has no factor of its own (1 = "
+"full value, 0.5 = half)."
+msgstr "고유 계수가 없는 모든 함대 유형의 FAT 1건 값(1 = 전액, 0.5 = 절반)."
+
+msgid ""
+"Divide PvP, fleet and intel values by the active members, so small but very "
+"active corps are not outranked by size alone."
+msgstr ""
+"PvP, 함대, 인텔 값을 활성 멤버 수로 나눕니다. 규모가 작아도 매우 활발한 코프가 규모 때문에 밀리지 않도록 하기 위해서입니다."
 
 msgid "R64 moons are kept by the alliance and never put into a round."
 msgstr "R64 문은 얼라이언스가 보유하며 라운드에 넣지 않습니다."
@@ -88,8 +146,9 @@ msgstr "법인이 이전 라운드에 문을 받았지만 R32는 없었던 경�
 msgid "Maximum number of moons a single corp can receive per round."
 msgstr "한 법인이 라운드마다 받을 수 있는 문의 최대 개수."
 
-msgid "Maximum number of moons a corp can put on its wishlist."
-msgstr "법인이 희망 목록에 넣을 수 있는 문의 최대 개수."
+msgid ""
+"Maximum number of moons a corp can put on its wishlist. 32767 = no limit."
+msgstr "코프가 희망 목록에 넣을 수 있는 문의 최대 개수. 32767 = 제한 없음."
 
 msgid ""
 "A player counts as active if one of his characters logged in within this "
@@ -181,6 +240,12 @@ msgstr "확인할 활동 기간의 시작."
 msgid "End of the activity period that is checked."
 msgstr "확인할 활동 기간의 끝."
 
+msgid "Set by an officer. The round is distributed only after this approval."
+msgstr "오피서가 설정합니다. 이 승인 후에만 라운드가 배분됩니다."
+
+msgid "Progress of the running distribution in percent."
+msgstr "진행 중인 분배의 진행률(%)."
+
 msgid ""
 "Entered by a Mining Officer (Excel template or 'apply for corp'), not by the"
 " corp itself. If the corp has no player in the Auth, it is rated by PvP and "
@@ -188,6 +253,17 @@ msgid ""
 msgstr ""
 "마이닝 오피서가 입력합니다(Excel 템플릿 또는 '법인 대신 신청'), 법인 자체가 입력하지 않습니다. 법인에 Auth에 등록된 "
 "플레이어가 없으면 PvP와 함대로만 평가됩니다."
+
+msgid "Fleet type exactly as in aFAT (case is ignored)."
+msgstr "aFAT에 적힌 것과 똑같은 함대 유형 이름(대소문자 무시)."
+
+msgid ""
+"Value of one FAT of this type: 1 = full, 0.5 = half, 2 = double, 0 = does "
+"not count."
+msgstr "이 유형 FAT 1건의 값: 1 = 전액, 0.5 = 절반, 2 = 두 배, 0 = 계산 안 함."
+
+msgid "Points for one entry of this type."
+msgstr "이 유형 항목 1건당 점수."
 
 msgid "Member count according to EVE."
 msgstr "EVE 기준 구성원 수."
@@ -197,6 +273,20 @@ msgstr "활동 기간 내에 로그인한 법인 캐릭터."
 
 msgid "Active characters / EVE member count in %."
 msgstr "활성 캐릭터 / EVE 구성원 수(%)."
+
+msgid ""
+"Fleet participations, each FAT weighted with the factor of its fleet type."
+msgstr "함대 참여도. 각 FAT에 함대 유형의 계수를 곱한 값."
+
+msgid ""
+"PAP of the allied alliances, already included in the fleet participations."
+msgstr "동맹의 PAP. 함대 참여도에 이미 포함됨."
+
+msgid "Intel / wormhole report points entered for the round."
+msgstr "이 라운드에 입력된 인텔/웜홀 리포트 점수."
+
+msgid "Players with a linked Discord or Mumble account."
+msgstr "Discord 또는 Mumble 계정이 연결된 플레이어."
 
 msgid "Weighted activity score before bonuses."
 msgstr "보너스 전 가중 활동 점수."
@@ -261,6 +351,15 @@ msgstr "SIG 예약"
 msgid "SIG claims"
 msgstr "SIG 예약"
 
+msgid "leftover claim"
+msgstr "남은 문 신청"
+
+msgid "leftover claims"
+msgstr "남은 문 신청"
+
+msgid "moon handover"
+msgstr "문 인계"
+
 msgid "Officer: apply for"
 msgstr "오피서: 다음 법인을 위해 신청"
 
@@ -285,6 +384,7 @@ msgstr "신청 마감"
 msgid "How it works"
 msgstr "작동 방식"
 
+#, python-format
 msgid ""
 "Tick every moon your corp wants – up to %(max_wishes)s. All ticked moons "
 "count the same: when it is your corp's turn in the distribution, you get the"
@@ -316,6 +416,7 @@ msgstr "희귀도"
 msgid "Share of the valuable ore"
 msgstr "귀중한 광석의 비율"
 
+#, python-format
 msgid "Best %%"
 msgstr "최고 %%"
 
@@ -349,6 +450,9 @@ msgstr "문 배분"
 msgid "Rounds"
 msgstr "라운드"
 
+msgid "My Moons"
+msgstr "내 문"
+
 msgid "New round"
 msgstr "새 라운드"
 
@@ -370,6 +474,7 @@ msgstr "ESI에서 가입일 업데이트"
 msgid "No alliance ID set."
 msgstr "얼라이언스 ID가 설정되지 않았습니다."
 
+#, python-format
 msgid ""
 "Probation: corps can apply after %(months)s months in the alliance, counted "
 "from their last join (EVE alliance history)."
@@ -476,8 +581,9 @@ msgstr "희망 목록 변경"
 msgid "Apply"
 msgstr "신청"
 
-msgid "Only the CEO or a director of a corp can apply."
-msgstr "법인의 CEO 또는 이사만 신청할 수 있습니다."
+msgid ""
+"Only the CEO of a corp can apply (directors only if the alliance allows it)."
+msgstr "코프의 CEO만 신청할 수 있습니다(동맹이 허용한 경우에만 디렉터도 가능)."
 
 msgid "There is no open round at the moment."
 msgstr "현재 진행 중인 라운드가 없습니다."
@@ -625,9 +731,40 @@ msgstr "시트 / 수동"
 msgid "Sheet"
 msgstr "시트"
 
+msgid "Delete"
+msgstr "삭제"
+
 msgid "No moons found."
 msgstr "문을 찾을 수 없습니다."
 
+msgid "Delete this moon? Its allocations are removed too."
+msgstr "이 문을 삭제하시겠습니까? 배정도 함께 삭제됩니다."
+
+msgid "No round has been distributed yet."
+msgstr "아직 배분된 라운드가 없습니다."
+
+msgid "You are not CEO or director of an alliance corporation."
+msgstr "동맹 코프의 CEO나 디렉터가 아닙니다."
+
+msgid "All alliance corporations (officer view)"
+msgstr "모든 동맹 코프(오피서 보기)"
+
+msgid "Other corporation"
+msgstr "다른 코프"
+
+msgid "CEO"
+msgstr "CEO"
+
+msgid "Copy"
+msgstr "복사"
+
+msgid "Done"
+msgstr "완료"
+
+msgid "Nothing to do for your corporations in this round."
+msgstr "이번 라운드에 당신의 코프가 해야 할 일은 없습니다."
+
+#, python-format
 msgid ""
 "Applications open for %(application_days)s days once the round is opened"
 msgstr "라운드를 연 뒤 %(application_days)s일 동안 신청 접수"
@@ -638,20 +775,40 @@ msgstr "활동 확인"
 msgid "Edit"
 msgstr "편집"
 
+msgid "Change activity period"
+msgstr "활동 기간 변경"
+
+msgid "Applications end (optional)"
+msgstr "신청 종료(선택)"
+
+#, python-format
 msgid "Open for applications (%(application_days)s days)"
 msgstr "신청 접수 열기(%(application_days)s일)"
+
+msgid ""
+"Leave the date empty to use the configured days. With a date, applications "
+"end exactly then."
+msgstr "비워 두면 설정된 일수를 사용합니다. 날짜를 넣으면 신청이 정확히 그 시각에 종료됩니다."
 
 msgid "Delete this draft?"
 msgstr "이 초안을 삭제할까요?"
 
-msgid "Delete"
-msgstr "삭제"
+msgid "Close applications now? The distribution waits for your approval."
+msgstr "지금 신청을 마감할까요? 배분은 승인을 기다립니다."
 
-msgid "Close applications now and distribute?"
-msgstr "지금 신청을 마감하고 배분할까요?"
+msgid "Close applications now"
+msgstr "지금 신청 마감"
 
-msgid "Close now & distribute"
-msgstr "지금 마감하고 배분"
+msgid ""
+"Applications closed – waiting for your approval. Import the data first if "
+"needed."
+msgstr "신청이 마감되었습니다. 승인을 기다리는 중입니다. 필요하면 먼저 데이터를 가져오세요."
+
+msgid "Approve and distribute now? This cannot be undone."
+msgstr "지금 승인하고 배분할까요? 되돌릴 수 없습니다."
+
+msgid "Approve and distribute"
+msgstr "승인 후 배분"
 
 msgid ""
 "Re-run evaluation and distribution? The current result will be replaced."
@@ -667,6 +824,20 @@ msgstr "배분에 실패했습니다. 오피서는 “배분 다시 실행”으
 
 msgid "Applications are closed – the distribution is running."
 msgstr "신청이 마감되었습니다 – 배분이 진행 중입니다."
+
+msgid "PAP (statistics CSV)"
+msgstr "PAP(통계 CSV)"
+
+msgid "overwrite PAP imported before"
+msgstr "이전에 가져온 PAP 덮어쓰기"
+
+msgid "Import PAP"
+msgstr "PAP 가져오기"
+
+msgid ""
+"Adds the PAP of each corp to its fleet value. Once per round; live FAT and "
+"all other values stay unchanged."
+msgstr "각 코프의 PAP를 함대 점수에 더합니다. 라운드당 한 번. 실시간 FAT와 다른 값은 그대로 유지됩니다."
 
 msgid "Excel template"
 msgstr "Excel 템플릿"
@@ -706,6 +877,9 @@ msgstr "활성 구성원"
 msgid "Activity rate"
 msgstr "활동률"
 
+msgid "Intel / reports"
+msgstr "인텔 / 리포트"
+
 msgid "values per active member"
 msgstr "활성 구성원당 값"
 
@@ -730,6 +904,7 @@ msgstr "지난 라운드 R32 없음"
 msgid "Each criterion is scaled 0–100 against the best applicant."
 msgstr "각 기준은 최고 신청과 비교해 0–100으로 환산됩니다."
 
+#, python-format
 msgid "Not considered – still in the %(months)s-month probation:"
 msgstr "고려되지 않음 – 아직 %(months)s개월 수습 기간 중:"
 
@@ -745,8 +920,20 @@ msgstr "활성 / 구성원"
 msgid "Active characters / EVE member count"
 msgstr "활성 캐릭터 / EVE 구성원 수"
 
+msgid "FATs weighted by fleet type"
+msgstr "함대 유형별로 가중치를 준 FAT"
+
 msgid "Fleets"
 msgstr "함대"
+
+msgid "PAP of the allied alliances, 1:1 with FAT"
+msgstr "동맹 PAP, FAT와 1:1"
+
+msgid "PAP"
+msgstr "PAP"
+
+msgid "Discord / Mumble"
+msgstr "Discord / Mumble"
 
 msgid "Activity"
 msgstr "활동"
@@ -764,6 +951,9 @@ msgstr "Auth 접근 권한 없음: PvP와 함대로만 평가, 활성 구성원�
 
 msgid "zKillboard not reachable"
 msgstr "zKillboard에 연결할 수 없음"
+
+msgid "Score of FAT and PAP together"
+msgstr "FAT와 PAP를 합친 점수"
 
 msgid "Compensation for the previous round"
 msgstr "이전 라운드 보상"
@@ -791,11 +981,43 @@ msgstr "사유(모두에게 표시)"
 msgid "Save bonus"
 msgstr "보너스 저장"
 
+msgid "Intel and wormhole reports"
+msgstr "인텔·웜홀 리포트"
+
+msgid ""
+"Points for reports that the Mining Officers entered for this round. One "
+"entry = number of reports x points of the report type."
+msgstr "이 라운드에 마이닝 오피서가 입력한 리포트 점수. 항목 1건 = 리포트 수 × 리포트 유형별 점수."
+
+msgid ""
+"The criterion is switched off in the settings (weight 0) – these entries are"
+" not counted."
+msgstr "이 기준은 설정에서 꺼져 있습니다(가중치 0). 이 항목들은 계산되지 않습니다."
+
+msgid "Remove"
+msgstr "제거"
+
+msgid "No entries yet."
+msgstr "아직 항목이 없습니다."
+
+msgid "Save entry"
+msgstr "항목 저장"
+
+msgid "An entry for the same corp and report type replaces the existing one."
+msgstr "같은 코프와 같은 리포트 유형의 항목은 기존 항목을 대체합니다."
+
+msgid ""
+"Create report types (e.g. wormhole report, intel) with their points first:"
+msgstr "먼저 점수가 있는 리포트 유형을 만드세요(예: 웜홀 리포트, 인텔):"
+
 msgid "Reserved for SIGs"
 msgstr "SIG용으로 예약됨"
 
+#, fuzzy, python-format
+#| msgid "%(n)s claim waiting for approval"
 msgid "%(n)s claim waiting for approval"
-msgstr "승인 대기 중인 예약 %(n)s건"
+msgid_plural "%(n)s claims waiting for approval"
+msgstr[0] "승인 대기 중인 예약 %(n)s건"
 
 msgid "SIG page"
 msgstr "SIG 페이지"
@@ -807,6 +1029,38 @@ msgid ""
 "Waiting claims count only after approval – unapproved claims are distributed"
 " normally."
 msgstr "대기 중인 예약은 승인 후에만 반영됩니다 – 승인되지 않은 예약은 정상적으로 배분됩니다."
+
+msgid "Requested but not granted"
+msgstr "요청되었으나 배정되지 않음"
+
+msgid "Priority"
+msgstr "우선순위"
+
+msgid "Every requested moon was granted."
+msgstr "요청된 문은 모두 배정되었습니다."
+
+msgid "Leftover moons"
+msgstr "남은 문"
+
+msgid ""
+"Moons that were not distributed in this round. Corps can ask for them until "
+"the next round is opened; an officer approves each request."
+msgstr "이번 라운드에서 배분되지 않은 문입니다. 다음 라운드가 열릴 때까지 법인이 신청할 수 있으며, 오피서가 신청마다 승인합니다."
+
+msgid "Approve"
+msgstr "승인"
+
+msgid "Reject"
+msgstr "거부"
+
+msgid "Request"
+msgstr "신청"
+
+msgid "No leftover moons."
+msgstr "남은 문이 없습니다."
+
+msgid "Assigned"
+msgstr "배정됨"
 
 msgid "Number of corps that have this moon on their wishlist"
 msgstr "이 문을 희망 목록에 넣은 법인 수"
@@ -840,6 +1094,7 @@ msgstr "오피서가 입력"
 msgid "by"
 msgstr "입력자"
 
+#, python-format
 msgid ""
 "%(ingame)s members in EVE · %(total)s in the Auth · %(active)s active "
 "players"
@@ -851,6 +1106,9 @@ msgstr "이 신청을 철회할까요?"
 msgid "Withdraw"
 msgstr "철회"
 
+msgid "Click to fold"
+msgstr "클릭하여 접기"
+
 msgid "Edit round"
 msgstr "라운드 편집"
 
@@ -860,6 +1118,7 @@ msgstr "이름"
 msgid "Description (shown to the corps)"
 msgstr "설명(법인에 표시)"
 
+#, python-format
 msgid ""
 "The application phase starts when you open the round and lasts "
 "%(application_days)s days. Afterwards the round is evaluated and distributed"
@@ -868,11 +1127,8 @@ msgstr ""
 "신청 기간은 라운드를 여는 순간 시작되어 %(application_days)s일 동안 지속됩니다. 이후 라운드는 자동으로 평가되고 정확히"
 " 한 번 배분됩니다."
 
-msgid "Activity period from"
-msgstr "활동 기간 시작"
-
-msgid "Activity period to"
-msgstr "활동 기간 종료"
+msgid "Activity data is counted back from the end of the application phase."
+msgstr "활동 데이터는 신청 기간 종료일부터 거슬러 계산됩니다."
 
 msgid "Moons in this round"
 msgstr "이번 라운드의 문"
@@ -880,9 +1136,11 @@ msgstr "이번 라운드의 문"
 msgid "None"
 msgstr "없음"
 
+#, python-format
 msgid "All in %(region)s"
 msgstr "%(region)s의 모두"
 
+#, python-format
 msgid "None in %(region)s"
 msgstr "%(region)s에 없음"
 
@@ -891,6 +1149,14 @@ msgstr "아직 활성 문이 없습니다."
 
 msgid "Import or add moons"
 msgstr "문 가져오기 또는 추가"
+
+msgid "Activity period"
+msgstr "활동 기간"
+
+msgid ""
+"This round is already distributed. Only the activity period can be changed. "
+"Redistribute the round afterwards to apply it."
+msgstr "이 라운드는 이미 배분되었습니다. 활동 기간만 변경할 수 있습니다. 적용하려면 나중에 라운드를 다시 배분하세요."
 
 msgid "Alliance"
 msgstr "얼라이언스"
@@ -912,14 +1178,33 @@ msgid ""
 " average gives the score. Weight 0 = criterion ignored."
 msgstr "각 기준은 최고 신청과 비교해 0–100으로 환산되고, 가중 평균이 점수가 됩니다. 가중치 0 = 해당 기준 무시."
 
+msgid "FAT and PAP together."
+msgstr "FAT와 PAP를 합산."
+
+msgid "Discord / Mumble linked"
+msgstr "Discord / Mumble 연결"
+
+msgid ""
+"Discord / Mumble linked = players with a linked Discord or Mumble account in"
+" Alliance Auth (registration only, not activity)."
+msgstr ""
+"Discord / Mumble 연결 = Alliance Auth에서 Discord 또는 Mumble 계정이 연결된 플레이어(등록만, 활동"
+" 제외)."
+
 msgid ""
 "Active members = number of players (AA users with their main in the corp) "
 "who logged in recently – favours big corps. Activity rate = share of all "
 "characters in the corp (EVE member count) that logged in recently – favours "
-"corps where most members are really active, regardless of size."
+"corps where most members are really active, regardless of size. Intel / "
+"reports = points for wormhole reports, intel etc. that the Mining Officers "
+"enter on the round page (value per report type below)."
 msgstr ""
-"활성 구성원 = 최근 로그인한 플레이어 수(메인 캐릭터가 법인에 있는 AA 사용자) – 큰 법인에 유리합니다. 활동률 = 최근 로그인한 "
-"법인 전체 캐릭터의 비율(EVE 구성원 수 기준) – 규모와 상관없이 대부분의 구성원이 실제로 활발한 법인에 유리합니다."
+"활성 멤버 = 최근 로그인한 플레이어 수(메인이 해당 코프에 있는 AA 사용자). 큰 코프에 유리합니다. 활동률 = 코프의 전체 "
+"캐릭터(EVE 멤버 수) 중 최근 로그인한 비율. 규모와 상관없이 실제로 대부분의 멤버가 활동하는 코프에 유리합니다. 인텔/리포트 = "
+"마이닝 오피서가 라운드 페이지에 입력하는 웜홀 리포트, 인텔 등의 점수(리포트 유형별 값은 아래)."
+
+msgid "Default value of one FAT"
+msgstr "FAT 1건의 기본값"
 
 msgid "Per active member (helps small corps)"
 msgstr "활성 구성원당(작은 법인에 도움)"
@@ -974,6 +1259,41 @@ msgstr ""
 msgid "Save settings"
 msgstr "설정 저장"
 
+msgid "Value of one FAT per fleet type"
+msgstr "함대 유형별 FAT 1건의 값"
+
+msgid ""
+"Enter the fleet type exactly as it is set in aFAT (case is ignored). 1 = "
+"full value, 0.5 = half, 2 = double, 0 = does not count. Fleet types that are"
+" not listed use the default value above."
+msgstr ""
+"함대 유형은 aFAT에 설정된 이름과 똑같이 입력하세요(대소문자 무시). 1 = 전액, 0.5 = 절반, 2 = 두 배, 0 = 계산 안"
+" 함. 목록에 없는 함대 유형은 위의 기본값을 사용합니다."
+
+msgid "No fleet type factors yet – every FAT uses the default value."
+msgstr "아직 함대 유형 계수가 없습니다. 모든 FAT가 기본값을 사용합니다."
+
+msgid "Intel and wormhole reports – points per report"
+msgstr "인텔·웜홀 리포트 – 리포트당 점수"
+
+msgid ""
+"Define what kind of reports count and how many points one report is worth. "
+"The Mining Officers enter the number of reports per corp on the round page; "
+"the weight above decides how much this criterion counts."
+msgstr ""
+"어떤 리포트를 집계할지와 리포트 1건의 점수를 정합니다. 마이닝 오피서가 라운드 페이지에서 코프별 리포트 수를 입력하며, 위의 가중치가 "
+"이 기준의 영향력을 결정합니다."
+
+msgid "Remove this report type and all entries made with it?"
+msgstr "이 리포트 유형과 이 유형으로 입력된 모든 항목을 삭제할까요?"
+
+msgid "points"
+msgstr "점수"
+
+msgid "No report types yet."
+msgstr "아직 리포트 유형이 없습니다."
+
+#, python-format
 msgid "Claim moons for %(sig)s"
 msgstr "%(sig)s용 문 예약"
 
@@ -989,6 +1309,7 @@ msgstr ""
 msgid "Claim"
 msgstr "예약"
 
+#, python-format
 msgid "claimed by %(sig)s"
 msgstr "%(sig)s이(가) 예약함"
 
@@ -1012,12 +1333,7 @@ msgstr "결정"
 msgid "Note (optional)"
 msgstr "메모(선택)"
 
-msgid "Approve"
-msgstr "승인"
-
-msgid "Reject"
-msgstr "거부"
-
+#, python-format
 msgid "Approve all waiting claims of %(sig)s"
 msgstr "%(sig)s의 대기 중인 예약 모두 승인"
 
@@ -1060,6 +1376,7 @@ msgstr "작업 큐에 지금 연결할 수 없습니다 – 몇 분 후에 다�
 msgid "Applications for this round are not open."
 msgstr "이 라운드의 신청은 열려 있지 않습니다."
 
+#, python-format
 msgid ""
 "%(corp)s has been in the alliance since %(joined)s – corps can apply after "
 "%(months)s months, i.e. from %(end)s."
@@ -1070,6 +1387,7 @@ msgstr ""
 msgid "Officers can make an exception on the Corps page."
 msgstr "오피서는 법인 페이지에서 예외를 둘 수 있습니다."
 
+#, python-format
 msgid "Application for %(corp)s saved."
 msgstr "%(corp)s의 신청을 저장했습니다."
 
@@ -1082,8 +1400,14 @@ msgstr "신청을 철회했습니다."
 msgid "Round created as draft. Open it when everything is set."
 msgstr "라운드를 초안으로 만들었습니다. 모두 준비되면 여세요."
 
-msgid "A distributed round can't be edited anymore."
-msgstr "배분된 라운드는 더 이상 편집할 수 없습니다."
+msgid "Activity period saved. Redistribute the round to apply it."
+msgstr "활동 기간이 저장되었습니다. 적용하려면 라운드를 다시 배분하세요."
+
+#, python-format
+msgid ""
+"These moons were removed from the round, so your wishes for them were "
+"dropped: %(moons)s"
+msgstr "이 문들은 라운드에서 제외되어 신청 내역이 삭제되었습니다: %(moons)s"
 
 msgid "Round saved."
 msgstr "라운드를 저장했습니다."
@@ -1091,18 +1415,20 @@ msgstr "라운드를 저장했습니다."
 msgid "Add at least one moon to the round first."
 msgstr "먼저 라운드에 문을 하나 이상 추가하세요."
 
+#, python-format
 msgid ""
-"Round is open for applications until %(end)s EVE time – then it is "
-"distributed automatically."
-msgstr "라운드는 EVE 시간 %(end)s까지 신청을 받으며, 이후 자동으로 배분됩니다."
+"Round is open for applications until %(end)s EVE time – then it waits for "
+"your approval."
+msgstr "라운드는 EVE 시간 %(end)s까지 신청을 받고, 이후에는 승인을 기다립니다."
 
-msgid "Applications closed – distribution is running, reload in a moment."
-msgstr "신청 마감 – 배분이 진행 중입니다. 잠시 후 새로고침하세요."
+msgid "Applications closed. The distribution starts after your approval."
+msgstr "신청이 마감되었습니다. 배분은 승인 후에 시작됩니다."
 
-msgid ""
-"The round is closed; start the distribution with 'Re-run distribution' "
-"later."
-msgstr "라운드가 마감되었습니다. 나중에 “배분 다시 실행”으로 배분을 시작하세요."
+msgid "Approved – distribution is running, reload in a moment."
+msgstr "승인되었습니다. 배분이 진행 중입니다. 잠시 후 새로고침하세요."
+
+msgid "Approve the round first – the distribution starts only after approval."
+msgstr "먼저 라운드를 승인하세요. 승인 후에만 배분이 시작됩니다."
 
 msgid "Distribution restarted – reload in a moment."
 msgstr "배분을 다시 시작했습니다 – 잠시 후 새로고침하세요."
@@ -1125,9 +1451,11 @@ msgstr "얼라이언스의 법인을 선택하세요."
 msgid "No moons selected."
 msgstr "선택된 문이 없습니다."
 
+#, python-format
 msgid "Rarity set for %(n)s moons."
 msgstr "%(n)s개 문의 희귀도를 설정했습니다."
 
+#, python-format
 msgid "%(n)s moons updated."
 msgstr "%(n)s개 문을 업데이트했습니다."
 
@@ -1143,6 +1471,10 @@ msgstr "가져오기를 시작했습니다 – 곧 결과 알림을 받게 됩�
 msgid "Moon saved."
 msgstr "문을 저장했습니다."
 
+#, python-format
+msgid "Moon %(name)s deleted (%(count)s allocations removed)."
+msgstr "문 %(name)s 삭제됨(배정 %(count)s건 제거)."
+
 msgid ""
 "Import from Corptools started – you get a notification with the result."
 msgstr "Corptools 가져오기를 시작했습니다 – 결과 알림을 받게 됩니다."
@@ -1150,9 +1482,32 @@ msgstr "Corptools 가져오기를 시작했습니다 – 결과 알림을 받게
 msgid "Settings saved."
 msgstr "설정을 저장했습니다."
 
+msgid "Fleet type factor saved."
+msgstr "함대 유형 계수가 저장되었습니다."
+
+msgid "Fleet type factor removed."
+msgstr "함대 유형 계수가 삭제되었습니다."
+
+msgid "Report type saved."
+msgstr "리포트 유형이 저장되었습니다."
+
+msgid "Report type removed."
+msgstr "리포트 유형이 삭제되었습니다."
+
+msgid "The round is already distributed – entries can't be changed anymore."
+msgstr "라운드가 이미 배분되어 항목을 더 이상 변경할 수 없습니다."
+
+msgid "Entry saved."
+msgstr "항목이 저장되었습니다."
+
+msgid "Entry removed."
+msgstr "항목이 삭제되었습니다."
+
+#, python-format
 msgid "%(corp)s may apply despite its probation."
 msgstr "%(corp)s은(는) 수습 기간에도 신청할 수 있습니다."
 
+#, python-format
 msgid "Exception for %(corp)s removed."
 msgstr "%(corp)s의 예외를 삭제했습니다."
 
@@ -1160,21 +1515,51 @@ msgid ""
 "Join dates are being updated from ESI – you get a notification when done."
 msgstr "ESI에서 가입일을 업데이트하는 중입니다 – 완료되면 알림을 받게 됩니다."
 
+msgid "Please choose a statistics CSV file."
+msgstr "통계 CSV 파일을 선택하세요."
+
+msgid "The file is larger than 5 MB."
+msgstr "파일이 5MB보다 큽니다."
+
+#, python-format
+msgid "PAP not imported: %(reason)s"
+msgstr "PAP를 가져오지 못함: %(reason)s"
+
+#, python-format
+msgid "PAP of %(n)s corp(s) imported."
+msgstr "%(n)s개 코프의 PAP를 가져왔습니다."
+
+msgid ""
+"The round is already distributed – redistribute it to apply the new PAP."
+msgstr "라운드가 이미 배분되었습니다. 새 PAP를 적용하려면 다시 배분하세요."
+
+#, python-format
+msgid "Not matched to a corp (check the names): %(names)s"
+msgstr "코프와 일치하지 않음(이름 확인): %(names)s"
+
+#, python-format
+msgid "No join date known – all months were counted for: %(names)s"
+msgstr "가입일을 알 수 없음 – 다음 대상은 모든 달을 집계했습니다: %(names)s"
+
 msgid "Please choose at least one file."
 msgstr "파일을 하나 이상 선택하세요."
 
+#, python-format
 msgid "%(file)s: application of %(corp)s with %(n)s moons saved."
 msgstr "%(file)s: %(corp)s의 신청(문 %(n)s개)을 저장했습니다."
 
+#, python-format
 msgid "%(file)s: not imported – %(reason)s"
 msgstr "%(file)s: 가져오지 않음 – %(reason)s"
 
 msgid "You do not lead a SIG."
 msgstr "당신은 SIG를 이끌고 있지 않습니다."
 
+#, python-format
 msgid "Only the leaders of %(sig)s can claim moons for it."
 msgstr "%(sig)s의 리더만 이 SIG를 위해 문을 예약할 수 있습니다."
 
+#, python-format
 msgid ""
 "Claims of %(sig)s saved – %(n)s new, waiting for approval by a Mining "
 "Officer."
@@ -1186,12 +1571,15 @@ msgstr "라운드가 이미 마감되었습니다."
 msgid "Claim updated."
 msgstr "예약을 업데이트했습니다."
 
+#, python-format
 msgid "%(n)s claims of %(sig)s approved."
 msgstr "%(sig)s의 예약 %(n)s건을 승인했습니다."
 
+#, python-format
 msgid "SIG %(sig)s saved."
 msgstr "SIG %(sig)s을(를) 저장했습니다."
 
+#, python-format
 msgid "SIG %(sig)s is now %(state)s."
 msgstr "SIG %(sig)s의 상태가 이제 %(state)s입니다."
 
@@ -1200,9 +1588,6 @@ msgstr "활성"
 
 msgid "inactive"
 msgstr "비활성"
-
-msgid "FAT and PAP together."
-msgstr "FAT와 PAP를 합산."
 
 msgid "The leftover window is closed."
 msgstr "남은 문 신청 기간이 마감되었습니다."
@@ -1213,40 +1598,36 @@ msgstr "이 문은 더 이상 사용할 수 없습니다."
 msgid "This request is already waiting for approval."
 msgstr "이 신청은 이미 승인 대기 중입니다."
 
+#, python-format
 msgid "Request for %(moon)s sent for %(corp)s – an officer will approve it."
 msgstr "%(corp)s의 %(moon)s 신청을 보냈습니다 – 오피서가 승인합니다."
 
-msgid "This moon has already been assigned."
-msgstr "이 문은 이미 배정되었습니다."
-
-msgid "moon already assigned to another corp"
-msgstr "문이 이미 다른 법인에 배정됨"
-
+#, python-format
 msgid "Moon assigned to %(corp)s."
 msgstr "%(corp)s에 문을 배정했습니다."
 
 msgid "Request updated."
 msgstr "신청을 업데이트했습니다."
 
-msgid "Leftover moons"
-msgstr "남은 문"
+msgid "Only the receiving corporation can confirm this handover."
+msgstr "이 인계를 확인할 수 있는 것은 받는 코프뿐입니다."
 
-msgid ""
-"Moons that were not distributed in this round. Corps can ask for them until "
-"the next round is opened; an officer approves each request."
-msgstr "이번 라운드에서 배분되지 않은 문입니다. 다음 라운드가 열릴 때까지 법인이 신청할 수 있으며, 오피서가 신청마다 승인합니다."
+msgid "Handover confirmed."
+msgstr "인계가 확인되었습니다."
 
-msgid "No leftover moons."
-msgstr "남은 문이 없습니다."
+msgid "This handover was already confirmed."
+msgstr "이 인계는 이미 확인되었습니다."
 
-msgid "Assigned"
-msgstr "배정됨"
+#~ msgid "Must be after the evaluation start."
+#~ msgstr "평가 시작 이후여야 합니다."
 
-msgid "Request"
-msgstr "신청"
+#~ msgid "Activity period from"
+#~ msgstr "활동 기간 시작"
 
-msgid "leftover claim"
-msgstr "남은 문 신청"
+#~ msgid "A distributed round can't be edited anymore."
+#~ msgstr "배분된 라운드는 더 이상 편집할 수 없습니다."
 
-msgid "leftover claims"
-msgstr "남은 문 신청"
+#~ msgid ""
+#~ "The round is closed; start the distribution with 'Re-run distribution' "
+#~ "later."
+#~ msgstr "라운드가 마감되었습니다. 나중에 “배분 다시 실행”으로 배분을 시작하세요."

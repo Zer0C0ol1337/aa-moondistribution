@@ -24,12 +24,9 @@
                 </div>
             </div>
             <div class="col-md-6">
-                <label class="form-label" for="{{ form.evaluation_start.id_for_label }}">{% translate "Activity period from" %}</label>
-                {{ form.evaluation_start }}{{ form.evaluation_start.errors }}
-            </div>
-            <div class="col-md-6">
-                <label class="form-label" for="{{ form.evaluation_end.id_for_label }}">{% translate "Activity period to" %}</label>
-                {{ form.evaluation_end }}{{ form.evaluation_end.errors }}
+                <label class="form-label" for="{{ form.evaluation_months.id_for_label }}">{% translate "Activity period (months)" %}</label>
+                {{ form.evaluation_months }}{{ form.evaluation_months.errors }}
+                <div class="form-text">{% translate "Activity data is counted back from the end of the application phase." %}</div>
             </div>
 
             <div class="col-12">

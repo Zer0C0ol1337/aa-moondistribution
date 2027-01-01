@@ -101,12 +101,15 @@ def distribute_round(round_id: int):
 
 @shared_task(base=QueueOnce, once={"graceful": True})
 def process_rounds():
-    """Every few minutes: close open rounds whose week is over and distribute them – once."""
+    """Every few minutes: close open rounds whose application time is over. Distribution waits for an officer's approval."""
     due = Round.objects.filter(status=Round.Status.OPEN, application_end__lte=timezone.now())
     for round_obj in due:
-        # Atomic status switch: only the call that actually closes the round queues the distribution
+        # Atomic status switch: applications end here; the distribution is started by approve_round
         if Round.objects.filter(pk=round_obj.pk, status=Round.Status.OPEN).update(status=Round.Status.CLOSED):
             reset_open_rounds_count()
+            if not round_obj.distribution_approved:
+                continue  # waits for the officer's approval (approve_round)
+            # approved in advance: distribute right away
             try:
                 distribute_round.delay(round_obj.pk)
             except Exception:  # broker unreachable: the round is opened again and the next run retries it

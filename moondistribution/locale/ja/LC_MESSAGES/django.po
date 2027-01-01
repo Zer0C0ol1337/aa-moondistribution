@@ -1,14 +1,27 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: aa-moondistribution 0.2.4\n"
+"Project-Id-Version: aa-moondistribution 0.2.5\n"
 "Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 23:49+0000\n"
 "Language-Team: Japanese\n"
 "Language: ja\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "not in this round's moon list"
+msgstr "このラウンドのムーン一覧にない"
+
+msgid "R64 excluded by setting"
+msgstr "R64 は設定で除外"
+
+msgid "reserved for a SIG"
+msgstr "SIG 用に予約済み"
+
+msgid "not granted – another corp got it or a limit was reached"
+msgstr "付与されず – 別のコーポが獲得したか、上限に達しました"
 
 msgid "file larger than 5 MB"
 msgstr "5 MB を超えるファイル"
@@ -22,26 +35,34 @@ msgstr "このアプリの Excel テンプレートではありません"
 msgid "template of another round – please use the template of this round"
 msgstr "別のラウンドのテンプレートです – このラウンドのテンプレートを使用してください"
 
+#, python-format
 msgid "ticker '%(ticker)s' is not a corp of the alliance"
 msgstr "ティッカー '%(ticker)s' はアライアンスの法人ではありません"
 
+#, python-format
 msgid "still in its probation until %(date)s"
 msgstr "%(date)s まで試用期間中です"
 
 msgid "no moon marked with x"
 msgstr "x の印が付いたムーンがありません"
 
+#, python-format
 msgid "%(n)s moons marked – at most %(max)s allowed"
 msgstr "%(n)s 個のムーンに印 – 最大 %(max)s 個まで"
 
+#, python-format
 msgid "%(n)s marked rows ignored (not in the pool)"
 msgstr "印の付いた %(n)s 行を無視しました（プールにありません）"
 
+msgid "Activity period (months)"
+msgstr "活動期間（月）"
+
+msgid ""
+"Months of activity data counted back from the end of the application phase."
+msgstr "申請期間の終了日から遡る活動データの月数。"
+
 msgid "Moons that are up for distribution in this round."
 msgstr "このラウンドで配分されるムーン。"
-
-msgid "Must be after the evaluation start."
-msgstr "評価の開始より後である必要があります。"
 
 msgid "At least one weight must be greater than 0."
 msgstr "少なくとも 1 つの重みは 0 より大きい必要があります。"
@@ -49,8 +70,27 @@ msgstr "少なくとも 1 つの重みは 0 より大きい必要があります
 msgid "Choose at least one moon."
 msgstr "ムーンを 1 つ以上選んでください。"
 
+#, python-format
 msgid "You can choose at most %(n)s moons (you ticked %(count)s)."
 msgstr "選べるのは最大 %(n)s 個です（%(count)s 個にチェックされています）。"
+
+msgid "stays with us"
+msgstr "当社に残る"
+
+msgid "handed over"
+msgstr "引き渡し済み"
+
+msgid "new, must be transferred to us"
+msgstr "新規・当社へ移管が必要"
+
+msgid "must be given up"
+msgstr "手放す必要あり"
+
+msgid "This moon has already been assigned."
+msgstr "このムーンはすでに割り当て済みです。"
+
+msgid "moon already assigned to another corp"
+msgstr "ムーンはすでに別の法人に割り当て済み"
 
 msgid ""
 "EVE alliance ID whose corps may apply and whose refineries are imported."
@@ -62,9 +102,26 @@ msgid ""
 msgstr "アクティビティ率: 活動日内にログインした法人のキャラクターの割合（EVE のメンバー数に対して）。"
 
 msgid ""
-"Divide PvP and fleet values by the active members, so small but very active "
-"corps are not outranked by size alone."
-msgstr "PvP とフリートの値をアクティブメンバー数で割ります。小規模でも非常に活発な法人が規模だけで負けないようにするためです。"
+"Discord / Mumble linked: players whose Alliance Auth account has a linked "
+"Discord or Mumble account. Only the registration counts, not the activity."
+msgstr ""
+"Discord / Mumble 連携: Alliance Auth アカウントに Discord または Mumble "
+"が連携されているプレイヤー。活動ではなく登録のみが対象。"
+
+msgid ""
+"Intel and wormhole reports: points entered by the Mining Officers per corp "
+"and round (value per report type is set below). 0 = off."
+msgstr "インテル・ワームホールのレポート: 採掘オフィサーが各コーポ・各ラウンドで入力するポイント（レポート種別ごとの値は下記）。0 = オフ。"
+
+msgid ""
+"Value of one FAT for every fleet type that has no factor of its own (1 = "
+"full value, 0.5 = half)."
+msgstr "独自の係数がない艦隊タイプの FAT 1 件あたりの値（1 = 満額、0.5 = 半分）。"
+
+msgid ""
+"Divide PvP, fleet and intel values by the active members, so small but very "
+"active corps are not outranked by size alone."
+msgstr "PvP・艦隊・インテルの値をアクティブメンバー数で割ります。小規模でも非常に活発なコーポが、規模だけで不利にならないようにするためです。"
 
 msgid "R64 moons are kept by the alliance and never put into a round."
 msgstr "R64 のムーンはアライアンスが保持し、ラウンドに入れることはありません。"
@@ -88,8 +145,9 @@ msgstr "前回のラウンドでムーンは得たが R32 はなかった場合�
 msgid "Maximum number of moons a single corp can receive per round."
 msgstr "1 つの法人がラウンドごとに受け取れるムーンの最大数。"
 
-msgid "Maximum number of moons a corp can put on its wishlist."
-msgstr "法人がウィッシュリストに入れられるムーンの最大数。"
+msgid ""
+"Maximum number of moons a corp can put on its wishlist. 32767 = no limit."
+msgstr "コーポが希望リストに入れられるムーンの最大数。32767 = 無制限。"
 
 msgid ""
 "A player counts as active if one of his characters logged in within this "
@@ -181,6 +239,12 @@ msgstr "確認するアクティビティ期間の開始。"
 msgid "End of the activity period that is checked."
 msgstr "確認するアクティビティ期間の終了。"
 
+msgid "Set by an officer. The round is distributed only after this approval."
+msgstr "オフィサーが設定します。この承認の後にのみラウンドが配分されます。"
+
+msgid "Progress of the running distribution in percent."
+msgstr "実行中の配分の進捗（%）。"
+
 msgid ""
 "Entered by a Mining Officer (Excel template or 'apply for corp'), not by the"
 " corp itself. If the corp has no player in the Auth, it is rated by PvP and "
@@ -188,6 +252,17 @@ msgid ""
 msgstr ""
 "マイニングオフィサーが入力します（Excel テンプレートまたは「法人のために申請」）。法人自身による入力ではありません。法人の誰も Auth "
 "に登録していない場合、PvP とフリートだけで評価されます。"
+
+msgid "Fleet type exactly as in aFAT (case is ignored)."
+msgstr "aFAT と同じ艦隊タイプ名（大文字・小文字は区別しない）。"
+
+msgid ""
+"Value of one FAT of this type: 1 = full, 0.5 = half, 2 = double, 0 = does "
+"not count."
+msgstr "このタイプの FAT 1 件の値: 1 = 満額、0.5 = 半分、2 = 倍、0 = 対象外。"
+
+msgid "Points for one entry of this type."
+msgstr "このタイプの 1 件あたりのポイント。"
 
 msgid "Member count according to EVE."
 msgstr "EVE によるメンバー数。"
@@ -197,6 +272,20 @@ msgstr "活動日内にログインした法人のキャラクター。"
 
 msgid "Active characters / EVE member count in %."
 msgstr "アクティブなキャラクター / EVE のメンバー数（%）。"
+
+msgid ""
+"Fleet participations, each FAT weighted with the factor of its fleet type."
+msgstr "艦隊参加数。各 FAT は艦隊タイプの係数で重み付けされます。"
+
+msgid ""
+"PAP of the allied alliances, already included in the fleet participations."
+msgstr "同盟の PAP。艦隊参加数にすでに含まれています。"
+
+msgid "Intel / wormhole report points entered for the round."
+msgstr "このラウンドに入力されたインテル・ワームホールのレポート点。"
+
+msgid "Players with a linked Discord or Mumble account."
+msgstr "Discord または Mumble が連携されているプレイヤー。"
 
 msgid "Weighted activity score before bonuses."
 msgstr "ボーナス前の重み付けアクティビティスコア。"
@@ -261,6 +350,15 @@ msgstr "SIG の予約"
 msgid "SIG claims"
 msgstr "SIG の予約"
 
+msgid "leftover claim"
+msgstr "残りムーンの申請"
+
+msgid "leftover claims"
+msgstr "残りムーンの申請"
+
+msgid "moon handover"
+msgstr "ムーンの引き渡し"
+
 msgid "Officer: apply for"
 msgstr "オフィサー: 次の法人のために申請"
 
@@ -285,6 +383,7 @@ msgstr "申請期限"
 msgid "How it works"
 msgstr "仕組み"
 
+#, python-format
 msgid ""
 "Tick every moon your corp wants – up to %(max_wishes)s. All ticked moons "
 "count the same: when it is your corp's turn in the distribution, you get the"
@@ -315,6 +414,7 @@ msgstr "希少性"
 msgid "Share of the valuable ore"
 msgstr "貴重な鉱石の割合"
 
+#, python-format
 msgid "Best %%"
 msgstr "最良 %%"
 
@@ -348,6 +448,9 @@ msgstr "ムーン配分"
 msgid "Rounds"
 msgstr "ラウンド"
 
+msgid "My Moons"
+msgstr "マイムーン"
+
 msgid "New round"
 msgstr "新しいラウンド"
 
@@ -369,6 +472,7 @@ msgstr "ESI から加入日を更新"
 msgid "No alliance ID set."
 msgstr "アライアンス ID が設定されていません。"
 
+#, python-format
 msgid ""
 "Probation: corps can apply after %(months)s months in the alliance, counted "
 "from their last join (EVE alliance history)."
@@ -474,8 +578,9 @@ msgstr "ウィッシュリストを変更"
 msgid "Apply"
 msgstr "申請する"
 
-msgid "Only the CEO or a director of a corp can apply."
-msgstr "申請できるのは法人の CEO または役員だけです。"
+msgid ""
+"Only the CEO of a corp can apply (directors only if the alliance allows it)."
+msgstr "応募できるのはコーポの CEO のみです（アライアンスが許可した場合はディレクターも可）。"
 
 msgid "There is no open round at the moment."
 msgstr "現在、受付中のラウンドはありません。"
@@ -623,9 +728,40 @@ msgstr "シート / 手動"
 msgid "Sheet"
 msgstr "シート"
 
+msgid "Delete"
+msgstr "削除"
+
 msgid "No moons found."
 msgstr "ムーンが見つかりません。"
 
+msgid "Delete this moon? Its allocations are removed too."
+msgstr "このムーンを削除しますか？割り当ても削除されます。"
+
+msgid "No round has been distributed yet."
+msgstr "まだ配分されたラウンドはありません。"
+
+msgid "You are not CEO or director of an alliance corporation."
+msgstr "あなたは同盟コーポの CEO でもディレクターでもありません。"
+
+msgid "All alliance corporations (officer view)"
+msgstr "全同盟コーポ（オフィサー表示）"
+
+msgid "Other corporation"
+msgstr "他のコーポ"
+
+msgid "CEO"
+msgstr "CEO"
+
+msgid "Copy"
+msgstr "コピー"
+
+msgid "Done"
+msgstr "完了"
+
+msgid "Nothing to do for your corporations in this round."
+msgstr "このラウンドであなたのコーポが行うことはありません。"
+
+#, python-format
 msgid ""
 "Applications open for %(application_days)s days once the round is opened"
 msgstr "ラウンドを開いてから %(application_days)s 日間申請を受け付けます"
@@ -636,20 +772,40 @@ msgstr "アクティビティ確認"
 msgid "Edit"
 msgstr "編集"
 
+msgid "Change activity period"
+msgstr "活動期間を変更"
+
+msgid "Applications end (optional)"
+msgstr "応募締切（任意）"
+
+#, python-format
 msgid "Open for applications (%(application_days)s days)"
 msgstr "申請受付を開始（%(application_days)s 日間）"
+
+msgid ""
+"Leave the date empty to use the configured days. With a date, applications "
+"end exactly then."
+msgstr "空欄なら設定の日数を使用します。日付を入れると、その時刻に応募が締め切られます。"
 
 msgid "Delete this draft?"
 msgstr "この下書きを削除しますか？"
 
-msgid "Delete"
-msgstr "削除"
+msgid "Close applications now? The distribution waits for your approval."
+msgstr "今すぐ応募を締め切りますか？配分は承認を待ちます。"
 
-msgid "Close applications now and distribute?"
-msgstr "今すぐ申請を締め切って配分しますか？"
+msgid "Close applications now"
+msgstr "今すぐ応募を締め切る"
 
-msgid "Close now & distribute"
-msgstr "今すぐ締め切って配分"
+msgid ""
+"Applications closed – waiting for your approval. Import the data first if "
+"needed."
+msgstr "応募を締め切りました。承認待ちです。必要ならまずデータを取り込んでください。"
+
+msgid "Approve and distribute now? This cannot be undone."
+msgstr "今すぐ承認して配分しますか？取り消せません。"
+
+msgid "Approve and distribute"
+msgstr "承認して配分"
 
 msgid ""
 "Re-run evaluation and distribution? The current result will be replaced."
@@ -665,6 +821,20 @@ msgstr "配分に失敗しました。オフィサーは「配分をやり直す
 
 msgid "Applications are closed – the distribution is running."
 msgstr "申請は締め切られました – 配分を実行中です。"
+
+msgid "PAP (statistics CSV)"
+msgstr "PAP（統計 CSV）"
+
+msgid "overwrite PAP imported before"
+msgstr "以前取り込んだ PAP を上書き"
+
+msgid "Import PAP"
+msgstr "PAP を取り込む"
+
+msgid ""
+"Adds the PAP of each corp to its fleet value. Once per round; live FAT and "
+"all other values stay unchanged."
+msgstr "各コーポの PAP を艦隊値に加算します。ラウンドにつき 1 回。ライブの FAT とその他の値は変わりません。"
 
 msgid "Excel template"
 msgstr "Excel テンプレート"
@@ -704,6 +874,9 @@ msgstr "アクティブメンバー"
 msgid "Activity rate"
 msgstr "アクティビティ率"
 
+msgid "Intel / reports"
+msgstr "インテル / レポート"
+
 msgid "values per active member"
 msgstr "アクティブメンバーあたりの値"
 
@@ -728,6 +901,7 @@ msgstr "前回 R32 なし"
 msgid "Each criterion is scaled 0–100 against the best applicant."
 msgstr "各基準は、最良の申請と比べて 0～100 にスケール化されます。"
 
+#, python-format
 msgid "Not considered – still in the %(months)s-month probation:"
 msgstr "考慮されない – まだ %(months)s ヶ月の試用期間中:"
 
@@ -743,8 +917,20 @@ msgstr "アクティブ / メンバー"
 msgid "Active characters / EVE member count"
 msgstr "アクティブキャラクター / EVE のメンバー数"
 
+msgid "FATs weighted by fleet type"
+msgstr "艦隊タイプで重み付けした FAT"
+
 msgid "Fleets"
 msgstr "フリート"
+
+msgid "PAP of the allied alliances, 1:1 with FAT"
+msgstr "同盟の PAP（FAT と 1:1）"
+
+msgid "PAP"
+msgstr "PAP"
+
+msgid "Discord / Mumble"
+msgstr "Discord / Mumble"
 
 msgid "Activity"
 msgstr "アクティビティ"
@@ -762,6 +948,9 @@ msgstr "Auth へのアクセスなし: PvP とフリートだけで評価され�
 
 msgid "zKillboard not reachable"
 msgstr "zKillboard に接続できません"
+
+msgid "Score of FAT and PAP together"
+msgstr "FAT と PAP の合計スコア"
 
 msgid "Compensation for the previous round"
 msgstr "前回のラウンドへの補償"
@@ -788,11 +977,43 @@ msgstr "理由（全員に表示）"
 msgid "Save bonus"
 msgstr "ボーナスを保存"
 
+msgid "Intel and wormhole reports"
+msgstr "インテル・ワームホールのレポート"
+
+msgid ""
+"Points for reports that the Mining Officers entered for this round. One "
+"entry = number of reports x points of the report type."
+msgstr "このラウンドで採掘オフィサーが入力したレポートの点数。1 件 = レポート数 × レポート種別の点数。"
+
+msgid ""
+"The criterion is switched off in the settings (weight 0) – these entries are"
+" not counted."
+msgstr "この基準は設定で無効になっています（重み 0）。これらの記録は集計されません。"
+
+msgid "Remove"
+msgstr "削除"
+
+msgid "No entries yet."
+msgstr "まだ記録はありません。"
+
+msgid "Save entry"
+msgstr "記録を保存"
+
+msgid "An entry for the same corp and report type replaces the existing one."
+msgstr "同じコーポと同じレポート種別の記録は、既存の記録を置き換えます。"
+
+msgid ""
+"Create report types (e.g. wormhole report, intel) with their points first:"
+msgstr "まず、ポイント付きのレポート種別を作成してください（例: ワームホールレポート、インテル）:"
+
 msgid "Reserved for SIGs"
 msgstr "SIG 向けに予約済み"
 
+#, fuzzy, python-format
+#| msgid "%(n)s claim waiting for approval"
 msgid "%(n)s claim waiting for approval"
-msgstr "%(n)s 件の予約が承認待ち"
+msgid_plural "%(n)s claims waiting for approval"
+msgstr[0] "%(n)s 件の予約が承認待ち"
 
 msgid "SIG page"
 msgstr "SIG ページ"
@@ -804,6 +1025,38 @@ msgid ""
 "Waiting claims count only after approval – unapproved claims are distributed"
 " normally."
 msgstr "承認待ちの予約は承認後にのみ数えられます – 未承認の予約は通常どおり配分されます。"
+
+msgid "Requested but not granted"
+msgstr "申請されたが付与されなかったもの"
+
+msgid "Priority"
+msgstr "優先度"
+
+msgid "Every requested moon was granted."
+msgstr "申請されたムーンはすべて付与されました。"
+
+msgid "Leftover moons"
+msgstr "残りムーン"
+
+msgid ""
+"Moons that were not distributed in this round. Corps can ask for them until "
+"the next round is opened; an officer approves each request."
+msgstr "このラウンドで配分されなかったムーン。次のラウンドが開かれるまで法人は申請でき、オフィサーが申請ごとに承認します。"
+
+msgid "Approve"
+msgstr "承認"
+
+msgid "Reject"
+msgstr "却下"
+
+msgid "Request"
+msgstr "申請"
+
+msgid "No leftover moons."
+msgstr "残りムーンはありません。"
+
+msgid "Assigned"
+msgstr "割り当て済み"
 
 msgid "Number of corps that have this moon on their wishlist"
 msgstr "このムーンをウィッシュリストに入れている法人の数"
@@ -837,6 +1090,7 @@ msgstr "オフィサーが入力"
 msgid "by"
 msgstr "入力者:"
 
+#, python-format
 msgid ""
 "%(ingame)s members in EVE · %(total)s in the Auth · %(active)s active "
 "players"
@@ -848,6 +1102,9 @@ msgstr "この申請を取り下げますか？"
 msgid "Withdraw"
 msgstr "取り下げ"
 
+msgid "Click to fold"
+msgstr "クリックで折りたたみ"
+
 msgid "Edit round"
 msgstr "ラウンドを編集"
 
@@ -857,6 +1114,7 @@ msgstr "名前"
 msgid "Description (shown to the corps)"
 msgstr "説明（法人に表示）"
 
+#, python-format
 msgid ""
 "The application phase starts when you open the round and lasts "
 "%(application_days)s days. Afterwards the round is evaluated and distributed"
@@ -865,11 +1123,8 @@ msgstr ""
 "申請期間はラウンドを開いたときに始まり、%(application_days)s "
 "日間続きます。その後、ラウンドは自動的に評価され、一度だけ配分されます。"
 
-msgid "Activity period from"
-msgstr "アクティビティ期間の開始"
-
-msgid "Activity period to"
-msgstr "アクティビティ期間の終了"
+msgid "Activity data is counted back from the end of the application phase."
+msgstr "活動データは申請期間の終了から遡って集計されます。"
 
 msgid "Moons in this round"
 msgstr "このラウンドのムーン"
@@ -877,9 +1132,11 @@ msgstr "このラウンドのムーン"
 msgid "None"
 msgstr "なし"
 
+#, python-format
 msgid "All in %(region)s"
 msgstr "%(region)s のすべて"
 
+#, python-format
 msgid "None in %(region)s"
 msgstr "%(region)s にはなし"
 
@@ -888,6 +1145,14 @@ msgstr "アクティブなムーンはまだありません。"
 
 msgid "Import or add moons"
 msgstr "ムーンをインポートまたは追加"
+
+msgid "Activity period"
+msgstr "活動期間"
+
+msgid ""
+"This round is already distributed. Only the activity period can be changed. "
+"Redistribute the round afterwards to apply it."
+msgstr "このラウンドは配分済みです。変更できるのは活動期間のみです。反映するには後でラウンドを再配分してください。"
 
 msgid "Alliance"
 msgstr "アライアンス"
@@ -909,14 +1174,33 @@ msgid ""
 " average gives the score. Weight 0 = criterion ignored."
 msgstr "各基準は最良の申請と比べて 0～100 にスケール化され、その加重平均がスコアになります。重み 0 = その基準は無視されます。"
 
+msgid "FAT and PAP together."
+msgstr "FAT と PAP の合計。"
+
+msgid "Discord / Mumble linked"
+msgstr "Discord / Mumble 連携"
+
+msgid ""
+"Discord / Mumble linked = players with a linked Discord or Mumble account in"
+" Alliance Auth (registration only, not activity)."
+msgstr ""
+"Discord / Mumble 連携 = Alliance Auth で Discord または Mumble "
+"が連携されたプレイヤー（登録のみ、活動は対象外）。"
+
 msgid ""
 "Active members = number of players (AA users with their main in the corp) "
 "who logged in recently – favours big corps. Activity rate = share of all "
 "characters in the corp (EVE member count) that logged in recently – favours "
-"corps where most members are really active, regardless of size."
+"corps where most members are really active, regardless of size. Intel / "
+"reports = points for wormhole reports, intel etc. that the Mining Officers "
+"enter on the round page (value per report type below)."
 msgstr ""
-"アクティブメンバー = 最近ログインしたプレイヤー数（メインキャラクターが法人にある AA ユーザー）– 大規模な法人に有利です。アクティビティ率 = "
-"最近ログインした法人の全キャラクターの割合（EVE のメンバー数）– 規模に関係なく、大半のメンバーが実際に活発な法人に有利です。"
+"アクティブメンバー = 最近ログインしたプレイヤー数（メインがそのコーポにある AA ユーザー）。規模の大きいコーポに有利。活動率 = "
+"コーポ内の全キャラクター（EVE のメンバー数）のうち最近ログインした割合。規模に関係なく、実際に多くのメンバーが活動しているコーポに有利。インテル /"
+" レポート = 採掘オフィサーがラウンドページで入力するワームホールレポートやインテルなどの点数（レポート種別ごとの値は下記）。"
+
+msgid "Default value of one FAT"
+msgstr "FAT 1 件の既定値"
 
 msgid "Per active member (helps small corps)"
 msgstr "アクティブメンバーあたり（小規模法人を助けます）"
@@ -970,6 +1254,41 @@ msgstr ""
 msgid "Save settings"
 msgstr "設定を保存"
 
+msgid "Value of one FAT per fleet type"
+msgstr "艦隊タイプごとの FAT 1 件の値"
+
+msgid ""
+"Enter the fleet type exactly as it is set in aFAT (case is ignored). 1 = "
+"full value, 0.5 = half, 2 = double, 0 = does not count. Fleet types that are"
+" not listed use the default value above."
+msgstr ""
+"艦隊タイプは aFAT に設定されている名前どおりに入力してください（大文字・小文字は区別しません）。1 = 満額、0.5 = 半分、2 = 倍、0 ="
+" 対象外。ここに記載のない艦隊タイプは上の既定値を使用します。"
+
+msgid "No fleet type factors yet – every FAT uses the default value."
+msgstr "艦隊タイプの係数はまだありません。すべての FAT が既定値を使用します。"
+
+msgid "Intel and wormhole reports – points per report"
+msgstr "インテル・ワームホールのレポート – レポートごとの点数"
+
+msgid ""
+"Define what kind of reports count and how many points one report is worth. "
+"The Mining Officers enter the number of reports per corp on the round page; "
+"the weight above decides how much this criterion counts."
+msgstr ""
+"どのレポートを集計するか、1 "
+"件あたり何点かを設定します。採掘オフィサーは各コーポのレポート数をラウンドページで入力し、上の重みがこの基準の影響度を決めます。"
+
+msgid "Remove this report type and all entries made with it?"
+msgstr "このレポート種別と、それで入力された記録をすべて削除しますか？"
+
+msgid "points"
+msgstr "ポイント"
+
+msgid "No report types yet."
+msgstr "レポート種別はまだありません。"
+
+#, python-format
 msgid "Claim moons for %(sig)s"
 msgstr "%(sig)s のためにムーンを予約"
 
@@ -986,6 +1305,7 @@ msgstr ""
 msgid "Claim"
 msgstr "予約"
 
+#, python-format
 msgid "claimed by %(sig)s"
 msgstr "%(sig)s が予約済み"
 
@@ -1009,12 +1329,7 @@ msgstr "判断"
 msgid "Note (optional)"
 msgstr "メモ（任意）"
 
-msgid "Approve"
-msgstr "承認"
-
-msgid "Reject"
-msgstr "却下"
-
+#, python-format
 msgid "Approve all waiting claims of %(sig)s"
 msgstr "%(sig)s の承認待ちの予約をすべて承認"
 
@@ -1057,6 +1372,7 @@ msgstr "タスクキューに現在接続できません – 数分後にもう�
 msgid "Applications for this round are not open."
 msgstr "このラウンドの申請は受け付けていません。"
 
+#, python-format
 msgid ""
 "%(corp)s has been in the alliance since %(joined)s – corps can apply after "
 "%(months)s months, i.e. from %(end)s."
@@ -1067,6 +1383,7 @@ msgstr ""
 msgid "Officers can make an exception on the Corps page."
 msgstr "オフィサーは法人のページで例外を設定できます。"
 
+#, python-format
 msgid "Application for %(corp)s saved."
 msgstr "%(corp)s の申請を保存しました。"
 
@@ -1079,8 +1396,14 @@ msgstr "申請を取り下げました。"
 msgid "Round created as draft. Open it when everything is set."
 msgstr "ラウンドを下書きとして作成しました。準備が整ったら開いてください。"
 
-msgid "A distributed round can't be edited anymore."
-msgstr "配分済みのラウンドは編集できません。"
+msgid "Activity period saved. Redistribute the round to apply it."
+msgstr "活動期間を保存しました。反映するにはラウンドを再配分してください。"
+
+#, python-format
+msgid ""
+"These moons were removed from the round, so your wishes for them were "
+"dropped: %(moons)s"
+msgstr "これらのムーンはラウンドから削除されたため、申請内容も取り消されました: %(moons)s"
 
 msgid "Round saved."
 msgstr "ラウンドを保存しました。"
@@ -1088,18 +1411,20 @@ msgstr "ラウンドを保存しました。"
 msgid "Add at least one moon to the round first."
 msgstr "まず、ラウンドにムーンを 1 つ以上追加してください。"
 
+#, python-format
 msgid ""
-"Round is open for applications until %(end)s EVE time – then it is "
-"distributed automatically."
-msgstr "ラウンドは EVE 時間の %(end)s まで申請を受け付けます – その後自動的に配分されます。"
+"Round is open for applications until %(end)s EVE time – then it waits for "
+"your approval."
+msgstr "ラウンドは EVE 時間 %(end)s まで応募を受け付け、その後は承認待ちになります。"
 
-msgid "Applications closed – distribution is running, reload in a moment."
-msgstr "申請は締め切られました – 配分を実行中です。少し後に再読み込みしてください。"
+msgid "Applications closed. The distribution starts after your approval."
+msgstr "応募を締め切りました。配分は承認後に始まります。"
 
-msgid ""
-"The round is closed; start the distribution with 'Re-run distribution' "
-"later."
-msgstr "ラウンドは締め切られました。後で「配分をやり直す」から配分を開始してください。"
+msgid "Approved – distribution is running, reload in a moment."
+msgstr "承認しました。配分を実行中です。しばらくしてから再読み込みしてください。"
+
+msgid "Approve the round first – the distribution starts only after approval."
+msgstr "先にラウンドを承認してください。承認後にのみ配分が始まります。"
 
 msgid "Distribution restarted – reload in a moment."
 msgstr "配分を再開しました – 少し後に再読み込みしてください。"
@@ -1122,9 +1447,11 @@ msgstr "アライアンスの法人を選んでください。"
 msgid "No moons selected."
 msgstr "ムーンが選択されていません。"
 
+#, python-format
 msgid "Rarity set for %(n)s moons."
 msgstr "%(n)s 個のムーンに希少性を設定しました。"
 
+#, python-format
 msgid "%(n)s moons updated."
 msgstr "%(n)s 個のムーンを更新しました。"
 
@@ -1140,6 +1467,10 @@ msgstr "インポートを開始しました – まもなく結果の通知が�
 msgid "Moon saved."
 msgstr "ムーンを保存しました。"
 
+#, python-format
+msgid "Moon %(name)s deleted (%(count)s allocations removed)."
+msgstr "ムーン %(name)s を削除しました（割り当て %(count)s 件を削除）。"
+
 msgid ""
 "Import from Corptools started – you get a notification with the result."
 msgstr "Corptools からのインポートを開始しました – 結果の通知が届きます。"
@@ -1147,9 +1478,32 @@ msgstr "Corptools からのインポートを開始しました – 結果の通
 msgid "Settings saved."
 msgstr "設定を保存しました。"
 
+msgid "Fleet type factor saved."
+msgstr "艦隊タイプの係数を保存しました。"
+
+msgid "Fleet type factor removed."
+msgstr "艦隊タイプの係数を削除しました。"
+
+msgid "Report type saved."
+msgstr "レポート種別を保存しました。"
+
+msgid "Report type removed."
+msgstr "レポート種別を削除しました。"
+
+msgid "The round is already distributed – entries can't be changed anymore."
+msgstr "ラウンドは配分済みのため、記録はもう変更できません。"
+
+msgid "Entry saved."
+msgstr "記録を保存しました。"
+
+msgid "Entry removed."
+msgstr "記録を削除しました。"
+
+#, python-format
 msgid "%(corp)s may apply despite its probation."
 msgstr "%(corp)s は試用期間中でも申請できます。"
 
+#, python-format
 msgid "Exception for %(corp)s removed."
 msgstr "%(corp)s の例外を削除しました。"
 
@@ -1157,21 +1511,51 @@ msgid ""
 "Join dates are being updated from ESI – you get a notification when done."
 msgstr "加入日を ESI から更新中です – 完了したら通知が届きます。"
 
+msgid "Please choose a statistics CSV file."
+msgstr "統計の CSV ファイルを選択してください。"
+
+msgid "The file is larger than 5 MB."
+msgstr "ファイルのサイズが 5 MB を超えています。"
+
+#, python-format
+msgid "PAP not imported: %(reason)s"
+msgstr "PAP を取り込めませんでした: %(reason)s"
+
+#, python-format
+msgid "PAP of %(n)s corp(s) imported."
+msgstr "%(n)s 件のコーポの PAP を取り込みました。"
+
+msgid ""
+"The round is already distributed – redistribute it to apply the new PAP."
+msgstr "ラウンドは配分済みです。新しい PAP を反映するには再配分してください。"
+
+#, python-format
+msgid "Not matched to a corp (check the names): %(names)s"
+msgstr "コーポに一致しませんでした（名前を確認してください）: %(names)s"
+
+#, python-format
+msgid "No join date known – all months were counted for: %(names)s"
+msgstr "加入日が不明です – 次の対象について全期間を集計しました: %(names)s"
+
 msgid "Please choose at least one file."
 msgstr "ファイルを 1 つ以上選んでください。"
 
+#, python-format
 msgid "%(file)s: application of %(corp)s with %(n)s moons saved."
 msgstr "%(file)s: %(corp)s の申請（ムーン %(n)s 個）を保存しました。"
 
+#, python-format
 msgid "%(file)s: not imported – %(reason)s"
 msgstr "%(file)s: インポートされませんでした – %(reason)s"
 
 msgid "You do not lead a SIG."
 msgstr "あなたは SIG のリーダーではありません。"
 
+#, python-format
 msgid "Only the leaders of %(sig)s can claim moons for it."
 msgstr "%(sig)s のリーダーだけがそのためにムーンを予約できます。"
 
+#, python-format
 msgid ""
 "Claims of %(sig)s saved – %(n)s new, waiting for approval by a Mining "
 "Officer."
@@ -1183,12 +1567,15 @@ msgstr "ラウンドはすでに締め切られています。"
 msgid "Claim updated."
 msgstr "予約を更新しました。"
 
+#, python-format
 msgid "%(n)s claims of %(sig)s approved."
 msgstr "%(sig)s の予約 %(n)s 件を承認しました。"
 
+#, python-format
 msgid "SIG %(sig)s saved."
 msgstr "SIG %(sig)s を保存しました。"
 
+#, python-format
 msgid "SIG %(sig)s is now %(state)s."
 msgstr "SIG %(sig)s は今 %(state)s です。"
 
@@ -1197,9 +1584,6 @@ msgstr "有効"
 
 msgid "inactive"
 msgstr "無効"
-
-msgid "FAT and PAP together."
-msgstr "FAT と PAP の合計。"
 
 msgid "The leftover window is closed."
 msgstr "残りムーンの受付期間は終了しています。"
@@ -1210,40 +1594,36 @@ msgstr "このムーンはもう利用できません。"
 msgid "This request is already waiting for approval."
 msgstr "この申請はすでに承認待ちです。"
 
+#, python-format
 msgid "Request for %(moon)s sent for %(corp)s – an officer will approve it."
 msgstr "%(corp)s の %(moon)s への申請を送信しました – オフィサーが承認します。"
 
-msgid "This moon has already been assigned."
-msgstr "このムーンはすでに割り当て済みです。"
-
-msgid "moon already assigned to another corp"
-msgstr "ムーンはすでに別の法人に割り当て済み"
-
+#, python-format
 msgid "Moon assigned to %(corp)s."
 msgstr "%(corp)s にムーンを割り当てました。"
 
 msgid "Request updated."
 msgstr "申請を更新しました。"
 
-msgid "Leftover moons"
-msgstr "残りムーン"
+msgid "Only the receiving corporation can confirm this handover."
+msgstr "この引き渡しを確認できるのは受け取り側のコーポだけです。"
 
-msgid ""
-"Moons that were not distributed in this round. Corps can ask for them until "
-"the next round is opened; an officer approves each request."
-msgstr "このラウンドで配分されなかったムーン。次のラウンドが開かれるまで法人は申請でき、オフィサーが申請ごとに承認します。"
+msgid "Handover confirmed."
+msgstr "引き渡しを確認しました。"
 
-msgid "No leftover moons."
-msgstr "残りムーンはありません。"
+msgid "This handover was already confirmed."
+msgstr "この引き渡しは確認済みです。"
 
-msgid "Assigned"
-msgstr "割り当て済み"
+#~ msgid "Must be after the evaluation start."
+#~ msgstr "評価の開始より後である必要があります。"
 
-msgid "Request"
-msgstr "申請"
+#~ msgid "Activity period from"
+#~ msgstr "アクティビティ期間の開始"
 
-msgid "leftover claim"
-msgstr "残りムーンの申請"
+#~ msgid "A distributed round can't be edited anymore."
+#~ msgstr "配分済みのラウンドは編集できません。"
 
-msgid "leftover claims"
-msgstr "残りムーンの申請"
+#~ msgid ""
+#~ "The round is closed; start the distribution with 'Re-run distribution' "
+#~ "later."
+#~ msgstr "ラウンドは締め切られました。後で「配分をやり直す」から配分を開始してください。"

@@ -1,0 +1,75 @@
+{% extends "moondistribution/base.html" %}
+
+{% load i18n %}
+
+{% block moondist_content %}
+    <h3 class="mb-3">{% translate "My Moons" %}</h3>
+
+    {% if not round %}
+        <div class="alert alert-info">{% translate "No round has been distributed yet." %}</div>
+    {% elif not own_corps and not is_officer %}
+        <div class="alert alert-info">{% translate "You are not CEO or director of an alliance corporation." %}</div>
+    {% else %}
+        <p class="text-muted small">{% translate "Round" %}: {{ round.name }}{% if is_officer %} · {% translate "All alliance corporations (officer view)" %}{% endif %}</p>
+
+        {% if rows %}
+            {% regroup rows by corporation as corp_groups %}
+            {% for group in corp_groups %}
+                <details class="mb-3" open>
+                    <summary class="h5">{{ group.grouper.corporation_name }} <span class="text-muted small">({{ group.list|length }})</span></summary>
+                    <table class="table table-sm mt-2">
+                        <thead>
+                            <tr><th>{% translate "Moon" %}</th><th>{% translate "Status" %}</th><th>{% translate "Other corporation" %}</th><th>{% translate "CEO" %}</th><th></th></tr>
+                        </thead>
+                        <tbody>
+                        {% for row in group.list %}
+                            <tr>
+                                <td>
+                                    {{ row.moon.name }}
+                                    <button type="button" class="btn btn-sm btn-link p-0 ms-1" data-copy="{{ row.moon.name }}" title="{% translate "Copy" %}"><i class="fas fa-copy"></i></button>
+                                </td>
+                                <td>
+                                    {% if row.stays %}<span class="badge bg-success">{{ row.status }}</span>
+                                    {% elif row.confirmed %}<span class="badge bg-secondary">{{ row.status }}</span>
+                                    {% else %}<span class="badge bg-warning text-dark">{{ row.status }}</span>{% endif %}
+                                </td>
+                                <td>
+                                    {% if row.counterpart %}
+                                        {{ row.counterpart }}
+                                        <button type="button" class="btn btn-sm btn-link p-0 ms-1" data-copy="{{ row.counterpart }}" title="{% translate "Copy" %}"><i class="fas fa-copy"></i></button>
+                                    {% else %}–{% endif %}
+                                </td>
+                                <td>
+                                    {% if row.counterpart_ceo %}
+                                        {{ row.counterpart_ceo }}
+                                        <button type="button" class="btn btn-sm btn-link p-0 ms-1" data-copy="{{ row.counterpart_ceo }}" title="{% translate "Copy" %}"><i class="fas fa-copy"></i></button>
+                                    {% else %}–{% endif %}
+                                </td>
+                                <td>
+                                    {% if row.can_confirm %}
+                                        <form method="post" action="{% url 'moondistribution:handover_confirm' round.pk row.moon.pk %}">
+                                            {% csrf_token %}
+                                            <button class="btn btn-sm btn-success">{% translate "Done" %}</button>
+                                        </form>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </details>
+            {% endfor %}
+        {% else %}
+            <p class="text-muted">{% translate "Nothing to do for your corporations in this round." %}</p>
+        {% endif %}
+    {% endif %}
+{% endblock moondist_content %}
+
+{% block extra_script %}
+    // Alliance Auth already wraps this block in a script tag
+    document.querySelectorAll('[data-copy]').forEach(function (button) {
+        button.addEventListener('click', function () {
+            navigator.clipboard.writeText(button.dataset.copy);
+        });
+    });
+{% endblock extra_script %}

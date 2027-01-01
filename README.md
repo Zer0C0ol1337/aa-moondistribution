@@ -1,12 +1,12 @@
 # aa-moondistribution
 
-**Version 0.2.4** – see [CHANGELOG](CHANGELOG.md)
+**Version 0.2.5** – see [CHANGELOG](CHANGELOG.md)
 
 Alliance Auth plugin for the periodic **moon distribution** of an alliance (e.g. every 6 months).
 
 Corps apply with a moon wishlist, the plugin checks their activity and assigns the moons **automatically** – exactly once, when the one-week application phase ends.
 
-UI languages: English, German. The "How it works" guide for the corps is available in all 12 Alliance Auth languages.
+UI languages: English, German, Spanish, French, Italian, Japanese, Korean, Dutch, Polish, Russian, Ukrainian and Simplified Chinese. The "How it works" guide for the corps is available in all 12 Alliance Auth languages.
 
 ## Features
 
@@ -25,7 +25,7 @@ UI languages: English, German. The "How it works" guide for the corps is availab
 - **"How it works" guide** for the corps in all Alliance Auth languages, always showing the current settings
 - **Scoring** per corp, every criterion scaled 0–100 against the best applicant, weighted average:
   - **PvP** – ships destroyed according to zKillboard (default weight 40)
-  - **Fleets** – fleet participations from aFAT or the AA built-in fleet activity tracking (default weight 35); with aFAT every FAT counts with a **factor per fleet type** (e.g. *Mining* = 0.5), set in the settings; types without a factor use the default value (1); **PAP** of the allied alliances are added 1:1 from the statistics CSV (officers upload it on the round page, once per round); PAP are shown in their own column next to Fleets
+  - **Fleets** – fleet participations from aFAT or the AA built-in fleet activity tracking (default weight 35); with aFAT every FAT counts with a **factor per fleet type** (e.g. *Mining* = 0.5), set in the settings; types without a factor use the default value (1); **PAP** of the allied alliances are added 1:1 from the statistics CSV (officers upload it on the round page, once per round); only months from a corp's join on count (the CSV needs a `month` column, `YYYY-MM`); PAP are shown in their own column next to Fleets
   - **Active members** – AA users whose main is in the corp and who logged in recently (default weight 10)
   - **Activity rate** – share of all characters in the corp (EVE member count) that logged in recently; unregistered characters count as inactive (default weight 15)
   - **Intel / reports** – points for wormhole reports, intel and similar work that the officers enter per corp and round; the report types and their points are set in the settings (default weight 0 = off)
@@ -119,8 +119,10 @@ Members do not get access to Moon Distribution. Give `basic_access` only to the 
 2. **Moons** → *Add moons / rarity from scans*: paste your moon sheets (all rows incl. header – several sheets one after another are fine), keep *Create missing moons* ticked; an owner sheet (`System | Planet | Moon | Type | Corp`) sets the current owners. The import runs in the background, you get a notification with the result.
    **SIGs** → add the AA groups that are SIGs; their **group leaders** (AA Group Management) can then claim moons for each round
 3. **New round** → activity period + moon pool (per region) → optional manual bonus points → *Open for applications*
-4. When the week is over, `process_rounds` closes the round and distributes it once
+4. When the application time is over, `process_rounds` closes the round. The distribution waits until an officer presses *Approve and distribute* on the round page (after the activity data is imported, if needed). Then it runs once.
 5. **Leftover moons** → after the distribution, moons that were not handed out stay on the round page under *Leftover moons*. Corps eligible for the application can request one of them; an officer approves or rejects each request there. An approved moon is assigned to the corp at once. The window stays open until the next round is opened; requests still pending then are rejected.
+6. **My Moons** → after the distribution, each corp sees on *My Moons* which moons it keeps, receives or has to give up, with the other corporation and its CEO name. The receiving corp confirms a handover with *Done*; an officer can confirm any handover. The CEO name comes from Alliance Auth or, if missing there, from ESI (cached for a day).
+7. **Activity period** → the round form takes the number of months of activity data (default 6), counted back from the end of applications. A distributed round can change this period; redistribute it afterwards.
 
 ## Upgrade
 
@@ -179,8 +181,9 @@ The app stores character names, corporation names and tickers, applications with
 
 
 - **Outgoing traffic:** during a distribution the plugin calls the public zKillboard stats API once per applying corp (only corporation IDs are sent).
-- **ESI:** only the public endpoint `GET /corporations/{corporation_id}/alliancehistory/` (no token, no scopes) for the probation – for all alliance corps when a round is opened or an officer clicks *Update join dates from ESI*, and for the applicants right before the distribution. The automatic calls are skipped when the probation is 0. If ESI is down the stored date is kept; a corp without any known date is never blocked.
+- **ESI:** only the public endpoint `GET /corporations/{corporation_id}/alliancehistory/` (no token, no scopes) for the probation – for all alliance corps when a round is opened or an officer clicks *Update join dates from ESI*, and for the applicants right before the distribution. The calls run also when the probation is 0, because the join date limits the counted data. If ESI is down the stored date is kept; a corp without any known date is never blocked.
 - zKillboard stats are monthly, so the PvP window is counted in full months. If zKillboard is down, PvP counts as 0 for the affected corps and the round shows a warning – use *Re-run distribution* later.
+- **Join date limits the counted data:** nothing from before a corp joined the alliance counts. Fleets count from the join day on, zKillboard from the first full month after it, and PAP only from the months after it (the statistics CSV needs a `month` column, `YYYY-MM`). A corp without a known join date keeps the whole window; the round and the PAP upload show a warning. *Active members*, the *activity rate* and intel / wormhole points are not limited this way: the login data only knows the last login, and officers enter the report points for the round without dates.
 - **Active members** and the **activity rate** use the Corptools login data (`last_known_login`); if there is none at all, every registered member counts as active and the activity rate is 0 for everybody. The EVE member count comes from Alliance Auth's corp data (updated daily).
 - **Directors** (only relevant if *Directors may apply too* is on) are taken from the Corptools role data of active Corptools characters; role changes show up after the next Corptools update.
 - The Corptools refinery import only sees corps that added a **corp token** in Corptools – otherwise use the sheet import.
