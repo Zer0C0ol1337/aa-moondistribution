@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.8] - 2027-01-02
+
+### Fixed
+
+- **Redistribute needs approval.** Redistributing a finished round started the distribution at once, even when the round was not approved again. Now every redistribution clears the earlier approval, sends the round back to *closed*, and waits for *Approve and distribute*. Nothing starts before that.
+- **Redistribute during a running distribution** is refused with a message instead of starting a second run.
+
 ## [0.2.7] - 2027-01-01
 
 ### Changed

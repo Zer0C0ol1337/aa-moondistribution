@@ -496,12 +496,18 @@
     {{ block.super }}
     // Section headlines (h4) fold the block that follows them
     document.querySelectorAll('h4').forEach(function (heading) {
-        var body = heading.nextElementSibling;
-        if (!body) { return; }
+        // the block is every element after the headline up to the next headline, not only the next element
+        var body = [];
+        for (var el = heading.nextElementSibling; el && el.tagName !== 'H4'; el = el.nextElementSibling) {
+            body.push(el);
+        }
+        if (!body.length) { return; }
         heading.style.cursor = 'pointer';
         heading.title = '{% translate "Click to fold" %}';
         heading.addEventListener('click', function () {
-            body.hidden = !body.hidden;
+            // fold or unfold the whole block together, based on the state of its first element
+            var hide = !body[0].hidden;
+            body.forEach(function (el) { el.hidden = hide; });
         });
     });
     {% if round.status == "open" or round.status == "closed" %}

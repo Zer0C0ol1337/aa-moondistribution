@@ -186,6 +186,35 @@ class ApprovalGateTests(IntegrationBase):
         round_obj.refresh_from_db()
         self.assertEqual(round_obj.status, Round.Status.CLOSED)
 
+    def test_redistribute_clears_an_earlier_approval(self):
+        """An approval from an earlier run does not carry over: redistribute asks for a new one and queues nothing."""
+        from unittest.mock import patch
+        from moondistribution.tasks import process_rounds
+        round_obj = self._ended_round()
+        process_rounds()
+        Round.objects.filter(pk=round_obj.pk).update(status=Round.Status.DONE, distribution_approved=True)
+        self.client.force_login(self.officer)
+        with patch("moondistribution.views.distribute_round.delay") as queued:
+            self.client.post(reverse("moondistribution:round_redistribute", args=[round_obj.pk]))
+        round_obj.refresh_from_db()
+        self.assertEqual(round_obj.status, Round.Status.CLOSED)
+        self.assertFalse(round_obj.distribution_approved)
+        queued.assert_not_called()
+
+    def test_redistribute_of_unapproved_done_round_does_not_run(self):
+        """A finished round without approval (e.g. from 0.2.4) is closed again and waits; nothing is queued."""
+        from unittest.mock import patch
+        from moondistribution.tasks import process_rounds
+        round_obj = self._ended_round()
+        process_rounds()
+        Round.objects.filter(pk=round_obj.pk).update(status=Round.Status.DONE, distribution_approved=False)
+        self.client.force_login(self.officer)
+        with patch("moondistribution.views.distribute_round.delay") as queued:
+            self.client.post(reverse("moondistribution:round_redistribute", args=[round_obj.pk]))
+        round_obj.refresh_from_db()
+        self.assertEqual(round_obj.status, Round.Status.CLOSED)
+        queued.assert_not_called()
+
 
 class EsiOperationsTests(TestCase):
     """The ESI client must load the character operation used for the CEO name."""

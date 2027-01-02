@@ -521,16 +521,15 @@ def round_redistribute(request, round_id: int):
     if round_obj.status == Round.Status.CLOSED and not round_obj.distribution_approved:
         messages.error(request, _("Approve the round first – the distribution starts only after approval."))
         return redirect("moondistribution:round_detail", round_id=round_obj.pk)
-    # reset the progress too, otherwise the old 100 % of the last run would show until the new run reports
-    previous_status = round_obj.status
+    if round_obj.status == Round.Status.CLOSED and round_obj.distribution_approved and not round_obj.last_error:
+        messages.error(request, _("The distribution is running – wait until it has finished."))
+        return redirect("moondistribution:round_detail", round_id=round_obj.pk)
+    # every redistribution needs a new approval: the old one is cleared, the round waits in 'closed',
+    # and nothing is queued here – 'Approve and distribute' starts it
     Round.objects.filter(pk=round_obj.pk).update(
-        status=Round.Status.CLOSED, last_error="", progress_percent=0, progress_label="Restarting…",
+        status=Round.Status.CLOSED, distribution_approved=False, last_error="", progress_percent=0, progress_label="",
     )
-    if _queue(request, distribute_round, round_obj.pk):
-        messages.success(request, _("Distribution restarted – reload in a moment."))
-    else:
-        # the task could not be queued: go back to the state before, so nothing waits in 'closed' forever
-        Round.objects.filter(pk=round_obj.pk).update(status=previous_status, progress_label="")
+    messages.info(request, _("Round is closed again – press 'Approve and distribute' to start the new distribution."))
     return redirect("moondistribution:round_detail", round_id=round_obj.pk)
 
 
